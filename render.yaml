@@ -1,0 +1,29 @@
+# Render Blueprint: Render reads this file and creates the backend service for you.
+# Render dashboard -> New -> Blueprint -> pick this GitHub repo.
+# It asks only for the values marked "sync: false" (MONGODB_URI and CORS_ORIGINS).
+services:
+  - type: web
+    name: studyroom-api
+    runtime: python
+    plan: free
+    region: singapore # closest Render region to India
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true # redeploys by itself after every push to GitHub
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: APP_ENV
+        value: production
+      - key: MONGODB_DB
+        value: studyroom
+      - key: JWT_EXPIRE_MINUTES
+        value: "10080"
+      - key: JWT_SECRET
+        generateValue: true # Render creates a long random secret; you never have to type or share it
+      - key: MONGODB_URI
+        sync: false # paste your Atlas connection string in the Render dashboard (never in this file)
+      - key: CORS_ORIGINS
+        sync: false # your Netlify address, e.g. https://my-studyroom.netlify.app

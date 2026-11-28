@@ -1,0 +1,9 @@
+# Netlify reads this file, so you don't have to type the build settings.
+# Set VITE_API_URL (your Render address) in Netlify -> Site configuration -> Environment variables.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
