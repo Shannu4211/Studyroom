@@ -1,0 +1,28 @@
+import api from './client'
+
+// One small function per backend endpoint. Each returns just the data.
+const get = (url) => api.get(url).then((r) => r.data)
+const post = (url, body) => api.post(url, body).then((r) => r.data)
+const patch = (url, body) => api.patch(url, body).then((r) => r.data)
+const del = (url) => api.delete(url).then(() => null)
+
+export const syllabusApi = {
+  // Exams
+  listExams: () => get('/api/exams'),
+  createExam: (data) => post('/api/exams', data), // { name, exam_date? }
+  updateExam: (id, data) => patch(`/api/exams/${id}`, data),
+  deleteExam: (id) => del(`/api/exams/${id}`),
+
+  // Subjects (they live inside an exam)
+  listAllSubjects: () => get('/api/subjects'), // every subject, with its exam name (for dropdowns)
+  listSubjects: (examId) => get(`/api/exams/${examId}/subjects`),
+  createSubject: (examId, name) => post(`/api/exams/${examId}/subjects`, { name }),
+  updateSubject: (id, name) => patch(`/api/subjects/${id}`, { name }),
+  deleteSubject: (id) => del(`/api/subjects/${id}`),
+
+  // Topics (they live inside a subject)
+  listTopics: (subjectId) => get(`/api/subjects/${subjectId}/topics`),
+  createTopic: (subjectId, name) => post(`/api/subjects/${subjectId}/topics`, { name }),
+  updateTopic: (id, data) => patch(`/api/topics/${id}`, data), // { name? , status? }
+  deleteTopic: (id) => del(`/api/topics/${id}`),
+}

@@ -1,0 +1,229 @@
+import { useCallback, useEffect, useState } from 'react'
+import { errorMessage } from '../api/client'
+import { mockTestsApi } from '../api/mockTests'
+import { syllabusApi } from '../api/syllabus'
+import { ErrorBox } from '../components/AuthLayout'
+import ConfirmDialog from '../components/ConfirmDialog'
+import MockTestCard from '../components/MockTestCard'
+import MockTestForm from '../components/MockTestForm'
+import { EmptyState, ErrorState, LoadingState } from '../components/StateViews'
+import TrendChart from '../components/TrendChart'
+import { useFetch } from '../hooks/useFetch'
+import { formatPercent } from '../utils/mockTests'
+
+const PAGE_SIZE = 20
+
+// Page: mock test scores, accuracy, a trend chart and weak subjects.
+export default function MockTests() {
+  const [examId, setExamId] = useState('')
+  const [version, setVersion] = useState(0) // goes up after every change, so the summary reloads
+
+  const exams = useFetch(syllabusApi.listExams)
+  const subjects = useFetch(syllabusApi.listAllSubjects)
+
+  const summaryFetcher = useCallback(() => mockTestsApi.summary(examId), [examId])
+  const summary = useFetch(summaryFetcher, version)
+
+  const [items, setItems] = useState([])
+  const [total, setTotal] = useState(0)
+  const [loading, setLoading] = useState(true)
+  const [loadingMore, setLoadingMore] = useState(false)
+  const [error, setError] = useState('')
+
+  const [adding, setAdding] = useState(false)
+  const [editingId, setEditingId] = useState(null)
+  const [toDelete, setToDelete] = useState(null)
+  const [deleting, setDeleting] = useState(false)
+  const [actionError, setActionError] = useState('')
+
+  // Load the first page of tests whenever the exam filter changes or something was saved.
+  useEffect(() => {
+    let cancelled = false
+    setLoading(true)
+    setError('')
+    mockTestsApi
+      .list(examId, 0, PAGE_SIZE)
+      .then((data) => {
+        if (cancelled) return
+        setItems(data.items)
+        setTotal(data.total)
+      })
+      .catch((err) => !cancelled && setError(errorMessage(err)))
+      .finally(() => !cancelled && setLoading(false))
+    return () => {
+      cancelled = true
+    }
+  }, [examId, version])
+
+  const refresh = () => setVersion((v) => v + 1)
+
+  async function loadMore() {
+    setLoadingMore(true)
+    setActionError('')
+    try {
+      const data = await mockTestsApi.list(examId, items.length, PAGE_SIZE)
+      setItems((prev) => [...prev, ...data.items.filter((t) => !prev.some((p) => p.id === t.id))])
+      setTotal(data.total)
+    } catch (err) {
+      setActionError(errorMessage(err))
+    } finally {
+      setLoadingMore(false)
+    }
+  }
+
+  async function create(data) {
+    await mockTestsApi.create(data) // if this fails, the form shows the error
+    setAdding(false)
+    refresh()
+  }
+
+  async function update(id, data) {
+    await mockTestsApi.update(id, data)
+    setEditingId(null)
+    refresh()
+  }
+
+  async function confirmDelete() {
+    setDeleting(true)
+    setActionError('')
+    try {
+      await mockTestsApi.remove(toDelete.id)
+      refresh()
+    } catch (err) {
+      setActionError(errorMessage(err))
+    } finally {
+      setToDelete(null)
+      setDeleting(false)
+    }
+  }
+
+  const formProps = { exams: exams.data ?? [], subjects: subjects.data ?? [] }
+  const s = summary.data
+
+  return (
+    <div>
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold">Mock Tests</h1>
+          <p className="mt-1 text-sm text-slate-500">Track your scores and see where to improve.</p>
+        </div>
+        {!adding && (
+          <button onClick={() => setAdding(true)} className="shrink-0 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+            + Add test
+          </button>
+        )}
+      </div>
+
+      {exams.data?.length > 1 && (
+        <select
+          value={examId}
+          onChange={(e) => setExamId(e.target.value)}
+          aria-label="Exam"
+          className="mt-4 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500"
+        >
+          <option value="">All exams</option>
+          {exams.data.map((x) => (
+            <option key={x.id} value={x.id}>
+              {x.name}
+            </option>
+          ))}
+        </select>
+      )}
+
+      {adding && (
+        <div className="mt-6">
+          <MockTestForm {...formProps} onSave={create} onCancel={() => setAdding(false)} />
+        </div>
+      )}
+
+      {/* Summary */}
+      <div className="mt-6 space-y-4">
+        {summary.error && !s && <ErrorState message={summary.error} onRetry={summary.reload} />}
+        {s && s.count > 0 && (
+          <>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+              <StatCard label="Tests taken" value={s.count} />
+              <StatCard label="Average score" value={formatPercent(s.average_score_percent)} />
+              <StatCard label="Best score" value={formatPercent(s.best.score_percent)} hint={s.best.name} />
+              <StatCard label="Average accuracy" value={formatPercent(s.average_accuracy_percent)} />
+            </div>
+
+            <section className="rounded-2xl border border-slate-200 bg-white p-5">
+              <h2 className="font-medium">Trend {s.count > s.trend.length && <span className="text-sm font-normal text-slate-500">(last {s.trend.length} tests)</span>}</h2>
+              <div className="mt-3">
+                {s.trend.length < 2 ? (
+                  <p className="text-sm text-slate-500">Add one more test to see your trend.</p>
+                ) : (
+                  <TrendChart points={s.trend} />
+                )}
+              </div>
+            </section>
+
+            {s.weak_subjects.length > 0 && (
+              <section className="rounded-2xl border border-slate-200 bg-white p-5">
+                <h2 className="font-medium">Most often weak</h2>
+                <div className="mt-3 flex flex-wrap gap-2 text-sm">
+                  {s.weak_subjects.map((w) => (
+                    <span key={w.id} className="rounded-full bg-rose-50 px-3 py-1 text-rose-800">
+                      {w.name} <span className="font-semibold">×{w.count}</span>
+                    </span>
+                  ))}
+                </div>
+              </section>
+            )}
+          </>
+        )}
+      </div>
+
+      {/* The tests */}
+      <div className="mt-6 space-y-3">
+        <ErrorBox message={actionError} />
+        {loading && items.length === 0 && <LoadingState text="Loading your mock tests…" />}
+        {!loading && error && <ErrorState message={error} onRetry={refresh} />}
+        {!loading && !error && items.length === 0 && (
+          <EmptyState title="No mock tests yet" hint='Click "Add test" after your next mock to start tracking your scores.' />
+        )}
+
+        {!error &&
+          items.map((test) =>
+            editingId === test.id ? (
+              <MockTestForm key={test.id} {...formProps} initial={test} onSave={(data) => update(test.id, data)} onCancel={() => setEditingId(null)} />
+            ) : (
+              <MockTestCard key={test.id} test={test} onEdit={() => setEditingId(test.id)} onDelete={() => setToDelete(test)} />
+            ),
+          )}
+        {!error && items.length < total && (
+          <div className="pt-2 text-center">
+            <button
+              onClick={loadMore}
+              disabled={loadingMore}
+              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+            >
+              {loadingMore ? 'Loading…' : `Load more (${total - items.length} left)`}
+            </button>
+          </div>
+        )}
+      </div>
+
+      {toDelete && (
+        <ConfirmDialog
+          title={`Delete "${toDelete.name}"?`}
+          message="You can't undo this."
+          busy={deleting}
+          onConfirm={confirmDelete}
+          onCancel={() => setToDelete(null)}
+        />
+      )}
+    </div>
+  )
+}
+
+function StatCard({ label, value, hint }) {
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-4">
+      <p className="text-sm text-slate-500">{label}</p>
+      <p className="mt-1 text-xl font-semibold">{value}</p>
+      {hint && <p className="mt-0.5 truncate text-xs text-slate-400">{hint}</p>}
+    </div>
+  )
+}

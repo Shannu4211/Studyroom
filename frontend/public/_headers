@@ -1,0 +1,15 @@
+# Security headers for every page. Netlify and Cloudflare Pages both read this file.
+#   X-Frame-Options / frame-ancestors: no other site can show this app inside a frame (stops click-jacking)
+#   Content-Security-Policy: the browser only runs our own scripts and only talks to https APIs
+#     (style-src needs 'unsafe-inline' because React sets some inline styles, e.g. progress bar widths)
+#   Referrer-Policy: other sites only see our domain, never full addresses
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https: http://localhost:8000; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+# Built files have a unique name per version, so browsers may keep them for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

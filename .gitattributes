@@ -1,0 +1,8 @@
+# Keep Linux-style line endings (LF) in the repository and in your working copy,
+# so files are the same on Windows, on GitHub and on Render's Linux servers.
+* text=auto eol=lf
+
+# Windows-only scripts keep Windows line endings.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

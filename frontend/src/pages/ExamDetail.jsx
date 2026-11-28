@@ -1,0 +1,156 @@
+import { useCallback, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { errorMessage } from '../api/client'
+import { syllabusApi } from '../api/syllabus'
+import { ErrorBox } from '../components/AuthLayout'
+import ConfirmDialog from '../components/ConfirmDialog'
+import ProgressBar from '../components/ProgressBar'
+import { EmptyState, ErrorState, LoadingState } from '../components/StateViews'
+import SubjectCard from '../components/SubjectCard'
+import { useFetch } from '../hooks/useFetch'
+import { daysLeftText, formatDay } from '../utils/dates'
+
+// Page: one exam with its subjects (each subject opens to show its topics).
+export default function ExamDetail() {
+  const { examId } = useParams() // the :examId part of the URL
+
+  // There is no "get one exam" endpoint (a user has at most 20 exams), so we load the list and pick one.
+  const examFetcher = useCallback(() => syllabusApi.listExams().then((list) => list.find((e) => e.id === examId) ?? null), [examId])
+  const exam = useFetch(examFetcher)
+
+  const subjectsFetcher = useCallback(() => syllabusApi.listSubjects(examId), [examId])
+  const subjects = useFetch(subjectsFetcher)
+
+  const [newName, setNewName] = useState('')
+  const [adding, setAdding] = useState(false)
+  const [toDelete, setToDelete] = useState(null)
+  const [deleting, setDeleting] = useState(false)
+  const [actionError, setActionError] = useState('')
+
+  // Called by children when topics change: refresh subjects (and the exam) quietly.
+  const refreshProgress = () => {
+    subjects.reload(true)
+    exam.reload(true)
+  }
+
+  async function addSubject(e) {
+    e.preventDefault()
+    if (!newName.trim()) return
+    setAdding(true)
+    setActionError('')
+    try {
+      await syllabusApi.createSubject(examId, newName)
+      setNewName('')
+      subjects.reload(true)
+    } catch (err) {
+      setActionError(errorMessage(err))
+    } finally {
+      setAdding(false)
+    }
+  }
+
+  async function confirmDelete() {
+    setDeleting(true)
+    try {
+      await syllabusApi.deleteSubject(toDelete.id)
+      setToDelete(null)
+      refreshProgress()
+    } catch (err) {
+      setToDelete(null)
+      setActionError(errorMessage(err))
+    } finally {
+      setDeleting(false)
+    }
+  }
+
+  const backLink = (
+    <Link to="/syllabus" className="text-sm text-indigo-600 hover:underline">
+      ← All exams
+    </Link>
+  )
+
+  if (exam.loading) return <LoadingState text="Loading exam…" />
+  if (exam.error) {
+    return (
+      <div className="space-y-4">
+        {backLink}
+        <ErrorState message={exam.error} onRetry={exam.reload} />
+      </div>
+    )
+  }
+  if (!exam.data) {
+    return (
+      <div className="space-y-4">
+        {backLink}
+        <EmptyState title="Exam not found" hint="It may have been deleted." />
+      </div>
+    )
+  }
+
+  const { name, exam_date, progress } = exam.data
+
+  return (
+    <div>
+      {backLink}
+      <div className="mt-2 rounded-2xl border border-slate-200 bg-white p-5">
+        <h1 className="text-2xl font-semibold">{name}</h1>
+        {exam_date && (
+          <p className="mt-1 text-sm text-slate-500">
+            {formatDay(exam_date)} · <span className="font-medium text-indigo-600">{daysLeftText(exam_date)}</span>
+          </p>
+        )}
+        <div className="mt-4">
+          <ProgressBar progress={progress} />
+        </div>
+      </div>
+
+      <h2 className="mt-8 text-lg font-semibold">Subjects</h2>
+
+      <form onSubmit={addSubject} className="mt-3 flex gap-2">
+        <input
+          value={newName}
+          onChange={(e) => setNewName(e.target.value)}
+          maxLength={200}
+          placeholder="Add a subject, e.g. Polity"
+          className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+        />
+        <button
+          type="submit"
+          disabled={adding || !newName.trim()}
+          className="shrink-0 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+        >
+          Add subject
+        </button>
+      </form>
+
+      <div className="mt-4 space-y-3">
+        <ErrorBox message={actionError} />
+        {subjects.loading && <LoadingState text="Loading subjects…" />}
+        {!subjects.loading && subjects.error && <ErrorState message={subjects.error} onRetry={subjects.reload} />}
+        {!subjects.loading && !subjects.error && subjects.data?.length === 0 && (
+          <EmptyState title="No subjects yet" hint="Add your first subject above, then open it to add topics." />
+        )}
+        {!subjects.loading &&
+          !subjects.error &&
+          subjects.data?.map((subject) => (
+            <SubjectCard
+              key={subject.id}
+              subject={subject}
+              onChanged={refreshProgress}
+              onDelete={() => setToDelete(subject)}
+            />
+          ))}
+      </div>
+
+      {toDelete && (
+        <ConfirmDialog
+          title={`Delete "${toDelete.name}"?`}
+          message="This also deletes all its topics. You can't undo this."
+          busy={deleting}
+          onConfirm={confirmDelete}
+          onCancel={() => setToDelete(null)}
+        />
+      )}
+    </div>
+  )
+}
