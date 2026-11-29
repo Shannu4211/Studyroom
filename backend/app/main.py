@@ -50,6 +50,12 @@ def create_app(config: Settings = settings) -> FastAPI:
     for module in (auth, syllabus, notes, tasks, dashboard, sessions, stats, revisions, resources, current_affairs, mock_tests):
         app.include_router(module.router)
 
+    @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
+    async def root():
+        """Render checks this address when the service starts, and people open it in a browser.
+        Without it those visits show up as "404 Not Found" in the logs."""
+        return {"name": "Virtual Study Room API", "status": "ok", "health": "/api/health"}
+
     @app.get("/api/health", tags=["health"])
     async def health():
         """Used by cron-job.org to keep the free Render server awake, and by the app to wake it up."""

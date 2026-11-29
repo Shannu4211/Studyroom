@@ -193,6 +193,13 @@ def test_unknown_api_paths_give_404(client):
     assert client.get("/api/does-not-exist").status_code == 404
 
 
+def test_the_root_address_answers_for_render_and_browsers(client):
+    assert client.get("/").status_code == 200
+    assert client.get("/").json()["status"] == "ok"
+    assert client.head("/").status_code == 200
+    assert client.post("/").status_code == 405  # only reading is allowed
+
+
 def test_api_responses_have_the_nosniff_header(client):
     assert client.get("/api/health").headers["x-content-type-options"] == "nosniff"
 
