@@ -2,10 +2,13 @@
 
 Run with:  pytest -q
 """
+import asyncio
+
 import pytest
 from fastapi.testclient import TestClient
+from pymongo.errors import InvalidURI, OperationFailure, ServerSelectionTimeoutError
 
-from app.core import ratelimit
+from app.core import database, ratelimit
 from app.core.config import Settings, check_settings
 from app.core.ratelimit import RateLimiter
 from app.main import app, create_app
@@ -226,6 +229,45 @@ def test_production_needs_a_website_address():
 def test_cors_origins_are_cleaned():
     s = Settings(cors_origins=" https://a.site/ , https://b.site ,", _env_file=None)
     assert s.cors_origin_list == ["https://a.site", "https://b.site"]
+
+
+REAL_CONNECT = database.connect  # captured before the test fixture swaps in the fake one
+
+
+@pytest.mark.parametrize(
+    "error, expected",
+    [
+        (OperationFailure("bad auth : authentication failed", 8000), "username or password"),
+        (ServerSelectionTimeoutError("timed out"), "Network Access"),
+        (InvalidURI("bad uri with secret-password"), "valid MongoDB address"),
+    ],
+)
+def test_database_startup_errors_are_explained_without_leaking_the_address(monkeypatch, error, expected):
+    class FakeClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+    async def failing_indexes(db):
+        raise error
+
+    monkeypatch.setattr(database, "AsyncMongoClient", FakeClient)
+    monkeypatch.setattr(database, "create_indexes", failing_indexes)
+    monkeypatch.setattr(database, "get_db", lambda: None)
+    with pytest.raises(RuntimeError) as caught:
+        asyncio.run(REAL_CONNECT())
+    assert expected in str(caught.value)
+    assert "secret-password" not in str(caught.value)
+
+
+def test_other_database_errors_are_not_hidden(monkeypatch):
+    async def failing_indexes(db):
+        raise OperationFailure("something else", 12345)
+
+    monkeypatch.setattr(database, "AsyncMongoClient", lambda *a, **k: None)
+    monkeypatch.setattr(database, "create_indexes", failing_indexes)
+    monkeypatch.setattr(database, "get_db", lambda: None)
+    with pytest.raises(OperationFailure):
+        asyncio.run(REAL_CONNECT())
 
 
 def test_docs_are_hidden_in_production_only():

@@ -1,5 +1,6 @@
 from pymongo import AsyncMongoClient
 from pymongo.asynchronous.database import AsyncDatabase
+from pymongo.errors import ConfigurationError, OperationFailure, ServerSelectionTimeoutError
 
 from app.core.config import settings
 
@@ -53,9 +54,32 @@ async def create_indexes(db) -> None:
 
 
 async def connect() -> None:
+    """Connect to MongoDB and create the indexes. If that fails, stop with a message that says
+    what to check (instead of a very long traceback). The message never contains the address
+    itself, because it holds the database password."""
     global client
-    client = AsyncMongoClient(settings.mongodb_uri)
-    await create_indexes(get_db())
+    try:
+        # Wait at most 10 seconds for Atlas, so a wrong setting fails fast.
+        client = AsyncMongoClient(settings.mongodb_uri, serverSelectionTimeoutMS=10_000)
+        await create_indexes(get_db())
+    except ConfigurationError as exc:  # includes InvalidURI
+        raise RuntimeError(
+            "MONGODB_URI is not a valid MongoDB address. It must be ONE line, without quotes and "
+            "without < > brackets, and special characters in the password must be URL-encoded."
+        ) from exc
+    except ServerSelectionTimeoutError as exc:
+        raise RuntimeError(
+            "Cannot reach MongoDB. In Atlas, open Network Access and allow 0.0.0.0/0 "
+            "(Render has no fixed IP), and check the host name in MONGODB_URI."
+        ) from exc
+    except OperationFailure as exc:
+        if exc.code in (13, 18, 8000) or "auth" in str(exc).lower():
+            raise RuntimeError(
+                "MongoDB refused the login: the username or password in MONGODB_URI is wrong. "
+                "In Atlas, open Database Access, set a new password for the user "
+                "(letters and digits only are safest) and put it in MONGODB_URI."
+            ) from exc
+        raise
 
 
 async def disconnect() -> None:
