@@ -18,6 +18,7 @@ from app.routes import (
     sessions,
     stats,
     syllabus,
+    syllabus_tools,
     tasks,
 )
 
@@ -48,7 +49,7 @@ def create_app(config: Settings = settings) -> FastAPI:
         max_age=600,  # browsers may remember the CORS check for 10 minutes
     )
 
-    for module in (auth, syllabus, notes, tasks, dashboard, sessions, stats, revisions, resources, current_affairs, mock_tests, export):
+    for module in (auth, syllabus, notes, tasks, dashboard, sessions, stats, revisions, resources, current_affairs, mock_tests, export, syllabus_tools):
         app.include_router(module.router)
 
     @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)

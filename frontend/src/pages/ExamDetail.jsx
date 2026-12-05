@@ -4,6 +4,7 @@ import { errorMessage } from '../api/client'
 import { syllabusApi } from '../api/syllabus'
 import { ErrorBox } from '../components/AuthLayout'
 import ConfirmDialog from '../components/ConfirmDialog'
+import ImportPanel from '../components/ImportPanel'
 import ProgressBar from '../components/ProgressBar'
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews'
 import SubjectCard from '../components/SubjectCard'
@@ -28,6 +29,21 @@ export default function ExamDetail() {
   const [actionError, setActionError] = useState('')
 
   // Called by children when topics change: refresh subjects (and the exam) quietly.
+  const [showImport, setShowImport] = useState(false)
+  const [copyNote, setCopyNote] = useState('')
+
+  // Copy the syllabus as text, e.g. to send to a friend, who pastes it with "Import topics".
+  async function copyAsText() {
+    setCopyNote('')
+    try {
+      const { text } = await syllabusApi.outline(examId)
+      await navigator.clipboard.writeText(text)
+      setCopyNote('Copied! Paste it anywhere, or into "Import topics" of another exam.')
+    } catch (err) {
+      setCopyNote(err?.response ? errorMessage(err) : "Couldn't copy: your browser blocked the clipboard.")
+    }
+  }
+
   const refreshProgress = () => {
     subjects.reload(true)
     exam.reload(true)
@@ -103,6 +119,21 @@ export default function ExamDetail() {
           <ProgressBar progress={progress} />
         </div>
       </div>
+
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <button onClick={() => setShowImport(!showImport)} className="rounded-lg px-3 py-1.5 text-sm text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">
+          {showImport ? 'Hide import' : 'Import topics'}
+        </button>
+        <button onClick={copyAsText} className="rounded-lg px-3 py-1.5 text-sm text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">
+          Copy as text
+        </button>
+        {copyNote && <span className="text-xs text-slate-500">{copyNote}</span>}
+      </div>
+      {showImport && (
+        <div className="mt-3">
+          <ImportPanel examId={examId} onImported={refreshProgress} onClose={() => setShowImport(false)} />
+        </div>
+      )}
 
       <h2 className="mt-8 text-lg font-semibold">Subjects</h2>
 

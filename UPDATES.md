@@ -33,3 +33,12 @@ Automated checks for every update: `pytest -q` in `backend`, `npm test`, `npm ru
 - On **Revision**, overdue and due-today items have **Tomorrow** and **+3 days** buttons next to **Done ✓**.
 - Postponing moves the date only; it is still the same revision (e.g. "Revision 2 of 4").
 - Check: mark a topic done, set your computer's date ahead (or wait a day), postpone it, see it move to Upcoming.
+
+## 5. Copy or import a syllabus
+- **Syllabus → Copy** on an exam: a new exam "<name> (copy)" with the same subjects and topics, but no progress,
+  notes or revisions (good for a new attempt year, or to prepare a syllabus for a friend).
+- **Exam page → Import topics**: paste a list, press **Preview**, then **Import**. Format:
+  `# Subject` on its own line, then one topic per line (bullets and numbers are removed).
+  Existing subjects are reused and existing topics skipped, so importing twice adds nothing.
+- **Exam page → Copy as text**: copies the syllabus in the same format. A friend pastes it into Import topics.
+- Check: import the example from the box's placeholder, preview it, import it, then Copy it to a second exam.

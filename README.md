@@ -41,6 +41,9 @@ Security in short: passwords are hashed with Argon2; a login lasts 7 days; faile
 |---|---|---|
 | GET / POST | `/api/exams` | List exams (with progress) / create one (`name`, optional `exam_date` as `YYYY-MM-DD`) |
 | PATCH / DELETE | `/api/exams/{id}` | Edit / delete the exam **and all its subjects and topics** |
+| POST | `/api/exams/{id}/duplicate` | Copy the exam with its subjects and topics (no progress copied). Optional `name`. |
+| GET | `/api/exams/{id}/outline` | The syllabus as text: `# Subject` lines, one topic per line |
+| POST | `/api/exams/{id}/import` | `{text, preview}`: add subjects and topics from that text; existing ones are reused / skipped |
 | GET / POST | `/api/exams/{id}/subjects` | List subjects (with progress) / create one |
 | PATCH / DELETE | `/api/subjects/{id}` | Rename / delete the subject **and its topics** |
 | GET / POST | `/api/subjects/{id}/topics` | List topics / create one |
