@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { errorMessage } from '../api/client'
+import { exportApi } from '../api/export'
 import { ErrorBox } from '../components/AuthLayout'
 import { useAuth } from '../context/AuthContext'
+import { saveBlob } from '../utils/download'
 import { formatDuration, GOAL_OPTIONS } from '../utils/timer'
 
 const inputClass =
@@ -18,6 +20,7 @@ export default function Profile() {
       <div className="mt-6 space-y-6">
         <DetailsForm />
         <PasswordForm />
+        <DataSection />
       </div>
     </div>
   )
@@ -141,5 +144,54 @@ function PasswordForm() {
         </button>
       </div>
     </form>
+  )
+}
+
+// Download a copy of everything you saved (the free database has no automatic backups).
+function DataSection() {
+  const [busy, setBusy] = useState('') // which download is running
+  const [error, setError] = useState('')
+
+  async function run(kind) {
+    setBusy(kind)
+    setError('')
+    try {
+      const { blob, filename } = kind === 'all' ? await exportApi.all() : await exportApi.mockTestsCsv()
+      saveBlob(blob, filename)
+    } catch (err) {
+      // A failed file download comes back as a Blob, so read the server's message out of it.
+      let message = errorMessage(err)
+      const data = err?.response?.data
+      if (data instanceof Blob) {
+        try {
+          message = JSON.parse(await data.text()).detail || message
+        } catch {
+          // keep the general message
+        }
+      }
+      setError(message)
+    } finally {
+      setBusy('')
+    }
+  }
+
+  return (
+    <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5">
+      <div>
+        <h2 className="font-medium">Your data</h2>
+        <p className="mt-1 text-xs text-slate-500">
+          Download a copy of everything you saved. Keep it somewhere safe: the free database has no automatic backups.
+        </p>
+      </div>
+      <ErrorBox message={error} />
+      <div className="flex flex-wrap gap-2">
+        <button onClick={() => run('all')} disabled={Boolean(busy)} className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-60">
+          {busy === 'all' ? 'Preparing…' : 'Download all my data (JSON)'}
+        </button>
+        <button onClick={() => run('csv')} disabled={Boolean(busy)} className="rounded-lg px-4 py-2 text-sm text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 disabled:opacity-60">
+          {busy === 'csv' ? 'Preparing…' : 'Mock tests as a spreadsheet (CSV)'}
+        </button>
+      </div>
+    </section>
   )
 }

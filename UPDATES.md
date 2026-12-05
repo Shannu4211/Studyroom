@@ -20,3 +20,11 @@ Automated checks for every update: `pytest -q` in `backend`, `npm test`, `npm ru
   the Timer shows "Today: 30 min of 2 h", and the **streak counts only days you reached the goal**.
 - Without a goal: everything works as before; the Dashboard card offers "Set a daily goal →".
 - Check: set a 30-minute goal, run sessions totalling 30 minutes, watch the bar turn green.
+
+## 3. Download your data
+- **Profile → Your data**: "Download all my data (JSON)" and "Mock tests as a spreadsheet (CSV)".
+- The JSON has your profile and everything you saved (exams, subjects, topics, notes, tasks, study sessions,
+  resources, current affairs, mock tests). Never your password hash. Only your own data.
+- The CSV opens in Excel / Google Sheets. Text that looks like a formula is made harmless.
+- Limit: 10 downloads per hour.
+- Check: download both files and open them.

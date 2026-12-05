@@ -30,6 +30,7 @@ studyroom/
 | GET | `/api/auth/me` | Bearer | Returns the logged-in user |
 | PATCH | `/api/auth/me` | Bearer | Edit `name` and `target_exam` (`null` or `""` clears the target exam) |
 | POST | `/api/auth/change-password` | Bearer | `{current_password, new_password}` → returns a new token. Every other device is logged out. |
+| GET | `/api/export` and `/api/export/mock-tests.csv` | Bearer | Download all your data as JSON / your mock tests as CSV (10 per hour) |
 | GET | `/api/health` | – | Health check (used to keep Render awake, and by the app to wake it up) |
 
 Security in short: passwords are hashed with Argon2; a login lasts 7 days; failed logins are limited (5 per email and 20 per IP address in 15 minutes); sign-ups are limited to 10 per IP address per hour; requests over 1 MB are refused; CORS only allows the website addresses in `CORS_ORIGINS`; in production `/docs` is hidden and a weak `JWT_SECRET` stops the server from starting.
