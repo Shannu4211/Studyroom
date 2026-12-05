@@ -26,6 +26,9 @@ export const syllabusApi = {
   createSubject: (examId, name) => post(`/api/exams/${examId}/subjects`, { name }),
   updateSubject: (id, name) => patch(`/api/subjects/${id}`, { name }),
   deleteSubject: (id) => del(`/api/subjects/${id}`),
+  // Save a new order: ids = every subject of the exam, in the new order.
+  reorderSubjects: (examId, ids) => post(`/api/exams/${examId}/subjects/reorder`, { ids }),
+  reorderTopics: (subjectId, ids) => post(`/api/subjects/${subjectId}/topics/reorder`, { ids }),
 
   // Topics (they live inside a subject)
   listTopics: (subjectId) => get(`/api/subjects/${subjectId}/topics`),

@@ -59,3 +59,9 @@ Automated checks for every update: `pytest -q` in `backend`, `npm test`, `npm ru
 - **Please look through each page in dark mode**: if any text is hard to read, tell me which page and where.
 - Check: switch to 🌙, visit Dashboard, Syllabus, Notes (open a note), Planner, Timer, Revision, Resources,
   Current Affairs, Mock Tests and Profile.
+
+## 8. Reorder subjects and topics
+- Small **▲ ▼** buttons next to each subject (exam page) and each topic (inside an opened subject).
+- Buttons instead of drag-and-drop: dragging is unreliable on phones and would need an extra library.
+- The new order is saved at once. If the list changed elsewhere (e.g. another tab), it asks you to reload.
+- Check: open an exam, move a subject down, reload the page: the order stays.

@@ -10,6 +10,7 @@ import { EmptyState, ErrorState, LoadingState } from '../components/StateViews'
 import SubjectCard from '../components/SubjectCard'
 import { useFetch } from '../hooks/useFetch'
 import { daysLeftText, formatDay } from '../utils/dates'
+import { moveItem } from '../utils/subjects'
 
 // Page: one exam with its subjects (each subject opens to show its topics).
 export default function ExamDetail() {
@@ -41,6 +42,19 @@ export default function ExamDetail() {
       setCopyNote('Copied! Paste it anywhere, or into "Import topics" of another exam.')
     } catch (err) {
       setCopyNote(err?.response ? errorMessage(err) : "Couldn't copy: your browser blocked the clipboard.")
+    }
+  }
+
+  // ▲ ▼ on a subject: show the new order at once, then save it (reload if saving fails).
+  async function moveSubject(index, direction) {
+    const next = moveItem(subjects.data, index, direction)
+    if (next === subjects.data) return
+    subjects.setData(next)
+    try {
+      await syllabusApi.reorderSubjects(examId, next.map((s) => s.id))
+    } catch (err) {
+      setActionError(errorMessage(err))
+      subjects.reload(true)
     }
   }
 
@@ -163,12 +177,13 @@ export default function ExamDetail() {
         )}
         {!subjects.loading &&
           !subjects.error &&
-          subjects.data?.map((subject) => (
+          subjects.data?.map((subject, index) => (
             <SubjectCard
               key={subject.id}
               subject={subject}
               onChanged={refreshProgress}
               onDelete={() => setToDelete(subject)}
+              move={{ onMove: (d) => moveSubject(index, d), isFirst: index === 0, isLast: index === subjects.data.length - 1 }}
             />
           ))}
       </div>

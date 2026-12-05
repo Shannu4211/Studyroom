@@ -46,6 +46,7 @@ Security in short: passwords are hashed with Argon2; a login lasts 7 days; faile
 | POST | `/api/exams/{id}/import` | `{text, preview}`: add subjects and topics from that text; existing ones are reused / skipped |
 | GET / POST | `/api/exams/{id}/subjects` | List subjects (with progress) / create one |
 | PATCH / DELETE | `/api/subjects/{id}` | Rename / delete the subject **and its topics** |
+| POST | `/api/exams/{id}/subjects/reorder` and `/api/subjects/{id}/topics/reorder` | `{ids}`: every item in the new order (anything missing or extra is refused) |
 | GET / POST | `/api/subjects/{id}/topics` | List topics / create one |
 | PATCH / DELETE | `/api/topics/{id}` | Change `name` or `status` (`not_started`, `in_progress`, `done`) / delete |
 
