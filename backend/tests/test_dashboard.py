@@ -1,5 +1,9 @@
 """Dashboard tests. Run with:  pytest -q"""
+import itertools
+from datetime import datetime, timedelta, timezone
+
 import pytest
+from bson import ObjectId
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -72,6 +76,11 @@ def test_empty_dashboard(client, auth):
     assert data["overdue_count"] == 0
     assert data["exams"] == []
     assert data["revision"] == {"count": 0, "items": []}
+    study = data["study"]
+    assert (study["today_minutes"], study["week_minutes"]) == (0, 0)
+    assert study["streak"] == {"current": 0, "longest": 0}
+    assert [d["date"] for d in study["daily"]] == [f"2027-03-{n:02d}" for n in range(4, 11)]
+    assert all(d["minutes"] == 0 for d in study["daily"])
 
 
 # ---------- tasks ----------
@@ -181,3 +190,72 @@ def test_users_only_see_their_own_dashboard(client, fake_db):
     alice = dashboard(client, a)
     assert alice["tasks"]["total"] == 1 and alice["overdue_count"] == 1
     assert alice["revision"]["count"] == 1 and [e["name"] for e in alice["exams"]] == ["Alice exam"]
+
+
+# ---------- study time (update #1) ----------
+_session_counter = itertools.count()
+
+
+def user_id(client, auth):
+    return ObjectId(client.get("/api/auth/me", headers=auth).json()["id"])
+
+
+def add_session(fake_db, uid, day, minutes, ended_at=None):
+    """Put a focus session straight into the database (the API refuses dates in the future)."""
+    n = next(_session_counter)
+    ended = ended_at or datetime(2027, 1, 1, tzinfo=timezone.utc) + timedelta(hours=n)
+    fake_db._db["study_sessions"].insert_one(
+        {
+            "user_id": uid,
+            "date": day,
+            "minutes": minutes,
+            "subject_id": None,
+            "topic_id": None,
+            "started_at": ended - timedelta(minutes=minutes),
+            "ended_at": ended,
+        }
+    )
+
+
+def test_study_time_today_week_and_streak(client, auth, fake_db):
+    uid = user_id(client, auth)
+    add_session(fake_db, uid, "2027-03-10", 25)
+    add_session(fake_db, uid, "2027-03-10", 50)  # sessions on the same day add up
+    add_session(fake_db, uid, "2027-03-09", 40)
+    add_session(fake_db, uid, "2027-03-08", 10)  # Monday: first day of this week
+    add_session(fake_db, uid, "2027-03-07", 100)  # Sunday: last week, but still part of the streak
+
+    study = dashboard(client, auth)["study"]
+    assert study["today_minutes"] == 75
+    assert study["week_minutes"] == 75 + 40 + 10
+    assert study["streak"] == {"current": 4, "longest": 4}
+    assert {d["date"]: d["minutes"] for d in study["daily"]}["2027-03-07"] == 100
+    assert study["daily"][-1] == {"date": "2027-03-10", "minutes": 75}  # today is last
+
+
+def test_study_time_uses_the_users_own_day(client, auth, fake_db):
+    # A session that ended at 00:30 UTC on the 11th (6:00 am IST) but that the browser saved as the
+    # 10th still counts for the 10th: the day comes from the user's side, not from the server's clock.
+    uid = user_id(client, auth)
+    add_session(fake_db, uid, "2027-03-10", 30, ended_at=datetime(2027, 3, 11, 0, 30, tzinfo=timezone.utc))
+    assert dashboard(client, auth)["study"]["today_minutes"] == 30
+    assert dashboard(client, auth, today="2027-03-11")["study"]["today_minutes"] == 0
+
+
+def test_study_time_matches_the_stats_tab(client, auth, fake_db):
+    uid = user_id(client, auth)
+    for day, minutes in [("2027-03-10", 25), ("2027-03-09", 60), ("2027-03-05", 15), ("2027-02-20", 45)]:
+        add_session(fake_db, uid, day, minutes)
+    study = dashboard(client, auth)["study"]
+    stats = client.get("/api/stats", params={"today": TODAY}, headers=auth).json()
+    for key in ("today_minutes", "week_minutes", "streak", "daily"):
+        assert study[key] == stats[key], key
+
+
+def test_users_only_see_their_own_study_time(client, fake_db):
+    a = make_user(client, "Alice", "alice@test.com")
+    b = make_user(client, "Bob", "bob@test.com")
+    add_session(fake_db, user_id(client, a), TODAY, 90)
+    assert dashboard(client, b)["study"]["today_minutes"] == 0
+    assert dashboard(client, b)["study"]["streak"] == {"current": 0, "longest": 0}
+    assert dashboard(client, a)["study"]["today_minutes"] == 90

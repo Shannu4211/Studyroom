@@ -74,7 +74,7 @@ Dates are `YYYY-MM-DD`. **The browser sends "today"** (the server runs on UTC, w
 | PATCH | `/api/tasks/{id}` | Change `title`, `date`, `done`, `priority` or `topic_id` (`null` unlinks the topic) |
 | DELETE | `/api/tasks/{id}` | Delete a task |
 | POST | `/api/tasks/move-unfinished` | Body `{up_to_date, to_date}`: moves every unfinished task dated on or before `up_to_date` to `to_date`. Today → tomorrow, or overdue → today. |
-| GET | `/api/dashboard?today=` | Everything for the home page in one call: today's tasks, overdue count, exams (with `days_left` and progress), and topics due for revision |
+| GET | `/api/dashboard?today=` | Everything for the home page in one call: today's tasks, overdue count, exams (with `days_left` and progress), topics due for revision, and study time (`study`: today, this week, streak and the last 7 days, the same numbers as the Stats tab) |
 
 - Limits: 100 tasks per day, 10,000 tasks per user.
 - Deleting an exam, subject or topic **keeps the tasks** and only removes the topic link.

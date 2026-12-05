@@ -10,6 +10,7 @@ from app.core.database import get_db
 from app.core.progress import progress_by
 from app.core.revision_queries import revision_items
 from app.core.security import get_current_user
+from app.core.study_stats import study_summary
 from app.core.task_queries import tasks_to_out
 from app.core.timeutil import valid_date
 from app.schemas.dashboard import (
@@ -17,6 +18,7 @@ from app.schemas.dashboard import (
     DashboardExam,
     DashboardOut,
     DashboardRevision,
+    DashboardStudy,
     DashboardTasks,
 )
 from app.schemas.syllabus import make_progress
@@ -70,4 +72,15 @@ async def get_dashboard(
     due_topics = await cursor.to_list(REVISION_PREVIEW)
     revision = DashboardRevision(count=due_count, items=await revision_items(db, uid, due_topics, today))
 
-    return DashboardOut(today=today, tasks=tasks, overdue_count=overdue_count, exams=exam_rows, revision=revision)
+    # --- Study time (the same numbers as the Timer's Stats tab) ---
+    summary = await study_summary(db, uid, today_date)
+    study = DashboardStudy(
+        today_minutes=summary.today_minutes,
+        week_minutes=summary.week_minutes,
+        streak=summary.streak,
+        daily=summary.daily,
+    )
+
+    return DashboardOut(
+        today=today, tasks=tasks, overdue_count=overdue_count, exams=exam_rows, revision=revision, study=study
+    )
