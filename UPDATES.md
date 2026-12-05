@@ -28,3 +28,8 @@ Automated checks for every update: `pytest -q` in `backend`, `npm test`, `npm ru
 - The CSV opens in Excel / Google Sheets. Text that looks like a formula is made harmless.
 - Limit: 10 downloads per hour.
 - Check: download both files and open them.
+
+## 4. Postpone a revision
+- On **Revision**, overdue and due-today items have **Tomorrow** and **+3 days** buttons next to **Done ✓**.
+- Postponing moves the date only; it is still the same revision (e.g. "Revision 2 of 4").
+- Check: mark a topic done, set your computer's date ahead (or wait a day), postpone it, see it move to Upcoming.

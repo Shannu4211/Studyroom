@@ -117,6 +117,7 @@ Two fields on each topic:
 | PATCH | `/api/topics/{id}` | (existing) Send `today` with `status: "done"` so the first revision lands on the right day. Without it the server's UTC date is used. |
 | GET | `/api/revisions?today=&days=&exam_id=` | `overdue` (oldest first), `due_today`, `upcoming` (the next `days` days, 14 by default, up to 90), plus `later_count`, `fully_revised`, `unscheduled` and `truncated` (more than 1,000 to show) |
 | POST | `/api/revisions/{topic_id}/done` | Body `{today}`. One revision finished: schedules the next one, or marks the topic fully revised. Can be done early. |
+| POST | `/api/revisions/{topic_id}/postpone` | Body `{today, days}` (1 to 30). Moves the revision to today + days; the stage stays the same. |
 | POST | `/api/revisions/schedule-existing` | Body `{today, exam_id?}`. Gives every finished topic with no revision date its first revision (tomorrow). Useful for topics finished before the planner existed. |
 
 **Resource library and current affairs (Phase 7)**: all need a Bearer token, and each user only sees their own data.

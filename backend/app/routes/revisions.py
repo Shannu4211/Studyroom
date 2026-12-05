@@ -18,6 +18,7 @@ from app.schemas.revisions import (
     DEFAULT_UPCOMING_DAYS,
     MAX_SCHEDULED,
     MAX_UPCOMING_DAYS,
+    PostponeBody,
     RevisionList,
     RevisionResult,
     ScheduleExistingBody,
@@ -111,3 +112,17 @@ async def revision_done(topic_id: str, data: TodayBody, user: dict = Depends(get
         next_revision_at=changes["next_revision_at"],
         fully_revised=changes["next_revision_at"] is None,
     )
+
+
+@router.post("/{topic_id}/postpone", response_model=RevisionResult)
+async def postpone_revision(topic_id: str, data: PostponeBody, user: dict = Depends(get_current_user)):
+    """Not today: move this revision to today + `days` (1 to 30). The stage stays the same,
+    so it is still the same revision, just later."""
+    db = get_db()
+    topic = await get_owned(db.topics, topic_id, user, "Topic")
+    if topic.get("status") != "done" or not topic.get("next_revision_at"):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "No revision is scheduled for this topic")
+    new_due = add_days(data.today, data.days)
+    await db.topics.update_one({"_id": topic["_id"], "user_id": user["_id"]}, {"$set": {"next_revision_at": new_due}})
+    stage = topic.get("revision_stage", 0)
+    return RevisionResult(topic_id=str(topic["_id"]), revision_stage=stage, next_revision_at=new_due, fully_revised=False)
