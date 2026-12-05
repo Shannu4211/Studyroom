@@ -12,7 +12,7 @@ import { useFetch } from '../hooks/useFetch'
 import { formatDay, todayISO } from '../utils/dates'
 import { dueLabel, stageLabel } from '../utils/revision'
 import { sortTasks, taskProgress } from '../utils/tasks'
-import { formatDuration } from '../utils/timer'
+import { formatDuration, goalProgress } from '../utils/timer'
 
 const SHOW_TASKS = 6 // how many of today's tasks the card lists
 const SHOW_EXAMS = 5
@@ -125,9 +125,10 @@ function CountdownCard({ exams }) {
 // Study time from the focus timer: today, the streak, this week and the last 7 days.
 // Props: study = { today_minutes, week_minutes, streak: { current, longest }, daily: [{ date, minutes }] }
 function StudyCard({ study }) {
-  const { today_minutes, week_minutes, streak, daily } = study
+  const { today_minutes, week_minutes, streak, daily, goal_minutes } = study
+  const goal = goalProgress(today_minutes, goal_minutes) // null when there is no daily goal
   const days = (n) => `${n} ${n === 1 ? 'day' : 'days'}`
-  let streakText = 'Study today to start a streak'
+  let streakText = goal ? 'Reach your goal today to start a streak' : 'Study today to start a streak'
   if (streak.current > 0) streakText = `🔥 ${days(streak.current)} in a row`
   else if (streak.longest > 0) streakText = `Best streak so far: ${days(streak.longest)}`
 
@@ -143,6 +144,23 @@ function StudyCard({ study }) {
           <p>This week: {formatDuration(week_minutes)}</p>
         </div>
       </div>
+
+      {goal ? (
+        <div className="mt-3">
+          <div className="h-2 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={goal.percent} aria-valuemin={0} aria-valuemax={100} aria-label="Daily goal">
+            <div className={`h-full rounded-full ${goal.done ? 'bg-emerald-500' : 'bg-indigo-500'}`} style={{ width: `${goal.percent}%` }} />
+          </div>
+          <p className="mt-1 text-xs text-slate-500">
+            {goal.done ? `🎉 Goal reached: ${formatDuration(goal_minutes)} a day` : `${goal.percent}% of your ${formatDuration(goal_minutes)} goal`}
+          </p>
+        </div>
+      ) : (
+        <p className="mt-2 text-xs text-slate-500">
+          <Link to="/profile" className="text-indigo-600 hover:underline">
+            Set a daily goal →
+          </Link>
+        </p>
+      )}
 
       {today_minutes === 0 && (
         <p className="mt-3 text-sm text-slate-500">

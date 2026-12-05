@@ -30,5 +30,6 @@ class StatsOut(BaseModel):
     total_minutes: int
     streak: Streak
     daily: list[DayMinutes]  # the last 7 days, oldest first, ending today
+    goal_minutes: int = 0  # the daily study goal (0 = none); with a goal, the streak counts goal days only
     range: StatsRange  # the range used for by_subject
     by_subject: list[SubjectMinutes]  # most minutes first

@@ -28,7 +28,7 @@ async def get_stats(
     uid = user["_id"]
 
     # Today / week / total / streak / last 7 days: shared with the Dashboard (core/study_stats.py).
-    summary = await study_summary(db, uid, today_date)
+    summary = await study_summary(db, user, today_date)
     week_start = summary.week_start
 
     # --- Hours per subject, for the chosen range ---
@@ -72,6 +72,7 @@ async def get_stats(
         total_minutes=summary.total_minutes,
         streak=summary.streak,
         daily=summary.daily,
+        goal_minutes=summary.goal_minutes,
         range=stats_range,
         by_subject=by_subject,
     )

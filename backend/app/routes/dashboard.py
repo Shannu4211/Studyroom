@@ -73,12 +73,13 @@ async def get_dashboard(
     revision = DashboardRevision(count=due_count, items=await revision_items(db, uid, due_topics, today))
 
     # --- Study time (the same numbers as the Timer's Stats tab) ---
-    summary = await study_summary(db, uid, today_date)
+    summary = await study_summary(db, user, today_date)
     study = DashboardStudy(
         today_minutes=summary.today_minutes,
         week_minutes=summary.week_minutes,
         streak=summary.streak,
         daily=summary.daily,
+        goal_minutes=summary.goal_minutes,
     )
 
     return DashboardOut(

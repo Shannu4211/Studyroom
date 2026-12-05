@@ -29,6 +29,7 @@ class DashboardStudy(BaseModel):
     week_minutes: int  # Monday to Sunday
     streak: Streak
     daily: list[DayMinutes]  # the last 7 days, oldest first, ending today
+    goal_minutes: int = 0  # the daily study goal (0 = none)
 
 
 class DashboardRevision(BaseModel):

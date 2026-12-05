@@ -17,6 +17,7 @@ class StudySummary:
     total_minutes: int
     streak: Streak
     daily: list[DayMinutes]  # the last 7 days, oldest first, ending today
+    goal_minutes: int = 0  # the user's daily goal (0 = none)
 
 
 async def minutes_per_day(db, user_id) -> dict[str, int]:
@@ -28,7 +29,7 @@ async def minutes_per_day(db, user_id) -> dict[str, int]:
 
 
 def calculate_streak(days: set[date], today: date) -> Streak:
-    """A day counts if it has at least one session.
+    """`days` are the days that count (see summarize: with a daily goal, only goal days count).
 
     Current streak: the run of days that ends today. If today has no session YET, it ends
     yesterday instead, so your streak is only lost once a whole day has passed without studying.
@@ -48,14 +49,19 @@ def calculate_streak(days: set[date], today: date) -> Streak:
     return Streak(current=current, longest=max(longest, current))
 
 
-def summarize(per_day: dict[str, int], today: date) -> StudySummary:
-    """Today, this week, all time, the streak and the last 7 days, from the per-day minutes."""
+def summarize(per_day: dict[str, int], today: date, goal_minutes: int = 0) -> StudySummary:
+    """Today, this week, all time, the streak and the last 7 days, from the per-day minutes.
+
+    Streak: without a daily goal, any day with study counts. With a goal, only days where the
+    goal was reached count (so the streak means "days in a row I hit my goal").
+    """
 
     def minutes_on(day: date) -> int:
         return per_day.get(day.isoformat(), 0)
 
     week_start = today - timedelta(days=today.weekday())  # Monday
-    studied_days = {date.fromisoformat(d) for d, minutes in per_day.items() if minutes > 0}
+    needed = max(goal_minutes, 1)
+    studied_days = {date.fromisoformat(d) for d, minutes in per_day.items() if minutes >= needed}
     return StudySummary(
         week_start=week_start,
         today_minutes=minutes_on(today),
@@ -66,8 +72,10 @@ def summarize(per_day: dict[str, int], today: date) -> StudySummary:
             DayMinutes(date=(d := today - timedelta(days=offset)).isoformat(), minutes=minutes_on(d))
             for offset in range(6, -1, -1)
         ],
+        goal_minutes=goal_minutes,
     )
 
 
-async def study_summary(db, user_id, today: date) -> StudySummary:
-    return summarize(await minutes_per_day(db, user_id), today)
+async def study_summary(db, user: dict, today: date) -> StudySummary:
+    """`user` is the logged-in user document (its daily goal decides which days count for the streak)."""
+    return summarize(await minutes_per_day(db, user["_id"]), today, user.get("daily_goal_minutes", 0))

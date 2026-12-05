@@ -143,6 +143,7 @@ function TodayLine() {
   return (
     <p className="text-center text-sm text-slate-600">
       Today: <span className="font-medium">{formatDuration(data.today_minutes)}</span>
+      {data.goal_minutes > 0 && <> of {formatDuration(data.goal_minutes)}{data.today_minutes >= data.goal_minutes ? ' 🎉' : ''}</>}
       {data.streak.current > 0 && (
         <>
           {' · '}🔥 {data.streak.current} {data.streak.current === 1 ? 'day' : 'days'} in a row

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { errorMessage } from '../api/client'
 import { ErrorBox } from '../components/AuthLayout'
 import { useAuth } from '../context/AuthContext'
+import { formatDuration, GOAL_OPTIONS } from '../utils/timer'
 
 const inputClass =
   'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100'
@@ -26,6 +27,7 @@ function DetailsForm() {
   const { user, updateProfile } = useAuth()
   const [name, setName] = useState(user.name)
   const [targetExam, setTargetExam] = useState(user.target_exam ?? '')
+  const [goal, setGoal] = useState(user.daily_goal_minutes ?? 0)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
@@ -36,7 +38,7 @@ function DetailsForm() {
     setError('')
     setSaved(false)
     try {
-      await updateProfile({ name, target_exam: targetExam.trim() || null })
+      await updateProfile({ name, target_exam: targetExam.trim() || null, daily_goal_minutes: goal })
       setSaved(true)
     } catch (err) {
       setError(errorMessage(err))
@@ -57,6 +59,20 @@ function DetailsForm() {
       <label className="block">
         <span className="mb-1 block text-sm font-medium text-slate-700">Target exam (optional)</span>
         <input value={targetExam} onChange={(e) => setTargetExam(e.target.value)} maxLength={50} placeholder="e.g. UPSC CSE 2027" className={inputClass} />
+      </label>
+      <label className="block">
+        <span className="mb-1 block text-sm font-medium text-slate-700">Daily study goal</span>
+        <select value={goal} onChange={(e) => setGoal(Number(e.target.value))} className={inputClass}>
+          {/* Keep a goal that isn't in the list (e.g. set elsewhere) as a choice too. */}
+          {[...new Set([...GOAL_OPTIONS, goal])].sort((a, b) => a - b).map((m) => (
+            <option key={m} value={m}>
+              {m === 0 ? 'No goal' : `${formatDuration(m)} a day`}
+            </option>
+          ))}
+        </select>
+        <span className="mt-1 block text-xs text-slate-500">
+          With a goal, your streak counts only the days you reach it. Study time comes from the focus timer.
+        </span>
       </label>
       <div className="flex justify-end">
         <button type="submit" disabled={busy} className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-60">

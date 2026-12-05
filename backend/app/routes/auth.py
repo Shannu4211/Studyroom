@@ -72,13 +72,15 @@ async def me(user: dict = Depends(get_current_user)):
 
 @router.patch("/me", response_model=UserOut)
 async def update_me(data: UserUpdate, user: dict = Depends(get_current_user)):
-    """Edit your name and target exam."""
+    """Edit your name, target exam and daily study goal."""
     sent = data.model_dump(exclude_unset=True)
     changes = {}
     if sent.get("name") is not None:  # a name can't be cleared
         changes["name"] = sent["name"]
     if "target_exam" in sent:
         changes["target_exam"] = sent["target_exam"]
+    if sent.get("daily_goal_minutes") is not None:
+        changes["daily_goal_minutes"] = sent["daily_goal_minutes"]
     if changes:
         await get_db().users.update_one({"_id": user["_id"]}, {"$set": changes})
         user.update(changes)

@@ -45,7 +45,15 @@ export default function StatsView() {
         <StatCard
           label="Streak"
           value={`🔥 ${streakText}`}
-          hint={data.streak.longest > data.streak.current ? `Best: ${data.streak.longest} days` : data.streak.current === 0 ? 'Study today to start one' : undefined}
+          hint={
+            data.goal_minutes > 0
+              ? `Days you reached your ${formatDuration(data.goal_minutes)} goal${data.streak.longest > data.streak.current ? ` · best ${data.streak.longest}` : ''}`
+              : data.streak.longest > data.streak.current
+                ? `Best: ${data.streak.longest} days`
+                : data.streak.current === 0
+                  ? 'Study today to start one'
+                  : undefined
+          }
         />
         <StatCard label="All time" value={formatDuration(data.total_minutes)} />
       </div>
