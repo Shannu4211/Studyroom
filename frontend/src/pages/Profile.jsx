@@ -4,6 +4,8 @@ import { exportApi } from '../api/export'
 import { ErrorBox } from '../components/AuthLayout'
 import { useAuth } from '../context/AuthContext'
 import { saveBlob } from '../utils/download'
+import { isInstalled } from '../utils/install'
+import InstallAppButton from '../components/InstallAppButton'
 import { formatDuration, GOAL_OPTIONS } from '../utils/timer'
 
 const inputClass =
@@ -21,6 +23,7 @@ export default function Profile() {
         <DetailsForm />
         <PasswordForm />
         <DataSection />
+        <InstallSection />
       </div>
     </div>
   )
@@ -192,6 +195,27 @@ function DataSection() {
           {busy === 'csv' ? 'Preparing…' : 'Mock tests as a spreadsheet (CSV)'}
         </button>
       </div>
+    </section>
+  )
+}
+
+// How to put the app on the phone's home screen.
+function InstallSection() {
+  if (isInstalled()) {
+    return <p className="text-center text-xs text-slate-500">✓ You are using the installed app.</p>
+  }
+  return (
+    <section className="space-y-2 rounded-2xl border border-slate-200 bg-white p-5">
+      <h2 className="font-medium">Install the app</h2>
+      <p className="text-sm text-slate-600">
+        Put Study Room on your home screen: it opens full screen like a normal app and starts faster.
+      </p>
+      <InstallAppButton className="-ml-2" />
+      <ul className="list-disc space-y-1 pl-5 text-xs text-slate-500">
+        <li>Android (Chrome): the button above, or menu ⋮ → Install app / Add to Home screen.</li>
+        <li>iPhone (Safari): Share button → Add to Home Screen.</li>
+        <li>Computer (Chrome / Edge): the install icon at the right end of the address bar.</li>
+      </ul>
     </section>
   )
 }

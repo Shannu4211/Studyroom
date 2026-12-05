@@ -42,3 +42,11 @@ Automated checks for every update: `pytest -q` in `backend`, `npm test`, `npm ru
   Existing subjects are reused and existing topics skipped, so importing twice adds nothing.
 - **Exam page → Copy as text**: copies the syllabus in the same format. A friend pastes it into Import topics.
 - Check: import the example from the box's placeholder, preview it, import it, then Copy it to a second exam.
+
+## 6. Install as an app (PWA)
+- The site now has an app icon (open book on indigo), a browser-tab icon, and an app manifest.
+- **Android / desktop Chrome**: an **📲 Install app** button appears at the bottom of the sidebar (and on Profile)
+  when the browser allows installing. **iPhone**: Safari → Share → Add to Home Screen (steps on Profile).
+- After the first visit the app opens fast, and opens even offline (data still needs the internet).
+- Only works on the deployed site (https), not on localhost while developing (`npm run dev`).
+- Check after deploying: open the site in Chrome on your phone → Install app → open it from the home screen.
