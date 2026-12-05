@@ -8,6 +8,8 @@
     <!-- Install as an app (PWA): the manifest describes the app, the icons show on the home screen. -->
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#4f46e5" />
+    <!-- Light / dark mode: applied before anything is drawn, so there is no white flash. -->
+    <script src="/theme-init.js"></script>
     <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />

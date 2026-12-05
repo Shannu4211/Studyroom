@@ -25,8 +25,8 @@ export default function TrendChart({ points }) {
 
   // One line per series. Tests with no accuracy (nothing attempted) leave a gap.
   const series = [
-    { key: 'score_percent', label: 'Score %', color: '#4f46e5' },
-    { key: 'accuracy_percent', label: 'Accuracy %', color: '#10b981' },
+    { key: 'score_percent', label: 'Score %', color: 'var(--color-indigo-500)' },
+    { key: 'accuracy_percent', label: 'Accuracy %', color: 'var(--color-emerald-500)' },
   ]
   const pathFor = (key) =>
     points
@@ -45,8 +45,8 @@ export default function TrendChart({ points }) {
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={`Score trend: ${summary}`}>
         {gridValues.map((v) => (
           <g key={v}>
-            <line x1={PAD.left} x2={W - PAD.right} y1={y(v)} y2={y(v)} stroke={v === 0 ? '#cbd5e1' : '#f1f5f9'} />
-            <text x={PAD.left - 6} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#94a3b8">
+            <line x1={PAD.left} x2={W - PAD.right} y1={y(v)} y2={y(v)} style={{ stroke: v === 0 ? 'var(--color-slate-300)' : 'var(--color-slate-100)' }} />
+            <text x={PAD.left - 6} y={y(v) + 4} textAnchor="end" fontSize="11" style={{ fill: 'var(--color-slate-400)' }}>
               {v}
             </text>
           </g>
@@ -54,7 +54,7 @@ export default function TrendChart({ points }) {
 
         {series.map((s) =>
           pathFor(s.key).map((part, idx) => (
-            <polyline key={`${s.key}-${idx}`} points={part.join(' ')} fill="none" stroke={s.color} strokeWidth="2.5" strokeLinejoin="round" />
+            <polyline key={`${s.key}-${idx}`} points={part.join(' ')} fill="none" style={{ stroke: s.color }} strokeWidth="2.5" strokeLinejoin="round" />
           )),
         )}
 
@@ -62,7 +62,7 @@ export default function TrendChart({ points }) {
           <g key={p.id}>
             {series.map((s) =>
               p[s.key] === null ? null : (
-                <circle key={s.key} cx={x(i)} cy={y(p[s.key])} r="4" fill="white" stroke={s.color} strokeWidth="2">
+                <circle key={s.key} cx={x(i)} cy={y(p[s.key])} r="4" style={{ fill: 'var(--color-slate-50)', stroke: s.color }} strokeWidth="2">
                   {/* <title> shows a tooltip when you hover (or long-press) a dot */}
                   <title>{`${p.name} (${formatShort(p.date)}): ${s.label.replace(' %', '')} ${p[s.key]}%`}</title>
                 </circle>
@@ -72,11 +72,11 @@ export default function TrendChart({ points }) {
         ))}
 
         {/* Dates under the first and last test */}
-        <text x={x(0)} y={H - 8} textAnchor={points.length === 1 ? 'middle' : 'start'} fontSize="11" fill="#64748b">
+        <text x={x(0)} y={H - 8} textAnchor={points.length === 1 ? 'middle' : 'start'} fontSize="11" style={{ fill: 'var(--color-slate-500)' }}>
           {formatShort(points[0].date)}
         </text>
         {points.length > 1 && (
-          <text x={x(points.length - 1)} y={H - 8} textAnchor="end" fontSize="11" fill="#64748b">
+          <text x={x(points.length - 1)} y={H - 8} textAnchor="end" fontSize="11" style={{ fill: 'var(--color-slate-500)' }}>
             {formatShort(points[points.length - 1].date)}
           </text>
         )}

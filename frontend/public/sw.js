@@ -6,8 +6,8 @@
 //  - Built files in /assets/ and the icons: their names change with every version, so a saved copy
 //    is always correct. Serve it from the cache.
 //  - Everything else, especially API calls to the backend (another address), is NOT touched.
-const CACHE = 'studyroom-v1'
-const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon.svg']
+const CACHE = 'studyroom-v2' // change the number when SHELL changes
+const SHELL = ['/', '/manifest.webmanifest', '/theme-init.js', '/icons/icon-192.png', '/icons/icon.svg']
 const MAX_ENTRIES = 80 // old versions' files are removed beyond this
 
 self.addEventListener('install', (event) => {

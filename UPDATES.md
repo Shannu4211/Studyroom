@@ -50,3 +50,12 @@ Automated checks for every update: `pytest -q` in `backend`, `npm test`, `npm ru
 - After the first visit the app opens fast, and opens even offline (data still needs the internet).
 - Only works on the deployed site (https), not on localhost while developing (`npm run dev`).
 - Check after deploying: open the site in Chrome on your phone → Install app → open it from the home screen.
+
+## 7. Dark mode
+- Follows your phone / computer by default. Change it with the ☀️ 🖥️ 🌙 switch at the bottom of the sidebar,
+  or **Profile → Appearance**. Saved per browser.
+- Works by giving the app's colour variables dark values, so every page turns dark at once. Code blocks in
+  notes stay dark in both modes.
+- **Please look through each page in dark mode**: if any text is hard to read, tell me which page and where.
+- Check: switch to 🌙, visit Dashboard, Syllabus, Notes (open a note), Planner, Timer, Revision, Resources,
+  Current Affairs, Mock Tests and Profile.

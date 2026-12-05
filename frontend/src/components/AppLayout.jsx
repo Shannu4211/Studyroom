@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import ErrorBoundary from './ErrorBoundary'
 import InstallAppButton from './InstallAppButton'
+import ThemeToggle from './ThemeToggle'
 import { useTimer } from '../context/TimerContext'
 import { navItems } from '../nav'
 
@@ -92,6 +93,9 @@ export default function AppLayout() {
             </button>
           </div>
           <InstallAppButton className="mt-1 -ml-2" />
+          <div className="mt-2">
+            <ThemeToggle />
+          </div>
         </div>
       </aside>
 

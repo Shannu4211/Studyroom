@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
+import './utils/theme' // keeps light / dark mode in step with the device
 import './utils/install' // starts listening for the browser's "can install" signal straight away
 
 // Install as an app (PWA): register the service worker in the built app only (not while developing,
