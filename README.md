@@ -30,6 +30,17 @@ studyroom/
 | GET | `/api/auth/me` | Bearer | Returns the logged-in user |
 | PATCH | `/api/auth/me` | Bearer | Edit `name` and `target_exam` (`null` or `""` clears the target exam) |
 | POST | `/api/auth/change-password` | Bearer | `{current_password, new_password}` → returns a new token. Every other device is logged out. |
+| POST | `/api/auth/delete-account` | Bearer | `{password, confirm: "DELETE"}` → deletes the account and all its data |
+| GET | `/api/auth/sessions` | Bearer | Devices you are logged in on (`current` marks this one) |
+| DELETE | `/api/auth/sessions/{id}` | Bearer | Log one device out |
+| POST | `/api/auth/logout` | Bearer | Log out this device (the token stops working) |
+| POST | `/api/auth/logout-others` | Bearer | Log out every other device → returns a new token |
+| GET | `/api/auth/features` | – | `{password_reset, reminders}`: which optional features are set up |
+| POST | `/api/auth/forgot-password` | – | `{email}` → emails a 30-minute reset link (same answer for unknown emails; 3 per hour) |
+| POST | `/api/auth/reset-password` | – | `{token, new_password}` → new password; every device is logged out |
+| GET | `/api/export` and `/api/export/mock-tests.csv` | Bearer | Download all your data as JSON / your mock tests as CSV (10 per hour) |
+| GET | `/api/search?q=` | Bearer | Search topics, notes, resources, current affairs, tasks and mock tests (5 per kind) |
+| GET / POST, PATCH / DELETE | `/api/pyqs`, `/api/pyqs/{id}` | Bearer | Previous-year questions: filters `q`, `year`, `status`, `redo`, `subject_id`, `topic_id`; counts by result |
 | GET | `/api/health` | – | Health check (used to keep Render awake, and by the app to wake it up) |
 
 Security in short: passwords are hashed with Argon2; a login lasts 7 days; failed logins are limited (5 per email and 20 per IP address in 15 minutes); sign-ups are limited to 10 per IP address per hour; requests over 1 MB are refused; CORS only allows the website addresses in `CORS_ORIGINS`; in production `/docs` is hidden and a weak `JWT_SECRET` stops the server from starting.
@@ -40,8 +51,12 @@ Security in short: passwords are hashed with Argon2; a login lasts 7 days; faile
 |---|---|---|
 | GET / POST | `/api/exams` | List exams (with progress) / create one (`name`, optional `exam_date` as `YYYY-MM-DD`) |
 | PATCH / DELETE | `/api/exams/{id}` | Edit / delete the exam **and all its subjects and topics** |
+| POST | `/api/exams/{id}/duplicate` | Copy the exam with its subjects and topics (no progress copied). Optional `name`. |
+| GET | `/api/exams/{id}/outline` | The syllabus as text: `# Subject` lines, one topic per line |
+| POST | `/api/exams/{id}/import` | `{text, preview}`: add subjects and topics from that text; existing ones are reused / skipped |
 | GET / POST | `/api/exams/{id}/subjects` | List subjects (with progress) / create one |
 | PATCH / DELETE | `/api/subjects/{id}` | Rename / delete the subject **and its topics** |
+| POST | `/api/exams/{id}/subjects/reorder` and `/api/subjects/{id}/topics/reorder` | `{ids}`: every item in the new order (anything missing or extra is refused) |
 | GET / POST | `/api/subjects/{id}/topics` | List topics / create one |
 | PATCH / DELETE | `/api/topics/{id}` | Change `name` or `status` (`not_started`, `in_progress`, `done`) / delete |
 
@@ -74,7 +89,7 @@ Dates are `YYYY-MM-DD`. **The browser sends "today"** (the server runs on UTC, w
 | PATCH | `/api/tasks/{id}` | Change `title`, `date`, `done`, `priority` or `topic_id` (`null` unlinks the topic) |
 | DELETE | `/api/tasks/{id}` | Delete a task |
 | POST | `/api/tasks/move-unfinished` | Body `{up_to_date, to_date}`: moves every unfinished task dated on or before `up_to_date` to `to_date`. Today → tomorrow, or overdue → today. |
-| GET | `/api/dashboard?today=` | Everything for the home page in one call: today's tasks, overdue count, exams (with `days_left` and progress), and topics due for revision |
+| GET | `/api/dashboard?today=` | Everything for the home page in one call: today's tasks, overdue count, exams (with `days_left` and progress), topics due for revision, and study time (`study`: today, this week, streak and the last 7 days, the same numbers as the Stats tab) |
 
 - Limits: 100 tasks per day, 10,000 tasks per user.
 - Deleting an exam, subject or topic **keeps the tasks** and only removes the topic link.
@@ -116,6 +131,7 @@ Two fields on each topic:
 | PATCH | `/api/topics/{id}` | (existing) Send `today` with `status: "done"` so the first revision lands on the right day. Without it the server's UTC date is used. |
 | GET | `/api/revisions?today=&days=&exam_id=` | `overdue` (oldest first), `due_today`, `upcoming` (the next `days` days, 14 by default, up to 90), plus `later_count`, `fully_revised`, `unscheduled` and `truncated` (more than 1,000 to show) |
 | POST | `/api/revisions/{topic_id}/done` | Body `{today}`. One revision finished: schedules the next one, or marks the topic fully revised. Can be done early. |
+| POST | `/api/revisions/{topic_id}/postpone` | Body `{today, days}` (1 to 30). Moves the revision to today + days; the stage stays the same. |
 | POST | `/api/revisions/schedule-existing` | Body `{today, exam_id?}`. Gives every finished topic with no revision date its first revision (tomorrow). Useful for topics finished before the planner existed. |
 
 **Resource library and current affairs (Phase 7)**: all need a Bearer token, and each user only sees their own data.
@@ -281,6 +297,41 @@ No paid service, no background workers: revisions, streaks and stats are worked 
 ### 4.8 After deploying
 - Back up now and then: Atlas M0 has no automatic backups. With the MongoDB Database Tools: `mongodump --uri "<your MONGODB_URI>" --out backup-2027-03-10`.
 - Updating: push to GitHub; Render and Netlify rebuild by themselves. If a page shows "Something went wrong" right after an update, press **Reload**.
+
+### 4.9 Daily reminders (optional, free)
+Reminders use **web push**: no email service and no extra account. They stay switched off until you do this once.
+1. On your computer: `cd backend`, activate the venv, run `python scripts/generate_vapid_keys.py`. It prints two lines.
+2. Render → studyroom-api → **Environment** → add:
+
+   | Name | Value |
+   |---|---|
+   | `VAPID_PUBLIC_KEY` | the first line's value |
+   | `VAPID_PRIVATE_KEY` | the second line's value (**secret**: never commit or share it) |
+   | `VAPID_SUBJECT` | `mailto:` + your email, e.g. `mailto:you@gmail.com` |
+   | `CRON_SECRET` | any long random text, e.g. from `python -c "import secrets; print(secrets.token_hex(24))"` |
+
+3. cron-job.org → edit your job (or create one): URL `https://<your-service>.onrender.com/api/reminders/run`,
+   method **POST**, every **15 minutes**, and under *Advanced → Headers* add `X-Cron-Key` = your `CRON_SECRET`.
+   This one job also keeps the backend awake, so it can replace the `/api/health` ping.
+4. In the app: **Profile → Daily reminder** → choose a time → **Turn on for this device** → **Send a test**.
+   On iPhone, reminders only work in the installed app (Add to Home Screen, iOS 16.4 or newer).
+
+### 4.10 Forgot password emails (optional, free)
+Uses **Brevo** (free plan: 300 emails a day, no credit card, no domain needed). Render's free plan blocks normal
+email (SMTP), so the app uses Brevo's HTTP API. Until this is set up, the login page has no "Forgot password?" link.
+1. Sign up at brevo.com → **Senders, domains & dedicated IPs → Senders** → add and verify your own email (e.g. your Gmail).
+2. **SMTP & API → API keys** → **Generate a new API key** → copy it (**secret**).
+3. Render → studyroom-api → **Environment** → add:
+
+   | Name | Value |
+   |---|---|
+   | `BREVO_API_KEY` | the key from step 2 (**secret**: never commit or share it) |
+   | `MAIL_FROM` | the sender email you verified in step 1 |
+   | `MAIL_FROM_NAME` | `Study Room` (the name people see) |
+   | `FRONTEND_URL` | your Netlify address, e.g. `https://my-studyroom.netlify.app` (the email link points here) |
+
+4. Check: log out → **Forgot password?** → your email → open the link → choose a new password.
+   Mails from a Gmail address sent through Brevo may land in spam at first.
 
 ---
 

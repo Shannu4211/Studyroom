@@ -24,16 +24,28 @@ class UserCreate(BaseModel):
         return v or None
 
 
+MAX_DAILY_GOAL = 720  # 12 hours
+
+
 class UserUpdate(BaseModel):
     """Profile edit: send only what changed. null (or "") clears the target exam."""
 
     name: Name | None = None
     target_exam: TargetExam | None = None
+    # Minutes of study per day. 0 = no goal. Otherwise 15 to 720 (12 hours).
+    daily_goal_minutes: int | None = Field(default=None, ge=0, le=MAX_DAILY_GOAL)
 
     @field_validator("target_exam")
     @classmethod
     def _empty(cls, v):
         return v or None
+
+    @field_validator("daily_goal_minutes")
+    @classmethod
+    def _goal(cls, v):
+        if v is not None and 0 < v < 15:
+            raise ValueError("A daily goal must be 0 (no goal) or at least 15 minutes")
+        return v
 
 
 class PasswordChange(BaseModel):
@@ -41,11 +53,17 @@ class PasswordChange(BaseModel):
     new_password: str = Field(min_length=MIN_PASSWORD, max_length=MAX_PASSWORD)
 
 
+class DeleteAccount(BaseModel):
+    password: str = Field(min_length=1, max_length=MAX_PASSWORD)
+    confirm: str  # must be the word DELETE, so it can't happen by accident
+
+
 class UserOut(BaseModel):
     id: str
     name: str
     email: EmailStr
     target_exam: str | None = None
+    daily_goal_minutes: int = 0  # 0 = no daily study goal
     created_at: datetime
 
 
@@ -61,5 +79,6 @@ def user_to_out(doc: dict) -> UserOut:
         name=doc["name"],
         email=doc["email"],
         target_exam=doc.get("target_exam"),
+        daily_goal_minutes=doc.get("daily_goal_minutes", 0),
         created_at=as_utc(doc["created_at"]),
     )

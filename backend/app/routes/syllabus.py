@@ -5,7 +5,9 @@ so one user can never read or change another user's data.
 """
 from datetime import datetime, timezone
 
+from bson import ObjectId
 from fastapi import APIRouter, Depends, HTTPException, Response, status
+from pydantic import BaseModel, Field
 
 from app.core.database import get_db
 from app.core.objectid import get_owned
@@ -51,7 +53,7 @@ async def _unlink_subjects(db, user: dict, subject_match: dict) -> None:
     `subject_match` picks the subjects that are about to be deleted,
     e.g. {"subject_id": id} or {"subject_id": {"$in": ids}}.
     """
-    for collection in (db.notes, db.study_sessions, db.resources):
+    for collection in (db.notes, db.study_sessions, db.resources, db.pyqs):
         await collection.update_many(
             {"user_id": user["_id"], **subject_match},
             {"$set": {"subject_id": None, "topic_id": None}},
@@ -79,6 +81,7 @@ async def _unlink_topics(db, user: dict, topic_match: dict) -> None:
         (db.tasks, "topic_id"),
         (db.study_sessions, "topic_id"),
         (db.resources, "topic_id"),
+        (db.pyqs, "topic_id"),
         (db.current_affairs, "linked_topic_id"),
     ):
         await collection.update_many({"user_id": user["_id"], field: topic_ids}, {"$set": {field: None}})
@@ -262,4 +265,38 @@ async def delete_topic(topic_id: str, user: dict = Depends(get_current_user)):
     topic = await get_owned(db.topics, topic_id, user, "Topic")
     await _unlink_topics(db, user, {"_id": topic["_id"]})
     await db.topics.delete_one({"_id": topic["_id"], "user_id": user["_id"]})
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+# ---------- Reordering (update #8) ----------
+class OrderBody(BaseModel):
+    ids: list[str] = Field(max_length=MAX_TOPICS_PER_SUBJECT)  # every item, in the new order
+
+
+async def _apply_order(collection, user: dict, parent_query: dict, ids: list[str], label: str) -> None:
+    """Save a new order. `ids` must be exactly the items that exist (no missing, extra or repeated ids),
+    so a stale screen can never scramble or lose anything."""
+    existing = await collection.find({"user_id": user["_id"], **parent_query}, {"_id": 1}).to_list()
+    existing_ids = {str(d["_id"]) for d in existing}
+    if len(ids) != len(set(ids)) or set(ids) != existing_ids:
+        raise HTTPException(
+            status.HTTP_400_BAD_REQUEST, f"The list of {label} has changed. Reload the page and try again."
+        )
+    for position, item_id in enumerate(ids):
+        await collection.update_one({"_id": ObjectId(item_id), "user_id": user["_id"]}, {"$set": {"order": position}})
+
+
+@router.post("/exams/{exam_id}/subjects/reorder", status_code=status.HTTP_204_NO_CONTENT)
+async def reorder_subjects(exam_id: str, data: OrderBody, user: dict = Depends(get_current_user)):
+    db = get_db()
+    exam = await get_owned(db.exams, exam_id, user, "Exam")
+    await _apply_order(db.subjects, user, {"exam_id": exam["_id"]}, data.ids, "subjects")
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.post("/subjects/{subject_id}/topics/reorder", status_code=status.HTTP_204_NO_CONTENT)
+async def reorder_topics(subject_id: str, data: OrderBody, user: dict = Depends(get_current_user)):
+    db = get_db()
+    subject = await get_owned(db.subjects, subject_id, user, "Subject")
+    await _apply_order(db.topics, user, {"subject_id": subject["_id"]}, data.ids, "topics")
     return Response(status_code=status.HTTP_204_NO_CONTENT)

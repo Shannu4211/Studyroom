@@ -6,6 +6,8 @@ import {
   DEFAULT_SETTINGS,
   formatClock,
   formatDuration,
+  goalProgress,
+  GOAL_OPTIONS,
   IDLE,
   isFinished,
   normalizeSettings,
@@ -219,4 +221,12 @@ test('durations are easy to read', () => {
   assert.equal(formatDuration(60), '1 h')
   assert.equal(formatDuration(85), '1 h 25 min')
   assert.equal(formatDuration(600), '10 h')
+})
+
+test('daily goal progress', () => {
+  assert.equal(goalProgress(30, 0), null) // no goal
+  assert.deepEqual(goalProgress(30, 120), { percent: 25, done: false })
+  assert.deepEqual(goalProgress(120, 120), { percent: 100, done: true })
+  assert.deepEqual(goalProgress(200, 120), { percent: 100, done: true }) // never above 100
+  assert.ok(GOAL_OPTIONS.every((m) => m === 0 || (m >= 15 && m <= 720))) // same limits as the server
 })

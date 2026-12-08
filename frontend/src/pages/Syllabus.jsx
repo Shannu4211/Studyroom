@@ -19,6 +19,7 @@ export default function Syllabus() {
   const [toDelete, setToDelete] = useState(null) // exam waiting for delete confirmation
   const [deleting, setDeleting] = useState(false)
   const [actionError, setActionError] = useState('')
+  const [notice, setNotice] = useState('')
 
   async function createExam(data) {
     await syllabusApi.createExam(data)
@@ -30,6 +31,19 @@ export default function Syllabus() {
     await syllabusApi.updateExam(id, data)
     setEditingId(null)
     reload(true)
+  }
+
+  // Copy an exam with its subjects and topics; the copy starts with no progress.
+  async function duplicateExam(exam) {
+    setActionError('')
+    setNotice('')
+    try {
+      const copy = await syllabusApi.duplicateExam(exam.id)
+      setNotice(`Copied "${exam.name}" as "${copy.name}". Rename it with Edit.`)
+      reload(true)
+    } catch (err) {
+      setActionError(errorMessage(err))
+    }
   }
 
   async function confirmDelete() {
@@ -66,6 +80,7 @@ export default function Syllabus() {
 
       <div className="mt-6 space-y-4">
         <ErrorBox message={actionError} />
+        {notice && <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">{notice}</p>}
 
         {adding && <ExamForm submitLabel="Create exam" onSave={createExam} onCancel={() => setAdding(false)} />}
 
@@ -91,6 +106,7 @@ export default function Syllabus() {
                 key={exam.id}
                 exam={exam}
                 onEdit={() => setEditingId(exam.id)}
+                onDuplicate={() => duplicateExam(exam)}
                 onDelete={() => setToDelete(exam)}
               />
             ),
@@ -111,7 +127,7 @@ export default function Syllabus() {
 }
 
 // One exam in the list. Props: the exam, plus functions to call on edit / delete.
-function ExamCard({ exam, onEdit, onDelete }) {
+function ExamCard({ exam, onEdit, onDuplicate, onDelete }) {
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-5">
       <div className="flex items-start justify-between gap-3">
@@ -129,6 +145,9 @@ function ExamCard({ exam, onEdit, onDelete }) {
         <div className="flex shrink-0 gap-1">
           <button onClick={onEdit} className="rounded-lg px-2 py-1 text-sm text-slate-500 hover:bg-slate-100">
             Edit
+          </button>
+          <button onClick={onDuplicate} title="Copy subjects and topics into a new exam" className="rounded-lg px-2 py-1 text-sm text-slate-500 hover:bg-slate-100">
+            Copy
           </button>
           <button onClick={onDelete} className="rounded-lg px-2 py-1 text-sm text-red-600 hover:bg-red-50">
             Delete

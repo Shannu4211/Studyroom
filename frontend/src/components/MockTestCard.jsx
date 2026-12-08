@@ -36,6 +36,24 @@ export default function MockTestCard({ test, onEdit, onDelete }) {
         ))}
       </div>
 
+      {test.sections.length > 0 && (
+        <ul className="mt-3 space-y-1.5">
+          {test.sections.map((s, i) => (
+            <li key={i} className="text-xs">
+              <div className="flex justify-between gap-2">
+                <span className="truncate text-slate-600">{s.subject_name ?? s.name}</span>
+                <span className="shrink-0 text-slate-500">
+                  {formatMarks(s.scored_marks)}/{formatMarks(s.total_marks)} · {formatPercent(s.score_percent)}
+                </span>
+              </div>
+              <div className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
+                <div className={`h-full rounded-full ${s.score_percent >= 60 ? 'bg-emerald-500' : s.score_percent >= 40 ? 'bg-amber-400' : 'bg-rose-400'}`} style={{ width: `${Math.max(0, Math.min(100, s.score_percent))}%` }} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+
       {test.notes && <p className="mt-2 whitespace-pre-line wrap-break-word text-sm text-slate-600">{test.notes}</p>}
 
       <div className="mt-3 flex justify-end gap-1">

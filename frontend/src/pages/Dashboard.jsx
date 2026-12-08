@@ -4,6 +4,7 @@ import { errorMessage } from '../api/client'
 import { dashboardApi } from '../api/dashboard'
 import { tasksApi } from '../api/tasks'
 import { ErrorBox } from '../components/AuthLayout'
+import { DayBars } from '../components/Charts'
 import ProgressBar from '../components/ProgressBar'
 import { ErrorState, LoadingState } from '../components/StateViews'
 import { useAuth } from '../context/AuthContext'
@@ -11,11 +12,12 @@ import { useFetch } from '../hooks/useFetch'
 import { formatDay, todayISO } from '../utils/dates'
 import { dueLabel, stageLabel } from '../utils/revision'
 import { sortTasks, taskProgress } from '../utils/tasks'
+import { formatDuration, goalProgress } from '../utils/timer'
 
 const SHOW_TASKS = 6 // how many of today's tasks the card lists
 const SHOW_EXAMS = 5
 
-// The home page. One request (/api/dashboard) fills all four cards.
+// The home page. One request (/api/dashboard) fills all the cards.
 export default function Dashboard() {
   const { user } = useAuth()
 
@@ -56,6 +58,7 @@ export default function Dashboard() {
         {!loading && !error && data && (
           <div className="grid gap-4 md:grid-cols-2">
             <CountdownCard exams={data.exams} />
+            <StudyCard study={data.study} />
             <TasksCard tasks={data.tasks} overdueCount={data.overdue_count} onToggle={toggleTask} />
             <SyllabusCard exams={data.exams} />
             <RevisionCard revision={data.revision} />
@@ -115,6 +118,62 @@ function CountdownCard({ exams }) {
           )}
         </div>
       )}
+    </Card>
+  )
+}
+
+// Study time from the focus timer: today, the streak, this week and the last 7 days.
+// Props: study = { today_minutes, week_minutes, streak: { current, longest }, daily: [{ date, minutes }] }
+function StudyCard({ study }) {
+  const { today_minutes, week_minutes, streak, daily, goal_minutes } = study
+  const goal = goalProgress(today_minutes, goal_minutes) // null when there is no daily goal
+  const days = (n) => `${n} ${n === 1 ? 'day' : 'days'}`
+  let streakText = goal ? 'Reach your goal today to start a streak' : 'Study today to start a streak'
+  if (streak.current > 0) streakText = `🔥 ${days(streak.current)} in a row`
+  else if (streak.longest > 0) streakText = `Best streak so far: ${days(streak.longest)}`
+
+  return (
+    <Card title="Study time" link="/timer?tab=stats" linkText="All stats →">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+        <div>
+          <p className="text-4xl font-semibold text-indigo-600">{formatDuration(today_minutes)}</p>
+          <p className="text-sm text-slate-500">today</p>
+        </div>
+        <div className="text-right text-sm text-slate-600">
+          <p className="font-medium">{streakText}</p>
+          <p>This week: {formatDuration(week_minutes)}</p>
+        </div>
+      </div>
+
+      {goal ? (
+        <div className="mt-3">
+          <div className="h-2 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={goal.percent} aria-valuemin={0} aria-valuemax={100} aria-label="Daily goal">
+            <div className={`h-full rounded-full ${goal.done ? 'bg-emerald-500' : 'bg-indigo-500'}`} style={{ width: `${goal.percent}%` }} />
+          </div>
+          <p className="mt-1 text-xs text-slate-500">
+            {goal.done ? `🎉 Goal reached: ${formatDuration(goal_minutes)} a day` : `${goal.percent}% of your ${formatDuration(goal_minutes)} goal`}
+          </p>
+        </div>
+      ) : (
+        <p className="mt-2 text-xs text-slate-500">
+          <Link to="/profile" className="text-indigo-600 hover:underline">
+            Set a daily goal →
+          </Link>
+        </p>
+      )}
+
+      {today_minutes === 0 && (
+        <p className="mt-3 text-sm text-slate-500">
+          No study yet today.{' '}
+          <Link to="/timer" className="font-medium text-indigo-600 hover:underline">
+            Start a focus session →
+          </Link>
+        </p>
+      )}
+
+      <div className="mt-4">
+        <DayBars days={daily} compact />
+      </div>
     </Card>
   )
 }

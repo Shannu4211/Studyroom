@@ -8,11 +8,12 @@ const shortMinutes = (m) => (m === 0 ? '' : m < 60 ? `${m}m` : `${Math.round(m /
 
 // Seven columns, one per day.
 // Props: days = [{ date: 'YYYY-MM-DD', minutes }] (oldest first, today last)
-export function DayBars({ days }) {
+//        compact = a shorter chart (used on the Dashboard card)
+export function DayBars({ days, compact = false }) {
   const max = Math.max(...days.map((d) => d.minutes), 1)
   const summary = days.map((d) => `${weekdayShort(d.date)} ${formatDuration(d.minutes)}`).join(', ')
   return (
-    <div role="img" aria-label={`Study time in the last 7 days: ${summary}`} className="flex h-44 items-stretch gap-2">
+    <div role="img" aria-label={`Study time in the last 7 days: ${summary}`} className={`flex items-stretch gap-2 ${compact ? 'h-28' : 'h-44'}`}>
       {days.map((day, index) => {
         const isToday = index === days.length - 1
         const height = day.minutes === 0 ? 0 : Math.max(4, (day.minutes / max) * 100) // a tiny bar still shows

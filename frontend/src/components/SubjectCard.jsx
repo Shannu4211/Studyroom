@@ -3,6 +3,7 @@ import { errorMessage } from '../api/client'
 import { syllabusApi } from '../api/syllabus'
 import { ErrorBox } from './AuthLayout'
 import ProgressBar from './ProgressBar'
+import MoveButtons from './MoveButtons'
 import TopicList from './TopicList'
 
 // One subject. Click the header to open / close its topics.
@@ -10,7 +11,8 @@ import TopicList from './TopicList'
 //   subject   - { id, name, progress, ... } from the API
 //   onChanged - tell the parent to reload the subjects (so progress % updates)
 //   onDelete  - ask the parent to show the "are you sure?" popup
-export default function SubjectCard({ subject, onChanged, onDelete }) {
+//   move      - { onMove, isFirst, isLast } for the ▲ ▼ buttons (optional)
+export default function SubjectCard({ subject, onChanged, onDelete, move }) {
   const [open, setOpen] = useState(false)
   const [editing, setEditing] = useState(false)
   const [name, setName] = useState(subject.name)
@@ -63,6 +65,7 @@ export default function SubjectCard({ subject, onChanged, onDelete }) {
             </form>
           ) : (
             <>
+              {move && <MoveButtons {...move} label={subject.name} />}
               <button
                 onClick={() => setOpen(!open)}
                 aria-expanded={open}

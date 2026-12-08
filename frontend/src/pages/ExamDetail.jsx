@@ -4,11 +4,13 @@ import { errorMessage } from '../api/client'
 import { syllabusApi } from '../api/syllabus'
 import { ErrorBox } from '../components/AuthLayout'
 import ConfirmDialog from '../components/ConfirmDialog'
+import ImportPanel from '../components/ImportPanel'
 import ProgressBar from '../components/ProgressBar'
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews'
 import SubjectCard from '../components/SubjectCard'
 import { useFetch } from '../hooks/useFetch'
 import { daysLeftText, formatDay } from '../utils/dates'
+import { moveItem } from '../utils/subjects'
 
 // Page: one exam with its subjects (each subject opens to show its topics).
 export default function ExamDetail() {
@@ -28,6 +30,34 @@ export default function ExamDetail() {
   const [actionError, setActionError] = useState('')
 
   // Called by children when topics change: refresh subjects (and the exam) quietly.
+  const [showImport, setShowImport] = useState(false)
+  const [copyNote, setCopyNote] = useState('')
+
+  // Copy the syllabus as text, e.g. to send to a friend, who pastes it with "Import topics".
+  async function copyAsText() {
+    setCopyNote('')
+    try {
+      const { text } = await syllabusApi.outline(examId)
+      await navigator.clipboard.writeText(text)
+      setCopyNote('Copied! Paste it anywhere, or into "Import topics" of another exam.')
+    } catch (err) {
+      setCopyNote(err?.response ? errorMessage(err) : "Couldn't copy: your browser blocked the clipboard.")
+    }
+  }
+
+  // ▲ ▼ on a subject: show the new order at once, then save it (reload if saving fails).
+  async function moveSubject(index, direction) {
+    const next = moveItem(subjects.data, index, direction)
+    if (next === subjects.data) return
+    subjects.setData(next)
+    try {
+      await syllabusApi.reorderSubjects(examId, next.map((s) => s.id))
+    } catch (err) {
+      setActionError(errorMessage(err))
+      subjects.reload(true)
+    }
+  }
+
   const refreshProgress = () => {
     subjects.reload(true)
     exam.reload(true)
@@ -104,6 +134,21 @@ export default function ExamDetail() {
         </div>
       </div>
 
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <button onClick={() => setShowImport(!showImport)} className="rounded-lg px-3 py-1.5 text-sm text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">
+          {showImport ? 'Hide import' : 'Import topics'}
+        </button>
+        <button onClick={copyAsText} className="rounded-lg px-3 py-1.5 text-sm text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">
+          Copy as text
+        </button>
+        {copyNote && <span className="text-xs text-slate-500">{copyNote}</span>}
+      </div>
+      {showImport && (
+        <div className="mt-3">
+          <ImportPanel examId={examId} onImported={refreshProgress} onClose={() => setShowImport(false)} />
+        </div>
+      )}
+
       <h2 className="mt-8 text-lg font-semibold">Subjects</h2>
 
       <form onSubmit={addSubject} className="mt-3 flex gap-2">
@@ -132,12 +177,13 @@ export default function ExamDetail() {
         )}
         {!subjects.loading &&
           !subjects.error &&
-          subjects.data?.map((subject) => (
+          subjects.data?.map((subject, index) => (
             <SubjectCard
               key={subject.id}
               subject={subject}
               onChanged={refreshProgress}
               onDelete={() => setToDelete(subject)}
+              move={{ onMove: (d) => moveSubject(index, d), isFirst: index === 0, isLast: index === subjects.data.length - 1 }}
             />
           ))}
       </div>

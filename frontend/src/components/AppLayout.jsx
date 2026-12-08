@@ -1,7 +1,9 @@
 import { useState } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import ErrorBoundary from './ErrorBoundary'
+import InstallAppButton from './InstallAppButton'
+import ThemeToggle from './ThemeToggle'
 import { useTimer } from '../context/TimerContext'
 import { navItems } from '../nav'
 
@@ -56,6 +58,8 @@ export default function AppLayout() {
           <TimerChip />
         </div>
 
+        <SearchBox onDone={closeMenu} />
+
         <nav className="flex-1 overflow-y-auto px-3 pb-3">
           {navItems.map((item) => (
             // NavLink knows if it matches the current URL, so we can highlight it.
@@ -89,6 +93,10 @@ export default function AppLayout() {
             <button onClick={logout} className="rounded-lg px-2 py-1 text-sm text-slate-600 hover:bg-slate-100">
               Log out
             </button>
+          </div>
+          <InstallAppButton className="mt-1 -ml-2" />
+          <div className="mt-2">
+            <ThemeToggle />
           </div>
         </div>
       </aside>
@@ -135,5 +143,30 @@ function Brand() {
       <span className="grid h-8 w-8 place-items-center rounded-lg bg-indigo-600 text-white">S</span>
       Study Room
     </div>
+  )
+}
+
+// The search box at the top of the menu: opens /search?q=...
+function SearchBox({ onDone }) {
+  const navigate = useNavigate()
+  const [text, setText] = useState('')
+  function submit(e) {
+    e.preventDefault()
+    if (text.trim().length < 2) return
+    navigate(`/search?q=${encodeURIComponent(text.trim())}`)
+    onDone()
+  }
+  return (
+    <form onSubmit={submit} className="px-3 pb-3" role="search">
+      <input
+        type="search"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        maxLength={100}
+        placeholder="🔍 Search everything…"
+        aria-label="Search everything"
+        className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm outline-none focus:border-indigo-500"
+      />
+    </form>
   )
 }

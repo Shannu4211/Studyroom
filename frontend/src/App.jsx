@@ -11,15 +11,20 @@ import { LoadingState } from './components/StateViews'
 import CurrentAffairs from './pages/CurrentAffairs'
 import Dashboard from './pages/Dashboard'
 import ExamDetail from './pages/ExamDetail'
+import ForgotPassword from './pages/ForgotPassword'
 import Login from './pages/Login'
 import MockTests from './pages/MockTests'
 import NotFound from './pages/NotFound'
 import Notes from './pages/Notes'
 import Planner from './pages/Planner'
 import Profile from './pages/Profile'
+import Pyqs from './pages/Pyqs'
 import Register from './pages/Register'
+import ResetPassword from './pages/ResetPassword'
 import Resources from './pages/Resources'
+import Review from './pages/Review'
 import Revision from './pages/Revision'
+import Search from './pages/Search'
 import Syllabus from './pages/Syllabus'
 import Timer from './pages/Timer'
 
@@ -40,6 +45,8 @@ export default function App() {
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
 
             {/* Every page inside this route is wrapped in the login check + the sidebar layout.
                 TimerProvider sits above the pages, so the focus timer keeps running while you move around. */}
@@ -61,7 +68,10 @@ export default function App() {
               <Route path="resources" element={<Resources />} />
               <Route path="current-affairs" element={<CurrentAffairs />} />
               <Route path="mock-tests" element={<MockTests />} />
+              <Route path="pyqs" element={<Pyqs />} />
+              <Route path="review" element={<Review />} />
               <Route path="profile" element={<Profile />} />
+              <Route path="search" element={<Search />} />
               <Route path="notes" element={<Notes />} />
               {/* The editor is loaded on demand: TipTap is big and only this page needs it. */}
               <Route

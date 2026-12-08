@@ -56,6 +56,24 @@ export default function Revision() {
     }
   }
 
+  // "Tomorrow" / "+3 days": move the revision without doing it.
+  async function postpone(item, days) {
+    setBusyId(item.topic_id)
+    setActionError('')
+    setNotice('')
+    try {
+      const result = await revisionsApi.postpone(item.topic_id, today, days)
+      const drop = (list) => list.filter((i) => i.topic_id !== item.topic_id)
+      setData((d) => ({ ...d, overdue: drop(d.overdue), due_today: drop(d.due_today), upcoming: drop(d.upcoming) }))
+      setNotice(`Moved "${item.topic_name}" to ${weekdayShort(result.next_revision_at)} ${formatShort(result.next_revision_at)}.`)
+      reload(true)
+    } catch (err) {
+      setActionError(errorMessage(err))
+    } finally {
+      setBusyId(null)
+    }
+  }
+
   async function scheduleExisting() {
     setScheduling(true)
     setActionError('')
@@ -163,13 +181,14 @@ export default function Revision() {
               />
             ) : (
               <>
-                <Section title="Overdue" tone="warn" items={data.overdue} busyId={busyId} onDone={markDone} />
+                <Section title="Overdue" tone="warn" items={data.overdue} busyId={busyId} onDone={markDone} onPostpone={postpone} />
                 <Section
                   title="Due today"
                   tone="today"
                   items={data.due_today}
                   busyId={busyId}
                   onDone={markDone}
+                  onPostpone={postpone}
                   emptyText={data.overdue.length === 0 ? 'Nothing due today 🎉' : 'Nothing else due today.'}
                 />
                 <Section
@@ -185,7 +204,7 @@ export default function Revision() {
 
             {!nothingListed && (
               <p className="text-xs text-slate-500">
-                Revised early? You can mark an upcoming one as done too. The next date is counted from today.{' '}
+                Revised early? You can mark an upcoming one as done too. Not today? Use Tomorrow or +3 days. Next dates are counted from today.{' '}
                 <Link to="/syllabus" className="text-indigo-600 hover:underline">
                   Go to Syllabus
                 </Link>
@@ -208,7 +227,8 @@ function SummaryChip({ label, value, tone }) {
 }
 
 // One group of revisions (Overdue / Due today / Upcoming). An empty Overdue group is hidden.
-function Section({ title, tone, items, busyId, onDone, emptyText, footer }) {
+// onPostpone is only given for Overdue and Due today (upcoming ones aren't due yet).
+function Section({ title, tone, items, busyId, onDone, onPostpone, emptyText, footer }) {
   if (items.length === 0 && !emptyText) return null
   const border = tone === 'warn' ? 'border-amber-200 bg-amber-50/40' : 'border-slate-200 bg-white'
   return (
@@ -227,6 +247,7 @@ function Section({ title, tone, items, busyId, onDone, emptyText, footer }) {
               early={tone === 'later'}
               busy={busyId === item.topic_id}
               onDone={() => onDone(item)}
+              onPostpone={onPostpone ? (days) => onPostpone(item, days) : null}
             />
           ))}
         </ul>
@@ -236,10 +257,10 @@ function Section({ title, tone, items, busyId, onDone, emptyText, footer }) {
   )
 }
 
-function RevisionRow({ item, early, busy, onDone }) {
+function RevisionRow({ item, early, busy, onDone, onPostpone }) {
   const when = item.days > 1 ? `${dueLabel(item.days)} · ${weekdayShort(item.due_date)} ${formatShort(item.due_date)}` : dueLabel(item.days)
   return (
-    <li className="flex items-center gap-3 py-3">
+    <li className="flex flex-wrap items-center gap-3 py-3">
       <div className="min-w-0 flex-1">
         <p className="wrap-break-word font-medium">{item.topic_name}</p>
         <Link to={`/syllabus/${item.exam_id}`} className="text-xs text-slate-500 hover:underline">
@@ -250,6 +271,16 @@ function RevisionRow({ item, early, busy, onDone }) {
           <span className={`rounded-full px-2 py-0.5 ${item.days < 0 ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-600'}`}>{when}</span>
         </div>
       </div>
+      {onPostpone && (
+        <div className="flex shrink-0 gap-1" role="group" aria-label={`Postpone ${item.topic_name}`}>
+          <button onClick={() => onPostpone(1)} disabled={busy} className="rounded-lg px-2 py-2 text-xs text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50 disabled:opacity-60">
+            Tomorrow
+          </button>
+          <button onClick={() => onPostpone(3)} disabled={busy} className="rounded-lg px-2 py-2 text-xs text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50 disabled:opacity-60">
+            +3 days
+          </button>
+        </div>
+      )}
       <button
         onClick={onDone}
         disabled={busy}

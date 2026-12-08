@@ -5,6 +5,8 @@ import { syllabusApi } from '../api/syllabus'
 import { useFetch } from '../hooks/useFetch'
 import { todayISO } from '../utils/dates'
 import { topicRevisionChip } from '../utils/revision'
+import { moveItem } from '../utils/subjects'
+import MoveButtons from './MoveButtons'
 import { ErrorBox } from './AuthLayout'
 import { EmptyState, ErrorState, LoadingState } from './StateViews'
 
@@ -77,6 +79,19 @@ export default function TopicList({ subjectId, onChanged }) {
     }
   }
 
+  // ▲ ▼ on a topic: show the new order at once, then save it (reload if saving fails).
+  async function moveTopic(index, direction) {
+    const next = moveItem(topics, index, direction)
+    if (next === topics) return
+    setTopics(next)
+    try {
+      await syllabusApi.reorderTopics(subjectId, next.map((t) => t.id))
+    } catch (err) {
+      setActionError(errorMessage(err))
+      reload(true)
+    }
+  }
+
   if (loading) return <LoadingState text="Loading topics…" />
   if (error) return <ErrorState message={error} onRetry={reload} />
 
@@ -88,13 +103,14 @@ export default function TopicList({ subjectId, onChanged }) {
         <EmptyState title="No topics yet" hint="Add the first topic below." />
       ) : (
         <ul className="divide-y divide-slate-100">
-          {topics.map((topic) => (
+          {topics.map((topic, index) => (
             <TopicRow
               key={topic.id}
               topic={topic}
               onStatus={(status) => changeStatus(topic, status)}
               onRename={(name) => renameTopic(topic, name)}
               onDelete={() => removeTopic(topic)}
+              move={{ onMove: (d) => moveTopic(index, d), isFirst: index === 0, isLast: index === topics.length - 1 }}
             />
           ))}
         </ul>
@@ -120,7 +136,7 @@ export default function TopicList({ subjectId, onChanged }) {
   )
 }
 
-function TopicRow({ topic, onStatus, onRename, onDelete }) {
+function TopicRow({ topic, onStatus, onRename, onDelete, move }) {
   const [editing, setEditing] = useState(false)
   const [name, setName] = useState(topic.name)
   const current = STATUSES.find((s) => s.value === topic.status)
@@ -165,6 +181,7 @@ function TopicRow({ topic, onStatus, onRename, onDelete }) {
         </form>
       ) : (
         <>
+          <MoveButtons {...move} label={topic.name} />
           <span className={`min-w-0 flex-1 wrap-break-word text-sm ${topic.status === 'done' ? 'text-slate-400 line-through' : ''}`}>
             {topic.name}
           </span>

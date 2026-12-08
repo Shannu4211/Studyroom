@@ -406,3 +406,41 @@ def test_users_cannot_see_or_revise_each_others_topics(client, fake_db):
     alice = revisions(client, a)
     assert names(alice["due_today"]) == ["Alice topic"] and alice["due_today"][0]["revision_number"] == 1
     assert alice["unscheduled"] == 1
+
+
+# ---------- update #4: postpone ----------
+def postpone(client, auth, topic_id, today, days):
+    return client.post(f"/api/revisions/{topic_id}/postpone", json={"today": today, "days": days}, headers=auth)
+
+
+def test_postpone_moves_an_overdue_revision_and_keeps_its_stage(client, auth, syllabus):
+    _, subject = syllabus
+    topic = topic_due_on(client, auth, subject["id"], "Late one", "2027-03-02")
+    revise(client, auth, topic["id"], "2027-03-02")  # revision 2 now due on the 9th, overdue on the 10th
+    r = postpone(client, auth, topic["id"], TODAY, 1)
+    assert r.status_code == 200
+    assert r.json() == {"topic_id": topic["id"], "revision_stage": 1, "next_revision_at": "2027-03-11", "fully_revised": False}
+    data = revisions(client, auth)
+    assert data["overdue"] == [] and names(data["upcoming"]) == ["Late one"]
+    assert data["upcoming"][0]["revision_number"] == 2  # still the same revision
+    assert postpone(client, auth, topic["id"], TODAY, 3).json()["next_revision_at"] == "2027-03-13"
+
+
+def test_postpone_checks(client, auth, syllabus, fake_db):
+    _, subject = syllabus
+    topic = topic_due_on(client, auth, subject["id"], "T", TODAY)
+    assert postpone(client, auth, topic["id"], TODAY, 0).status_code == 422
+    assert postpone(client, auth, topic["id"], TODAY, 31).status_code == 422
+    assert postpone(client, auth, topic["id"], "tomorrow", 1).status_code == 422
+    not_done = add_topic(client, auth, subject["id"], "Not done")
+    assert postpone(client, auth, not_done["id"], TODAY, 1).status_code == 400
+    assert postpone(client, auth, FAKE_ID, TODAY, 1).status_code == 404
+
+
+def test_postpone_only_your_own_topics(client):
+    a = make_user(client, "Alice", "alice@test.com")
+    b = make_user(client, "Bob", "bob@test.com")
+    subject = add_subject(client, a, add_exam(client, a)["id"])
+    topic = topic_due_on(client, a, subject["id"], "Alice topic", TODAY)
+    assert postpone(client, b, topic["id"], TODAY, 3).status_code == 404
+    assert revisions(client, a)["due_today"][0]["due_date"] == TODAY  # unchanged

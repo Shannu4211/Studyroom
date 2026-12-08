@@ -20,7 +20,9 @@ from app.schemas.mock_tests import (
     MockTestOut,
     MockTestSummary,
     MockTestUpdate,
+    SubjectPerformance,
     WeakSubjectCount,
+    check_sections,
     accuracy_percent,
     check_numbers,
     mock_test_to_out,
@@ -49,10 +51,23 @@ async def _subject_oids(db, user: dict, subject_ids: list[str]) -> list[ObjectId
     return oids
 
 
+async def _sections(db, user: dict, sections) -> list[dict]:
+    """Check section subjects belong to this user and turn sections into stored documents."""
+    out = []
+    for s in sections:
+        subject_oid = None
+        if s.subject_id:
+            subject_oid = (await get_owned(db.subjects, s.subject_id, user, "Subject"))["_id"]
+        out.append({"name": s.name, "subject_id": subject_oid, "total_marks": s.total_marks, "scored_marks": s.scored_marks})
+    return out
+
+
 async def _to_out(db, user_id, docs: list[dict]) -> list[MockTestOut]:
     """Add exam and subject names (one query each, not one per test)."""
     exam_ids = list({d["exam_id"] for d in docs if d.get("exam_id")})
-    subject_ids = list({s for d in docs for s in d.get("weak_subject_ids", [])})
+    weak_ids = {s for d in docs for s in d.get("weak_subject_ids", [])}
+    section_ids = {s["subject_id"] for d in docs for s in d.get("sections", []) if s.get("subject_id")}
+    subject_ids = list(weak_ids | section_ids)
     exams: dict = {}
     subjects: dict = {}
     if exam_ids:
@@ -90,11 +105,11 @@ async def list_mock_tests(
 async def summary(exam_id: str | None = None, user: dict = Depends(get_current_user)):
     db = get_db()
     query = await _filter(db, user, exam_id)
-    fields = {"name": 1, "date": 1, "created_at": 1, "weak_subject_ids": 1, **{f: 1 for f in NUMBER_FIELDS}}
+    fields = {"name": 1, "date": 1, "created_at": 1, "weak_subject_ids": 1, "sections": 1, **{f: 1 for f in NUMBER_FIELDS}}
     # Oldest first. At most 2,000 small documents per user, so this is quick.
     docs = await db.mock_tests.find(query, fields).sort([("date", 1), ("created_at", 1), ("_id", 1)]).to_list(MAX_MOCK_TESTS_PER_USER)
     if not docs:
-        return MockTestSummary(count=0, trend=[], weak_subjects=[])
+        return MockTestSummary(count=0, trend=[], weak_subjects=[], subject_performance=[])
 
     scores = [score_percent(d) for d in docs]
     accuracies = [a for a in (accuracy_percent(d) for d in docs) if a is not None]
@@ -108,6 +123,31 @@ async def summary(exam_id: str | None = None, user: dict = Depends(get_current_u
     weak = [WeakSubjectCount(id=str(s), name=names[s], count=n) for s, n in counts.items() if s in names]
     weak.sort(key=lambda w: (-w.count, w.name))
 
+    # Subject performance from section marks: average % per subject (or section name), weakest first.
+    section_subjects = list({s["subject_id"] for d in docs for s in d.get("sections", []) if s.get("subject_id")})
+    if section_subjects:
+        rows = await db.subjects.find({"user_id": user["_id"], "_id": {"$in": section_subjects}}, {"name": 1}).to_list()
+        names.update({r["_id"]: r["name"] for r in rows})
+    groups: dict = {}
+    for d in docs:
+        for s in d.get("sections", []):
+            linked = s.get("subject_id") if s.get("subject_id") in names else None
+            key = linked or s["name"].casefold()
+            group = groups.setdefault(key, {"name": names.get(linked, s["name"]), "subject_id": linked, "percents": []})
+            group["percents"].append(s["scored_marks"] * 100 / s["total_marks"])
+    performance = sorted(
+        (
+            SubjectPerformance(
+                name=g["name"],
+                subject_id=str(g["subject_id"]) if g["subject_id"] else None,
+                tests=len(g["percents"]),
+                average_percent=round(sum(g["percents"]) / len(g["percents"]), 1),
+            )
+            for g in groups.values()
+        ),
+        key=lambda p: (p.average_percent, p.name),
+    )
+
     return MockTestSummary(
         count=len(docs),
         average_score_percent=round(sum(scores) / len(scores), 1),
@@ -116,6 +156,7 @@ async def summary(exam_id: str | None = None, user: dict = Depends(get_current_u
         average_accuracy_percent=round(sum(accuracies) / len(accuracies), 1) if accuracies else None,
         trend=[trend_point(d) for d in docs[-TREND_POINTS:]],
         weak_subjects=weak[:10],
+        subject_performance=performance,
     )
 
 
@@ -127,7 +168,8 @@ async def create_mock_test(data: MockTestCreate, user: dict = Depends(get_curren
     now = datetime.now(timezone.utc)
     doc = {
         "user_id": user["_id"],
-        **data.model_dump(exclude={"exam_id", "weak_subject_ids"}),
+        **data.model_dump(exclude={"exam_id", "weak_subject_ids", "sections"}),
+        "sections": await _sections(db, user, data.sections),
         "exam_id": await _exam_oid(db, user, data.exam_id),
         "weak_subject_ids": await _subject_oids(db, user, data.weak_subject_ids),
         "created_at": now,
@@ -145,7 +187,10 @@ async def update_mock_test(test_id: str, data: MockTestUpdate, user: dict = Depe
     sent = data.model_dump(exclude_unset=True)
 
     clearable = ("exam_id", "total_questions", "time_taken_min")
-    changes = {k: v for k, v in sent.items() if k not in clearable and k != "weak_subject_ids" and v is not None}
+    skip = ("weak_subject_ids", "sections")
+    changes = {k: v for k, v in sent.items() if k not in clearable and k not in skip and v is not None}
+    if data.sections is not None:
+        changes["sections"] = await _sections(db, user, data.sections)
     for field in ("total_questions", "time_taken_min"):
         if field in sent:
             changes[field] = sent[field]
@@ -158,6 +203,7 @@ async def update_mock_test(test_id: str, data: MockTestUpdate, user: dict = Depe
     merged = {f: changes[f] if f in changes else test.get(f) for f in NUMBER_FIELDS}
     try:
         check_numbers(**merged)
+        check_sections(changes.get("sections", test.get("sections", [])), merged["total_marks"])
     except ValueError as e:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(e))
 

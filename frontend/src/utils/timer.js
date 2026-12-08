@@ -195,3 +195,13 @@ export function formatDuration(totalMinutes) {
   if (hours === 0) return `${minutes} min`
   return minutes === 0 ? `${hours} h` : `${hours} h ${minutes} min`
 }
+
+// Choices for the daily study goal (minutes; 0 = no goal). Same limits as the server: 15 to 720.
+export const GOAL_OPTIONS = [0, 30, 60, 90, 120, 180, 240, 300, 360, 480, 600, 720]
+
+// How far along today's goal is: { percent (0-100), done (goal reached?) }, or null when there is no goal.
+export function goalProgress(todayMinutes, goalMinutes) {
+  if (!goalMinutes) return null
+  const percent = Math.min(100, Math.round((todayMinutes * 100) / goalMinutes))
+  return { percent, done: todayMinutes >= goalMinutes }
+}

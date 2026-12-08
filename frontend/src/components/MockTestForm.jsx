@@ -27,6 +27,11 @@ export default function MockTestForm({ initial, exams, subjects, onSave, onCance
     notes: initial?.notes ?? '',
   })
   const [weak, setWeak] = useState(initial?.weak_subjects.map((s) => s.id) ?? [])
+  // Marks per subject (optional). Each row: { name, subject_id, total, scored } (numbers as text while typing).
+  const [sections, setSections] = useState(
+    (initial?.sections ?? []).map((s) => ({ name: s.name, subject_id: s.subject_id ?? '', total: String(s.total_marks), scored: String(s.scored_marks) })),
+  )
+  const setSection = (i, changes) => setSections((rows) => rows.map((r, j) => (j === i ? { ...r, ...changes } : r)))
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
@@ -59,6 +64,9 @@ export default function MockTestForm({ initial, exams, subjects, onSave, onCance
       time_taken_min: optional(form.time_taken_min),
       weak_subject_ids: weak,
       notes: form.notes,
+      sections: sections
+        .filter((r) => r.name.trim() && r.total.trim() !== '')
+        .map((r) => ({ name: r.name.trim(), subject_id: r.subject_id || null, total_marks: Number(r.total), scored_marks: num(r.scored) })),
     }
     const problem = numbersProblem(data) // the same checks as the server, shown at once
     if (problem) return setError(problem)
@@ -131,6 +139,48 @@ export default function MockTestForm({ initial, exams, subjects, onSave, onCance
         </div>
       </div>
       <p className="-mt-2 text-xs text-slate-500">Scored marks can be negative (negative marking).</p>
+
+      <div>
+        <span className="mb-1 block text-sm font-medium text-slate-700">
+          Marks per subject <span className="font-normal text-slate-400">(optional, shows your strong and weak subjects in numbers)</span>
+        </span>
+        <div className="space-y-2">
+          {sections.map((row, i) => (
+            <div key={i} className="flex flex-wrap items-center gap-2">
+              <select
+                value={row.subject_id}
+                onChange={(e) => {
+                  const subject = subjects.find((s) => s.id === e.target.value)
+                  setSection(i, { subject_id: e.target.value, name: subject ? subject.name : row.name })
+                }}
+                aria-label="Subject"
+                className="rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm"
+              >
+                <option value="">Other…</option>
+                {subjects.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+              {!row.subject_id && (
+                <input value={row.name} onChange={(e) => setSection(i, { name: e.target.value })} maxLength={100} placeholder="Section name" aria-label="Section name" className="w-36 rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm" />
+              )}
+              <input type="number" inputMode="decimal" step="any" value={row.scored} onChange={(e) => setSection(i, { scored: e.target.value })} placeholder="Scored" aria-label="Scored marks" className="w-24 rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm" />
+              <span className="text-slate-400">/</span>
+              <input type="number" inputMode="decimal" step="any" min="0.01" value={row.total} onChange={(e) => setSection(i, { total: e.target.value })} placeholder="Total" aria-label="Total marks" className="w-24 rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm" />
+              <button type="button" onClick={() => setSections((rows) => rows.filter((_, j) => j !== i))} aria-label="Remove this row" className="rounded px-2 py-1 text-sm text-red-600 hover:bg-red-50">
+                ✕
+              </button>
+            </div>
+          ))}
+          {sections.length < 15 && (
+            <button type="button" onClick={() => setSections((rows) => [...rows, { name: '', subject_id: '', total: '', scored: '' }])} className="text-sm text-indigo-600 hover:underline">
+              + Add a subject row
+            </button>
+          )}
+        </div>
+      </div>
 
       <div>
         <span className="mb-1 block text-sm font-medium text-slate-700">

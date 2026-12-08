@@ -1,18 +1,20 @@
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from fastapi.security import OAuth2PasswordRequestForm
 from pymongo.errors import DuplicateKeyError
 
 from app.core import ratelimit
 from app.core.database import get_db
+from app.core.sessions import create_session
 from app.core.security import (
     create_access_token,
     get_current_user,
     hash_password,
     verify_password,
 )
-from app.schemas.user import MAX_PASSWORD, PasswordChange, Token, UserCreate, UserOut, UserUpdate, user_to_out
+from app.core.user_data import PRIVATE_COLLECTIONS, USER_COLLECTIONS
+from app.schemas.user import MAX_PASSWORD, DeleteAccount, PasswordChange, Token, UserCreate, UserOut, UserUpdate, user_to_out
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
@@ -62,7 +64,8 @@ async def login(request: Request, form: OAuth2PasswordRequestForm = Depends()):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, WRONG_LOGIN)
 
     ratelimit.login_by_email.reset(email_key)
-    return Token(access_token=create_access_token(str(user["_id"]), user.get("token_version", 0)))
+    session_id = await create_session(get_db(), user["_id"], request.headers.get("user-agent", ""))
+    return Token(access_token=create_access_token(str(user["_id"]), user.get("token_version", 0), session_id))
 
 
 @router.get("/me", response_model=UserOut)
@@ -72,13 +75,15 @@ async def me(user: dict = Depends(get_current_user)):
 
 @router.patch("/me", response_model=UserOut)
 async def update_me(data: UserUpdate, user: dict = Depends(get_current_user)):
-    """Edit your name and target exam."""
+    """Edit your name, target exam and daily study goal."""
     sent = data.model_dump(exclude_unset=True)
     changes = {}
     if sent.get("name") is not None:  # a name can't be cleared
         changes["name"] = sent["name"]
     if "target_exam" in sent:
         changes["target_exam"] = sent["target_exam"]
+    if sent.get("daily_goal_minutes") is not None:
+        changes["daily_goal_minutes"] = sent["daily_goal_minutes"]
     if changes:
         await get_db().users.update_one({"_id": user["_id"]}, {"$set": changes})
         user.update(changes)
@@ -98,8 +103,33 @@ async def change_password(data: PasswordChange, user: dict = Depends(get_current
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "The new password must be different from the current one")
 
     ratelimit.password_by_user.reset(key)
+    db = get_db()
     version = user.get("token_version", 0) + 1
-    await get_db().users.update_one(
+    await db.users.update_one(
         {"_id": user["_id"]}, {"$set": {"password_hash": hash_password(data.new_password), "token_version": version}}
     )
-    return Token(access_token=create_access_token(key, version))
+    # Every other device is logged out; this one keeps its session (or gets one, for an old token).
+    current = user.get("_session_id")
+    await db.auth_sessions.delete_many({"user_id": user["_id"], "_id": {"$ne": current}})
+    if current is None:
+        current = await create_session(db, user["_id"], "")
+    return Token(access_token=create_access_token(key, version, current))
+
+
+@router.post("/delete-account", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_account(data: DeleteAccount, user: dict = Depends(get_current_user)):
+    """Delete the account and EVERYTHING in it. Needs the password and the word DELETE. Can't be undone."""
+    key = str(user["_id"])
+    if wait := ratelimit.password_by_user.retry_after(key):
+        raise ratelimit.too_many(wait)
+    if data.confirm.strip() != "DELETE":
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Type DELETE to confirm")
+    if not verify_password(data.password, user["password_hash"]):
+        ratelimit.password_by_user.hit(key)
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Your password is not correct")
+
+    db = get_db()
+    for name in USER_COLLECTIONS + PRIVATE_COLLECTIONS:
+        await getattr(db, name).delete_many({"user_id": user["_id"]})
+    await db.users.delete_one({"_id": user["_id"]})
+    return Response(status_code=status.HTTP_204_NO_CONTENT)

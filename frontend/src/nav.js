@@ -8,5 +8,7 @@ export const navItems = [
   { to: '/resources', label: 'Resources', icon: '🔗', ready: true },
   { to: '/revision', label: 'Revision', icon: '🔁', ready: true },
   { to: '/mock-tests', label: 'Mock Tests', icon: '🎯', ready: true },
+  { to: '/pyqs', label: 'PYQs', icon: '❓', ready: true },
   { to: '/current-affairs', label: 'Current Affairs', icon: '📰', ready: true },
+  { to: '/review', label: 'Weekly review', icon: '📊', ready: true },
 ]

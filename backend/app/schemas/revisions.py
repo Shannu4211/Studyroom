@@ -1,4 +1,4 @@
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, Field, field_validator
 
 from app.core.timeutil import check_date_str
 
@@ -39,6 +39,13 @@ class TodayBody(BaseModel):
     @classmethod
     def _today(cls, v):
         return check_date_str(v)
+
+
+MAX_POSTPONE_DAYS = 30
+
+
+class PostponeBody(TodayBody):
+    days: int = Field(ge=1, le=MAX_POSTPONE_DAYS)  # move the revision to today + this many days
 
 
 class ScheduleExistingBody(TodayBody):
