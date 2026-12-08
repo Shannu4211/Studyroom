@@ -53,7 +53,7 @@ async def _unlink_subjects(db, user: dict, subject_match: dict) -> None:
     `subject_match` picks the subjects that are about to be deleted,
     e.g. {"subject_id": id} or {"subject_id": {"$in": ids}}.
     """
-    for collection in (db.notes, db.study_sessions, db.resources):
+    for collection in (db.notes, db.study_sessions, db.resources, db.pyqs):
         await collection.update_many(
             {"user_id": user["_id"], **subject_match},
             {"$set": {"subject_id": None, "topic_id": None}},
@@ -81,6 +81,7 @@ async def _unlink_topics(db, user: dict, topic_match: dict) -> None:
         (db.tasks, "topic_id"),
         (db.study_sessions, "topic_id"),
         (db.resources, "topic_id"),
+        (db.pyqs, "topic_id"),
         (db.current_affairs, "linked_topic_id"),
     ):
         await collection.update_many({"user_id": user["_id"], field: topic_ids}, {"$set": {field: None}})

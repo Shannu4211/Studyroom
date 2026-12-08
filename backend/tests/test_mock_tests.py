@@ -166,7 +166,7 @@ def test_list_newest_first_with_exam_filter_and_paging(client, auth):
 def test_empty_summary(client, auth):
     assert summary(client, auth) == {
         "count": 0, "average_score_percent": None, "best": None, "latest": None,
-        "average_accuracy_percent": None, "trend": [], "weak_subjects": [],
+        "average_accuracy_percent": None, "trend": [], "weak_subjects": [], "subject_performance": [],
     }  # fmt: skip
 
 
@@ -241,3 +241,43 @@ def test_users_cannot_see_or_change_each_others_tests(client):
 
     mine = client.get(URL, headers=a).json()["items"]
     assert [x["name"] for x in mine] == ["Test 1"] and mine[0]["weak_subjects"][0]["name"] == "Polity"
+
+
+# ---------- update #11: marks per subject ----------
+def test_sections_are_saved_with_percentages_and_subject_names(client, auth):
+    _, polity, economy = add_syllabus(client, auth)
+    t = add(client, auth, sections=[
+        {"name": "Polity", "subject_id": polity["id"], "total_marks": 100, "scored_marks": 70},
+        {"name": "Economy", "subject_id": economy["id"], "total_marks": 50, "scored_marks": 15},
+        {"name": "CSAT", "total_marks": 50, "scored_marks": 25.6},
+    ])  # fmt: skip
+    assert [(s["name"], s["score_percent"]) for s in t["sections"]] == [("Polity", 70.0), ("Economy", 30.0), ("CSAT", 51.2)]
+    assert t["sections"][0]["subject_name"] == "Polity" and t["sections"][2]["subject_id"] is None
+    r = client.patch(f"{URL}/{t['id']}", json={"sections": []}, headers=auth)
+    assert r.status_code == 200 and r.json()["sections"] == []
+
+
+def test_section_rules(client, auth):
+    too_much = [{"name": "A", "total_marks": 150, "scored_marks": 10}, {"name": "B", "total_marks": 60, "scored_marks": 10}]
+    assert post_status(client, auth, sections=too_much) == 422  # 210 > 200
+    assert post_status(client, auth, sections=[{"name": "A", "total_marks": 50, "scored_marks": 60}]) == 422
+    assert post_status(client, auth, sections=[{"name": " ", "total_marks": 50, "scored_marks": 10}]) == 422
+    assert post_status(client, auth, sections=[{"name": "A", "total_marks": 50, "scored_marks": 10, "subject_id": FAKE_ID}]) == 404
+    t = add(client, auth, sections=[{"name": "A", "total_marks": 100, "scored_marks": 50}])
+    r = client.patch(f"{URL}/{t['id']}", json={"total_marks": 80, "scored_marks": 40}, headers=auth)
+    assert r.status_code == 422  # the sections no longer fit inside the test
+
+
+def test_subject_performance_in_the_summary(client, auth):
+    _, polity, _ = add_syllabus(client, auth)
+    add(client, auth, name="T1", sections=[
+        {"name": "Polity", "subject_id": polity["id"], "total_marks": 100, "scored_marks": 80},
+        {"name": "CSAT", "total_marks": 100, "scored_marks": 30},
+    ])  # fmt: skip
+    add(client, auth, name="T2", sections=[
+        {"name": "Polity", "subject_id": polity["id"], "total_marks": 100, "scored_marks": 60},
+        {"name": "csat", "total_marks": 50, "scored_marks": 20},
+    ])  # fmt: skip
+    perf = summary(client, auth)["subject_performance"]
+    assert [(p["name"], p["tests"], p["average_percent"]) for p in perf] == [("CSAT", 2, 35.0), ("Polity", 2, 70.0)]
+    assert perf[1]["subject_id"] == polity["id"]

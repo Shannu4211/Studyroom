@@ -30,7 +30,17 @@ studyroom/
 | GET | `/api/auth/me` | Bearer | Returns the logged-in user |
 | PATCH | `/api/auth/me` | Bearer | Edit `name` and `target_exam` (`null` or `""` clears the target exam) |
 | POST | `/api/auth/change-password` | Bearer | `{current_password, new_password}` → returns a new token. Every other device is logged out. |
+| POST | `/api/auth/delete-account` | Bearer | `{password, confirm: "DELETE"}` → deletes the account and all its data |
+| GET | `/api/auth/sessions` | Bearer | Devices you are logged in on (`current` marks this one) |
+| DELETE | `/api/auth/sessions/{id}` | Bearer | Log one device out |
+| POST | `/api/auth/logout` | Bearer | Log out this device (the token stops working) |
+| POST | `/api/auth/logout-others` | Bearer | Log out every other device → returns a new token |
+| GET | `/api/auth/features` | – | `{password_reset, reminders}`: which optional features are set up |
+| POST | `/api/auth/forgot-password` | – | `{email}` → emails a 30-minute reset link (same answer for unknown emails; 3 per hour) |
+| POST | `/api/auth/reset-password` | – | `{token, new_password}` → new password; every device is logged out |
 | GET | `/api/export` and `/api/export/mock-tests.csv` | Bearer | Download all your data as JSON / your mock tests as CSV (10 per hour) |
+| GET | `/api/search?q=` | Bearer | Search topics, notes, resources, current affairs, tasks and mock tests (5 per kind) |
+| GET / POST, PATCH / DELETE | `/api/pyqs`, `/api/pyqs/{id}` | Bearer | Previous-year questions: filters `q`, `year`, `status`, `redo`, `subject_id`, `topic_id`; counts by result |
 | GET | `/api/health` | – | Health check (used to keep Render awake, and by the app to wake it up) |
 
 Security in short: passwords are hashed with Argon2; a login lasts 7 days; failed logins are limited (5 per email and 20 per IP address in 15 minutes); sign-ups are limited to 10 per IP address per hour; requests over 1 MB are refused; CORS only allows the website addresses in `CORS_ORIGINS`; in production `/docs` is hidden and a weak `JWT_SECRET` stops the server from starting.
@@ -287,6 +297,41 @@ No paid service, no background workers: revisions, streaks and stats are worked 
 ### 4.8 After deploying
 - Back up now and then: Atlas M0 has no automatic backups. With the MongoDB Database Tools: `mongodump --uri "<your MONGODB_URI>" --out backup-2027-03-10`.
 - Updating: push to GitHub; Render and Netlify rebuild by themselves. If a page shows "Something went wrong" right after an update, press **Reload**.
+
+### 4.9 Daily reminders (optional, free)
+Reminders use **web push**: no email service and no extra account. They stay switched off until you do this once.
+1. On your computer: `cd backend`, activate the venv, run `python scripts/generate_vapid_keys.py`. It prints two lines.
+2. Render → studyroom-api → **Environment** → add:
+
+   | Name | Value |
+   |---|---|
+   | `VAPID_PUBLIC_KEY` | the first line's value |
+   | `VAPID_PRIVATE_KEY` | the second line's value (**secret**: never commit or share it) |
+   | `VAPID_SUBJECT` | `mailto:` + your email, e.g. `mailto:you@gmail.com` |
+   | `CRON_SECRET` | any long random text, e.g. from `python -c "import secrets; print(secrets.token_hex(24))"` |
+
+3. cron-job.org → edit your job (or create one): URL `https://<your-service>.onrender.com/api/reminders/run`,
+   method **POST**, every **15 minutes**, and under *Advanced → Headers* add `X-Cron-Key` = your `CRON_SECRET`.
+   This one job also keeps the backend awake, so it can replace the `/api/health` ping.
+4. In the app: **Profile → Daily reminder** → choose a time → **Turn on for this device** → **Send a test**.
+   On iPhone, reminders only work in the installed app (Add to Home Screen, iOS 16.4 or newer).
+
+### 4.10 Forgot password emails (optional, free)
+Uses **Brevo** (free plan: 300 emails a day, no credit card, no domain needed). Render's free plan blocks normal
+email (SMTP), so the app uses Brevo's HTTP API. Until this is set up, the login page has no "Forgot password?" link.
+1. Sign up at brevo.com → **Senders, domains & dedicated IPs → Senders** → add and verify your own email (e.g. your Gmail).
+2. **SMTP & API → API keys** → **Generate a new API key** → copy it (**secret**).
+3. Render → studyroom-api → **Environment** → add:
+
+   | Name | Value |
+   |---|---|
+   | `BREVO_API_KEY` | the key from step 2 (**secret**: never commit or share it) |
+   | `MAIL_FROM` | the sender email you verified in step 1 |
+   | `MAIL_FROM_NAME` | `Study Room` (the name people see) |
+   | `FRONTEND_URL` | your Netlify address, e.g. `https://my-studyroom.netlify.app` (the email link points here) |
+
+4. Check: log out → **Forgot password?** → your email → open the link → choose a new password.
+   Mails from a Gmail address sent through Brevo may land in spam at first.
 
 ---
 

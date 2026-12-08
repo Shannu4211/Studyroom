@@ -51,6 +51,18 @@ async def create_indexes(db) -> None:
     await db.mock_tests.create_index([("user_id", 1), ("date", -1)])
     await db.mock_tests.create_index([("user_id", 1), ("exam_id", 1), ("date", -1)])
     await db.mock_tests.create_index([("user_id", 1), ("weak_subject_ids", 1)])
+    # PYQs: newest year first, filtered by status / subject / topic.
+    await db.pyqs.create_index([("user_id", 1), ("year", -1), ("created_at", -1)])
+    await db.pyqs.create_index([("user_id", 1), ("subject_id", 1)])
+    await db.pyqs.create_index([("user_id", 1), ("topic_id", 1)])
+    # Reminders: one row per device; the scheduler looks up users with reminders on.
+    await db.push_subscriptions.create_index([("user_id", 1), ("endpoint", 1)], unique=True)
+    await db.users.create_index("reminder_enabled")
+    # Login sessions (one per device) and password-reset links: removed by MongoDB itself once expired.
+    await db.auth_sessions.create_index("user_id")
+    await db.auth_sessions.create_index("expires_at", expireAfterSeconds=0)
+    await db.password_resets.create_index("token_hash", unique=True)
+    await db.password_resets.create_index("expires_at", expireAfterSeconds=0)
 
 
 async def connect() -> None:

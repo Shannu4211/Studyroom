@@ -6,7 +6,7 @@
 //  - Built files in /assets/ and the icons: their names change with every version, so a saved copy
 //    is always correct. Serve it from the cache.
 //  - Everything else, especially API calls to the backend (another address), is NOT touched.
-const CACHE = 'studyroom-v2' // change the number when SHELL changes
+const CACHE = 'studyroom-v3' // change the number when this file's caching changes
 const SHELL = ['/', '/manifest.webmanifest', '/theme-init.js', '/icons/icon-192.png', '/icons/icon.svg']
 const MAX_ENTRIES = 80 // old versions' files are removed beyond this
 
@@ -68,4 +68,35 @@ self.addEventListener('fetch', (event) => {
       ),
     )
   }
+})
+
+// ----- Daily reminders (update #13): show the notification the server sends, open the app on tap. -----
+self.addEventListener('push', (event) => {
+  let data = { title: 'Study Room', body: 'Time to study.', url: '/' }
+  try {
+    data = { ...data, ...event.data.json() }
+  } catch {
+    // not JSON: keep the default text
+  }
+  event.waitUntil(
+    self.registration.showNotification(data.title, {
+      body: data.body,
+      icon: '/icons/icon-192.png',
+      badge: '/icons/icon-192.png',
+      tag: 'studyroom-reminder', // a new reminder replaces an old one instead of piling up
+      data: { url: data.url || '/' },
+    }),
+  )
+})
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close()
+  const url = event.notification.data?.url || '/'
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windows) => {
+      const open = windows.find((w) => new URL(w.url).origin === self.location.origin)
+      if (open) return open.focus().then(() => open.navigate(url))
+      return self.clients.openWindow(url)
+    }),
+  )
 })

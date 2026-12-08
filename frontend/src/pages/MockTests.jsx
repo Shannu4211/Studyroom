@@ -159,6 +159,28 @@ export default function MockTests() {
               </div>
             </section>
 
+            {s.subject_performance.length > 0 && (
+              <section className="rounded-2xl border border-slate-200 bg-white p-5">
+                <h2 className="font-medium">Subject performance</h2>
+                <p className="mt-1 text-xs text-slate-500">Average score per subject, from the marks per subject you entered. Weakest first.</p>
+                <ul className="mt-3 space-y-3">
+                  {s.subject_performance.map((p) => (
+                    <li key={p.subject_id ?? p.name}>
+                      <div className="flex justify-between gap-2 text-sm">
+                        <span className="truncate font-medium">{p.name}</span>
+                        <span className="shrink-0 text-slate-600">
+                          {formatPercent(p.average_percent)} · {p.tests} {p.tests === 1 ? 'test' : 'tests'}
+                        </span>
+                      </div>
+                      <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
+                        <div className={`h-full rounded-full ${p.average_percent >= 60 ? 'bg-emerald-500' : p.average_percent >= 40 ? 'bg-amber-400' : 'bg-rose-400'}`} style={{ width: `${Math.max(0, Math.min(100, p.average_percent))}%` }} />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             {s.weak_subjects.length > 0 && (
               <section className="rounded-2xl border border-slate-200 bg-white p-5">
                 <h2 className="font-medium">Most often weak</h2>

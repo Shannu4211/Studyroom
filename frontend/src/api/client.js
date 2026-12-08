@@ -103,6 +103,20 @@ export const authApi = {
   },
   me: () => api.get('/api/auth/me').then((r) => r.data),
   updateMe: (data) => api.patch('/api/auth/me', data).then((r) => r.data), // { name?, target_exam? }
+  // Deletes the account and all its data (needs the password and the word DELETE).
+  deleteAccount: (password, confirm) => api.post('/api/auth/delete-account', { password, confirm }),
+  // Which optional features the server has switched on: { password_reset, reminders }.
+  features: () => api.get('/api/auth/features').then((r) => r.data),
+  // Forgot password: emails a reset link (the answer is the same whether or not the email exists).
+  forgotPassword: (email) => api.post('/api/auth/forgot-password', { email }).then((r) => r.data),
+  resetPassword: (token, newPassword) => api.post('/api/auth/reset-password', { token, new_password: newPassword }),
+  // Devices you are logged in on.
+  sessions: () => api.get('/api/auth/sessions').then((r) => r.data),
+  logoutDevice: (id) => api.delete(`/api/auth/sessions/${id}`),
+  // The token is passed in, because the app clears its saved copy straight after calling this.
+  logout: (token) => api.post('/api/auth/logout', null, { headers: { Authorization: `Bearer ${token}` } }),
+  // Returns a NEW token for this device; every other device is logged out.
+  logoutOthers: () => api.post('/api/auth/logout-others').then((r) => r.data),
   // Returns a NEW token: the old one (and every other device) stops working.
   changePassword: (currentPassword, newPassword) =>
     api

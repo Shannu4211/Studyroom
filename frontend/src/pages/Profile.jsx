@@ -7,6 +7,9 @@ import { saveBlob } from '../utils/download'
 import { isInstalled } from '../utils/install'
 import InstallAppButton from '../components/InstallAppButton'
 import ThemeToggle from '../components/ThemeToggle'
+import ReminderSection from '../components/ReminderSection'
+import DeleteAccountSection from '../components/DeleteAccountSection'
+import DevicesSection from '../components/DevicesSection'
 import { formatDuration, GOAL_OPTIONS } from '../utils/timer'
 
 const inputClass =
@@ -23,12 +26,15 @@ export default function Profile() {
       <div className="mt-6 space-y-6">
         <DetailsForm />
         <PasswordForm />
+        <DevicesSection />
         <section className="space-y-2 rounded-2xl border border-slate-200 bg-white p-5">
           <h2 className="font-medium">Appearance</h2>
           <p className="text-xs text-slate-500">Saved in this browser. "Same as device" follows your phone's or computer's dark mode.</p>
           <ThemeToggle showLabels />
         </section>
+        <ReminderSection />
         <DataSection />
+        <DeleteAccountSection />
         <InstallSection />
       </div>
     </div>

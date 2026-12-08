@@ -57,8 +57,10 @@ login_by_ip = RateLimiter(max_attempts=20, window_seconds=15 * 60)  # failed log
 register_by_ip = RateLimiter(max_attempts=10, window_seconds=60 * 60)  # sign-ups per IP address
 password_by_user = RateLimiter(max_attempts=5, window_seconds=15 * 60)  # wrong "current password" per user
 export_by_user = RateLimiter(max_attempts=10, window_seconds=60 * 60)  # data downloads per user
+reset_by_email = RateLimiter(max_attempts=3, window_seconds=60 * 60)  # reset emails per address
+reset_by_ip = RateLimiter(max_attempts=10, window_seconds=60 * 60)  # reset requests per IP address
 
-ALL = (login_by_email, login_by_ip, register_by_ip, password_by_user, export_by_user)
+ALL = (login_by_email, login_by_ip, register_by_ip, password_by_user, export_by_user, reset_by_email, reset_by_ip)
 
 
 def reset_all() -> None:

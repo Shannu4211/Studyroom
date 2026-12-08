@@ -53,6 +53,11 @@ class PasswordChange(BaseModel):
     new_password: str = Field(min_length=MIN_PASSWORD, max_length=MAX_PASSWORD)
 
 
+class DeleteAccount(BaseModel):
+    password: str = Field(min_length=1, max_length=MAX_PASSWORD)
+    confirm: str  # must be the word DELETE, so it can't happen by accident
+
+
 class UserOut(BaseModel):
     id: str
     name: str

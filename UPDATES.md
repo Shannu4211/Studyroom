@@ -65,3 +65,66 @@ Automated checks for every update: `pytest -q` in `backend`, `npm test`, `npm ru
 - Buttons instead of drag-and-drop: dragging is unreliable on phones and would need an extra library.
 - The new order is saved at once. If the list changed elsewhere (e.g. another tab), it asks you to reload.
 - Check: open an exam, move a subject down, reload the page: the order stays.
+
+## 9. Search across everything
+- A **🔍 Search everything…** box at the top of the menu. It searches syllabus topics, notes (title, tags, preview),
+  resources, current affairs (headline, summary, tags), planner tasks and mock tests; up to 5 results each.
+- Click a result to open it (resources open their link).
+- Check: search a word you used in a note and a topic.
+
+## 10. Previous-year question (PYQ) tracker
+- New **PYQs** page in the menu: log a question with year, paper, notes and an optional subject / topic.
+- Mark each as **Not tried / Correct / Wrong** and **To redo** straight from the list.
+- Totals at the top; filter by result, year, "to redo only", or search.
+- Included in "Download my data"; deleting a topic / subject keeps the PYQs (just unlinked).
+- Check: add 3 PYQs, mark one wrong + to redo, filter "To redo only".
+
+## 11. Marks per subject in a mock test
+- In the mock test form: **Marks per subject (optional)** → "+ Add a subject row": pick a syllabus subject
+  (or "Other…" and type a section name), then scored / total marks.
+- Each test card shows a bar per subject; the summary has **Subject performance**: average % per subject
+  across tests, weakest first.
+- Rules: each section's scored marks between −total and +total; sections can't add up to more than the test.
+- Check: add two tests with Polity and CSAT rows; see Subject performance.
+
+## 12. Weekly review
+- New **Weekly review** page in the menu: study time (with ▲/▼ vs last week), days studied, goal days, a 7-day chart,
+  tasks done, topics finished, revisions overdue / due, notes written, current affairs and PYQs added, mock test average
+  (vs last week). Each box opens its page. ← → to see earlier weeks.
+- "Topics finished" and "Notes written" use the server's UTC clock, so one written between midnight and 5:30 am
+  (Indian time) counts for the previous day.
+- Check: open it after using the app for a few days.
+
+## 13. Daily reminders (web push)
+- **Profile → Daily reminder**: pick a time, **Turn on for this device**, **Send a test**. Each day at that time:
+  "📚 Time to study: 3 revisions due · 2 tasks planned · 1 h to your daily goal". Tapping it opens the app.
+- **Off until you set it up once** (README section 4.9): make two keys with `python scripts/generate_vapid_keys.py`,
+  add them plus `VAPID_SUBJECT` and `CRON_SECRET` on Render, and point cron-job.org (every 15 min, POST, header
+  `X-Cron-Key`) at `/api/reminders/run`. That job also keeps the server awake.
+- New backend package: `pywebpush` (free). Works on Android / desktop browsers and the installed iPhone app (iOS 16.4+).
+- Only on the deployed site (needs https and the service worker), not on localhost.
+- If the scheduler was down for more than 6 hours past your time, that day's reminder is skipped (no 2 am pings).
+
+## 14. Delete my account
+- **Profile → Delete account** (red box at the bottom): type your password and the word DELETE.
+  Everything is removed: syllabus, notes, tasks, sessions, revisions, resources, current affairs, mock tests, PYQs,
+  reminders and logged-in devices. Can't be undone. Tip: download your data first (Profile → Your data).
+- Wrong passwords count toward the same limit as "Change password".
+- Check: make a test account, add a few things, delete it, then try to log in with it (should fail).
+
+## 15. Forgot password (email link)
+- Login page → **Forgot password?** → email → a link valid for **30 minutes**, usable once. A new request cancels the old link.
+  Choosing a new password logs out every device.
+- The answer is the same whether or not the email has an account (so nobody can check who is registered). Limits:
+  3 requests per hour per email, 10 per IP.
+- **Off until you set it up once** (README section 4.10): free Brevo account → `BREVO_API_KEY`, `MAIL_FROM`,
+  `MAIL_FROM_NAME`, `FRONTEND_URL` on Render. Until then the "Forgot password?" link is hidden.
+- Check: after setting it up, reset your password from the login page; the old password should stop working.
+
+## 16. Devices you are logged in on
+- **Profile → Devices**: each login shows as e.g. "Chrome on Android" with when it was last used; "This device" is marked.
+  **Log out** one device, or **Log out all other devices**.
+- **Log out** in the menu now also ends the login on the server, so a copied token stops working.
+- Logins from before this update aren't listed; "Log out all other devices" ends them too.
+- Changing the password keeps this device and logs out the rest (as before).
+- Check: log in on your phone and laptop, see both in Profile, log the phone out from the laptop, refresh the phone.

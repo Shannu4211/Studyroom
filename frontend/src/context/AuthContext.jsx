@@ -56,6 +56,10 @@ export function AuthProvider({ children }) {
   }
 
   function logout() {
+    // Tell the server to end this device's login (so a copied token stops working).
+    // We don't wait for the answer: logging out must work even if the server is asleep.
+    const token = tokenStore.get()
+    if (token) authApi.logout(token).catch(() => {})
     tokenStore.clear()
     setUser(null)
     setBootError('')
@@ -65,14 +69,26 @@ export function AuthProvider({ children }) {
     setUser(await authApi.updateMe(data))
   }
 
+  async function deleteAccount(password, confirm) {
+    await authApi.deleteAccount(password, confirm)
+    tokenStore.clear()
+    setUser(null)
+    setNotice('Your account and all its data were deleted.')
+  }
+
   async function changePassword(currentPassword, newPassword) {
     const { access_token } = await authApi.changePassword(currentPassword, newPassword)
     tokenStore.set(access_token) // the old token no longer works
   }
 
+  async function logoutOthers() {
+    const { access_token } = await authApi.logoutOthers()
+    tokenStore.set(access_token) // this device gets a fresh token
+  }
+
   return (
     <AuthContext.Provider
-      value={{ user, loading, bootError, retryLoad: loadUser, notice, login, register, logout, updateProfile, changePassword }}
+      value={{ user, loading, bootError, retryLoad: loadUser, notice, login, register, logout, updateProfile, changePassword, deleteAccount, logoutOthers }}
     >
       {children}
     </AuthContext.Provider>

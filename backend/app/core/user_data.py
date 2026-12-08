@@ -19,7 +19,11 @@ USER_COLLECTIONS = [
     "resources",
     "current_affairs",
     "mock_tests",
+    "pyqs",
 ]
+
+# Also removed when an account is deleted, but NOT exported (device and login records, not study data).
+PRIVATE_COLLECTIONS = ["push_subscriptions", "auth_sessions", "password_resets"]
 
 PROFILE_FIELDS = ("name", "email", "target_exam", "daily_goal_minutes", "created_at")
 
