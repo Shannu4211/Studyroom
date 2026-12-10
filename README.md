@@ -54,6 +54,10 @@ Security in short: passwords are hashed with Argon2; a login lasts 7 days; faile
 | POST | `/api/exams/{id}/duplicate` | Copy the exam with its subjects and topics (no progress copied). Optional `name`. |
 | GET | `/api/exams/{id}/outline` | The syllabus as text: `# Subject` lines, one topic per line |
 | POST | `/api/exams/{id}/import` | `{text, preview}`: add subjects and topics from that text; existing ones are reused / skipped |
+| GET | `/api/catalog/exams` | Exam library: ready-made syllabi (UPSC, SSC, Banking, Railways, Defence). `added_exam_id` = your exam made from it |
+| GET | `/api/catalog/exams/{catalog_id}` | One library exam: pattern (stages, papers, marks, negative marking), official links, full syllabus with free official study `materials` per topic, recommended `books` (level, subject, free official `url` if any, `saved`) |
+| POST | `/api/catalog/exams/{catalog_id}/books/save` | `{title, subject_id?}`: save a recommended book to Resources, **at most once per user** (unique index on `user_id + book_key`); again → `created: false` and only the exam tag is added |
+| POST | `/api/catalog/exams/{catalog_id}/add` | `{name?, exam_date?}`: copy it into your exams (all topics "not started"). Counts toward the 20-exam limit |
 | GET / POST | `/api/exams/{id}/subjects` | List subjects (with progress) / create one |
 | PATCH / DELETE | `/api/subjects/{id}` | Rename / delete the subject **and its topics** |
 | POST | `/api/exams/{id}/subjects/reorder` and `/api/subjects/{id}/topics/reorder` | `{ids}`: every item in the new order (anything missing or extra is refused) |
@@ -62,6 +66,9 @@ Security in short: passwords are hashed with Argon2; a login lasts 7 days; faile
 
 - Progress = done topics ÷ total topics (only `done` counts). It is calculated on every request, not stored.
 - Limits (to stay inside the free 512 MB): 20 exams per user, 50 subjects per exam, 500 topics per subject.
+- The exam library lives in `backend/app/catalog/<id>.json` (one file per exam, shipped with the code, not in MongoDB).
+  The server checks every file at start-up and refuses to start if one is broken. To update a syllabus: edit the file,
+  raise `version` by 1, set `last_verified` to today, run `pytest -q`.
 - `GET /api/subjects` lists all your subjects (with the exam name). The Notes page uses it for dropdowns.
 
 **Notes (Phase 3)**: all need a Bearer token, and each user only sees their own notes.

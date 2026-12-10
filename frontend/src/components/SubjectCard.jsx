@@ -12,7 +12,8 @@ import TopicList from './TopicList'
 //   onChanged - tell the parent to reload the subjects (so progress % updates)
 //   onDelete  - ask the parent to show the "are you sure?" popup
 //   move      - { onMove, isFirst, isLast } for the ▲ ▼ buttons (optional)
-export default function SubjectCard({ subject, onChanged, onDelete, move }) {
+//   materials - { topic name: [{ title, url }] } free study links (optional, library exams only)
+export default function SubjectCard({ subject, materials, onChanged, onDelete, move }) {
   const [open, setOpen] = useState(false)
   const [editing, setEditing] = useState(false)
   const [name, setName] = useState(subject.name)
@@ -91,7 +92,7 @@ export default function SubjectCard({ subject, onChanged, onDelete, move }) {
       {/* Topics are only loaded once the card is opened (saves requests). */}
       {open && (
         <div className="border-t border-slate-100 px-4 py-3">
-          <TopicList subjectId={subject.id} onChanged={onChanged} />
+          <TopicList subjectId={subject.id} materials={materials} onChanged={onChanged} />
         </div>
       )}
     </div>

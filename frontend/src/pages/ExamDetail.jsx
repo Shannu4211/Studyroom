@@ -1,8 +1,10 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { catalogApi } from '../api/catalog'
 import { errorMessage } from '../api/client'
 import { syllabusApi } from '../api/syllabus'
 import { ErrorBox } from '../components/AuthLayout'
+import BooksPanel from '../components/BooksPanel'
 import ConfirmDialog from '../components/ConfirmDialog'
 import ImportPanel from '../components/ImportPanel'
 import ProgressBar from '../components/ProgressBar'
@@ -19,6 +21,20 @@ export default function ExamDetail() {
   // There is no "get one exam" endpoint (a user has at most 20 exams), so we load the list and pick one.
   const examFetcher = useCallback(() => syllabusApi.listExams().then((list) => list.find((e) => e.id === examId) ?? null), [examId])
   const exam = useFetch(examFetcher)
+
+  // Exams added from the exam library: load the library entry once, for the topic study links and the books.
+  const catalogId = exam.data?.catalog_id ?? null
+  const libraryFetcher = useCallback(() => (catalogId ? catalogApi.get(catalogId) : Promise.resolve(null)), [catalogId])
+  const library = useFetch(libraryFetcher)
+  // { subject name: { topic name: [{ title, url }] } }. useMemo: rebuilt only when the library data changes.
+  const materials = useMemo(() => {
+    const bySubject = {}
+    for (const s of library.data?.subjects ?? []) {
+      bySubject[s.name] = {}
+      for (const m of s.materials) (bySubject[s.name][m.topic] ??= []).push(m)
+    }
+    return bySubject
+  }, [library.data])
 
   const subjectsFetcher = useCallback(() => syllabusApi.listSubjects(examId), [examId])
   const subjects = useFetch(subjectsFetcher)
@@ -117,7 +133,7 @@ export default function ExamDetail() {
     )
   }
 
-  const { name, exam_date, progress } = exam.data
+  const { name, exam_date, progress, catalog_id } = exam.data
 
   return (
     <div>
@@ -132,6 +148,11 @@ export default function ExamDetail() {
         <div className="mt-4">
           <ProgressBar progress={progress} />
         </div>
+        {catalog_id && (
+          <Link to={`/syllabus/library/${catalog_id}`} className="mt-3 inline-block text-sm text-indigo-600 hover:underline">
+            📖 Exam pattern and official links →
+          </Link>
+        )}
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -181,12 +202,16 @@ export default function ExamDetail() {
             <SubjectCard
               key={subject.id}
               subject={subject}
+              materials={materials[subject.name]}
               onChanged={refreshProgress}
               onDelete={() => setToDelete(subject)}
               move={{ onMove: (d) => moveSubject(index, d), isFirst: index === 0, isLast: index === subjects.data.length - 1 }}
             />
           ))}
       </div>
+
+      {/* Only exams added from the exam library have recommended books. */}
+      {catalog_id && <ExamBooks catalogId={catalog_id} library={library} subjects={subjects.data} />}
 
       {toDelete && (
         <ConfirmDialog
@@ -198,5 +223,27 @@ export default function ExamDetail() {
         />
       )}
     </div>
+  )
+}
+
+// Recommended books for an exam that came from the exam library.
+// `library` = the loaded library entry ({ data, loading, error, reload } from useFetch).
+// `subjects` = your subjects of this exam, so a saved book is linked to the right one.
+function ExamBooks({ catalogId, library, subjects }) {
+  const { data, loading, error, reload } = library
+
+  // { subject name: your subject id }. useMemo: rebuilt only when your subjects change.
+  const subjectIds = useMemo(() => Object.fromEntries((subjects ?? []).map((s) => [s.name, s.id])), [subjects])
+
+  return (
+    <section className="mt-8">
+      <h2 className="text-lg font-semibold">Recommended books</h2>
+      <p className="mt-1 mb-3 text-sm text-slate-500">
+        Books for {data?.short_name ?? 'this exam'}, by level. "+ Save" adds a book to your Resources, linked to its subject.
+      </p>
+      {loading && <LoadingState text="Loading books…" />}
+      {!loading && error && <ErrorState message={error} onRetry={reload} />}
+      {!loading && !error && data && <BooksPanel catalogId={catalogId} books={data.books} subjectIds={subjectIds} />}
+    </section>
   )
 }

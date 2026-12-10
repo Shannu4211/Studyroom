@@ -1,0 +1,615 @@
+{
+  "id": "upsc-cds",
+  "name": "UPSC Combined Defence Services Examination",
+  "short_name": "UPSC CDS",
+  "category": "defence",
+  "conducting_body": "Union Public Service Commission (UPSC); SSB by the Services Selection Centres",
+  "description": "Graduate entry to the Indian Military Academy, Naval Academy, Air Force Academy and Officers' Training Academy. Held twice a year.",
+  "eligibility": "Graduate (INA needs engineering; AFA needs Physics and Maths at 10+2, or engineering). IMA/INA 19-24 years, AFA 20-24, OTA 19-25. IMA and INA are for unmarried men only.",
+  "official_url": "https://upsc.gov.in",
+  "syllabus_url": "https://upsc.gov.in/latest-updates/examinations/22911",
+  "source_note": "From the CDS (I) 2027 notice (No. 4/2027-CDS-I, 02.12.2026). The notice gives Maths topics in detail but describes English and GK in one paragraph; the English and GK topic lists here are the usual question areas. Question counts are from past papers.",
+  "stages": [
+    {
+      "name": "Written examination",
+      "note": "IMA, INA and AFA take all 3 papers. OTA takes English and GK only. No calculators.",
+      "papers": [
+        {
+          "name": "English",
+          "questions": 120,
+          "marks": 100,
+          "duration_min": 120,
+          "negative": "1/3 of the question's marks"
+        },
+        {
+          "name": "General Knowledge",
+          "questions": 120,
+          "marks": 100,
+          "duration_min": 120,
+          "negative": "1/3 of the question's marks"
+        },
+        {
+          "name": "Elementary Mathematics (not for OTA)",
+          "questions": 100,
+          "marks": 100,
+          "duration_min": 120,
+          "negative": "1/3 of the question's marks"
+        }
+      ]
+    },
+    {
+      "name": "SSB interview (Intelligence & Personality Test)",
+      "papers": [
+        {
+          "name": "SSB interview: IMA / INA / AFA",
+          "marks": 300
+        },
+        {
+          "name": "SSB interview: OTA",
+          "marks": 200
+        }
+      ],
+      "note": "Stage I: Officer Intelligence Rating + Picture Perception & Discussion Test. Stage II over 4 days: interview, group tasks, psychology tests, conference."
+    },
+    {
+      "name": "Medical examination",
+      "qualifying": true
+    }
+  ],
+  "subjects": [
+    {
+      "name": "English",
+      "stage": "Written",
+      "topics": [
+        "Spotting errors",
+        "Sentence improvement",
+        "Synonyms",
+        "Antonyms",
+        "Ordering of words in a sentence",
+        "Ordering of sentences",
+        "Fill in the blanks",
+        "Reading comprehension",
+        "Idioms and phrases",
+        "Selecting words (cloze)"
+      ]
+    },
+    {
+      "name": "General Knowledge",
+      "stage": "Written",
+      "topics": [
+        "Current events",
+        "Everyday science (observation and experience)",
+        "History of India",
+        "Geography",
+        "Indian polity",
+        "Indian economy",
+        "Physics",
+        "Chemistry",
+        "Biology",
+        "Defence, awards and sports"
+      ],
+      "materials": [
+        {
+          "topic": "Everyday science (observation and experience)",
+          "title": "NCERT Class 10 Science, Ch 2: Acids, Bases and Salts",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc102.pdf"
+        },
+        {
+          "topic": "Everyday science (observation and experience)",
+          "title": "NCERT Class 10 Science, Ch 5: Life Processes",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc105.pdf"
+        },
+        {
+          "topic": "History of India",
+          "title": "NCERT Class 10 History, Ch 2: Nationalism in India",
+          "url": "https://ncert.nic.in/textbook/pdf/jess302.pdf"
+        },
+        {
+          "topic": "History of India",
+          "title": "NCERT Class 12 Themes in Indian History, Theme 11: Mahatma Gandhi and the Nationalist Movement",
+          "url": "https://ncert.nic.in/textbook/pdf/lehs303.pdf"
+        },
+        {
+          "topic": "Geography",
+          "title": "NCERT Class 11 India: Physical Environment, Ch 1: India - Location",
+          "url": "https://ncert.nic.in/textbook/pdf/kegy101.pdf"
+        },
+        {
+          "topic": "Geography",
+          "title": "NCERT Class 11 India: Physical Environment, Ch 2: Structure and Physiography",
+          "url": "https://ncert.nic.in/textbook/pdf/kegy102.pdf"
+        },
+        {
+          "topic": "Geography",
+          "title": "NCERT Class 11 India: Physical Environment, Ch 4: Climate",
+          "url": "https://ncert.nic.in/textbook/pdf/kegy104.pdf"
+        },
+        {
+          "topic": "Indian polity",
+          "title": "NCERT Class 11 Polity, Ch 1: Constitution: Why and How?",
+          "url": "https://ncert.nic.in/textbook/pdf/keps201.pdf"
+        },
+        {
+          "topic": "Indian polity",
+          "title": "NCERT Class 11 Polity, Ch 2: Rights in the Indian Constitution",
+          "url": "https://ncert.nic.in/textbook/pdf/keps202.pdf"
+        },
+        {
+          "topic": "Indian polity",
+          "title": "NCERT Class 11 Polity, Ch 5: Legislature",
+          "url": "https://ncert.nic.in/textbook/pdf/keps205.pdf"
+        },
+        {
+          "topic": "Indian economy",
+          "title": "NCERT Class 10 Economics, Ch 2: Sectors of the Indian Economy",
+          "url": "https://ncert.nic.in/textbook/pdf/jess202.pdf"
+        },
+        {
+          "topic": "Indian economy",
+          "title": "NCERT Class 11 Economics, Ch 3: Economic Reforms since 1991",
+          "url": "https://ncert.nic.in/textbook/pdf/keec103.pdf"
+        },
+        {
+          "topic": "Physics",
+          "title": "NCERT Class 9 Science, Ch 6: How Forces Affect Motion",
+          "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+        },
+        {
+          "topic": "Physics",
+          "title": "NCERT Class 10 Science, Ch 11: Electricity",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc111.pdf"
+        },
+        {
+          "topic": "Chemistry",
+          "title": "NCERT Class 10 Science, Ch 1: Chemical Reactions and Equations",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        },
+        {
+          "topic": "Chemistry",
+          "title": "NCERT Class 10 Science, Ch 2: Acids, Bases and Salts",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc102.pdf"
+        },
+        {
+          "topic": "Biology",
+          "title": "NCERT Class 10 Science, Ch 5: Life Processes",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc105.pdf"
+        },
+        {
+          "topic": "Biology",
+          "title": "NCERT Class 9 Science, Ch 2: Cell: The Building Block of Life",
+          "url": "https://ncert.nic.in/textbook/pdf/iesc102.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Maths: Arithmetic",
+      "stage": "Written",
+      "topics": [
+        "Number system: natural, integers, rational and real numbers",
+        "Fundamental operations, square roots, decimal fractions",
+        "Unitary method",
+        "Time and distance",
+        "Time and work",
+        "Percentages",
+        "Simple and compound interest",
+        "Profit and loss",
+        "Ratio and proportion",
+        "Variation",
+        "Division algorithm",
+        "Prime and composite numbers",
+        "Tests of divisibility (2, 3, 4, 5, 9, 11)",
+        "Multiples, factors, factorisation theorem",
+        "HCF and LCM, Euclidean algorithm",
+        "Logarithms to base 10, laws, log tables"
+      ],
+      "materials": [
+        {
+          "topic": "Number system: natural, integers, rational and real numbers",
+          "title": "NCERT Class 10 Maths, Ch 1: Real Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh101.pdf"
+        },
+        {
+          "topic": "Number system: natural, integers, rational and real numbers",
+          "title": "NCERT Class 9 Maths, Ch 3: The World of Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh103.pdf"
+        },
+        {
+          "topic": "Number system: natural, integers, rational and real numbers",
+          "title": "NCERT Class 8 Maths, Ch 1: Rational Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh101.pdf"
+        },
+        {
+          "topic": "Fundamental operations, square roots, decimal fractions",
+          "title": "NCERT Class 8 Maths, Ch 5: Squares and Square Roots",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh105.pdf"
+        },
+        {
+          "topic": "Time and work",
+          "title": "NCERT Class 8 Maths, Ch 11: Direct and Inverse Proportions",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh111.pdf"
+        },
+        {
+          "topic": "Percentages",
+          "title": "NCERT Class 8 Maths, Ch 7: Comparing Quantities (percentages, discount, GST, compound interest)",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf"
+        },
+        {
+          "topic": "Simple and compound interest",
+          "title": "NCERT Class 8 Maths, Ch 7: Comparing Quantities (percentages, discount, GST, compound interest)",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf"
+        },
+        {
+          "topic": "Ratio and proportion",
+          "title": "NCERT Class 8 Maths, Ch 11: Direct and Inverse Proportions",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh111.pdf"
+        },
+        {
+          "topic": "Ratio and proportion",
+          "title": "NCERT Class 8 Maths, Ch 7: Comparing Quantities (percentages, discount, GST, compound interest)",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf"
+        },
+        {
+          "topic": "Variation",
+          "title": "NCERT Class 8 Maths, Ch 11: Direct and Inverse Proportions",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh111.pdf"
+        },
+        {
+          "topic": "Prime and composite numbers",
+          "title": "NCERT Class 10 Maths, Ch 1: Real Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh101.pdf"
+        },
+        {
+          "topic": "Multiples, factors, factorisation theorem",
+          "title": "NCERT Class 10 Maths, Ch 1: Real Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh101.pdf"
+        },
+        {
+          "topic": "HCF and LCM, Euclidean algorithm",
+          "title": "NCERT Class 10 Maths, Ch 1: Real Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh101.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Maths: Algebra",
+      "stage": "Written",
+      "topics": [
+        "Basic operations, simple factors",
+        "Remainder theorem",
+        "HCF and LCM of polynomials",
+        "Theory of polynomials",
+        "Quadratic equations: roots and coefficients",
+        "Simultaneous linear equations in two unknowns",
+        "Simultaneous linear inequations in two variables",
+        "Practical problems (linear and quadratic)",
+        "Set language and notation",
+        "Rational expressions and conditional identities",
+        "Laws of indices"
+      ],
+      "materials": [
+        {
+          "topic": "Basic operations, simple factors",
+          "title": "NCERT Class 8 Maths, Ch 8: Algebraic Expressions and Identities",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh108.pdf"
+        },
+        {
+          "topic": "Basic operations, simple factors",
+          "title": "NCERT Class 9 Maths, Ch 4: Exploring Algebraic Identities",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh104.pdf"
+        },
+        {
+          "topic": "Theory of polynomials",
+          "title": "NCERT Class 10 Maths, Ch 2: Polynomials",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh102.pdf"
+        },
+        {
+          "topic": "Theory of polynomials",
+          "title": "NCERT Class 9 Maths, Ch 2: Introduction to Linear Polynomials",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh102.pdf"
+        },
+        {
+          "topic": "Quadratic equations: roots and coefficients",
+          "title": "NCERT Class 10 Maths, Ch 4: Quadratic Equations",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh104.pdf"
+        },
+        {
+          "topic": "Simultaneous linear equations in two unknowns",
+          "title": "NCERT Class 10 Maths, Ch 3: Pair of Linear Equations in Two Variables",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh103.pdf"
+        },
+        {
+          "topic": "Practical problems (linear and quadratic)",
+          "title": "NCERT Class 10 Maths, Ch 3: Pair of Linear Equations in Two Variables",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh103.pdf"
+        },
+        {
+          "topic": "Practical problems (linear and quadratic)",
+          "title": "NCERT Class 10 Maths, Ch 4: Quadratic Equations",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh104.pdf"
+        },
+        {
+          "topic": "Set language and notation",
+          "title": "NCERT Class 11 Maths, Ch 1: Sets",
+          "url": "https://ncert.nic.in/textbook/pdf/kemh101.pdf"
+        },
+        {
+          "topic": "Rational expressions and conditional identities",
+          "title": "NCERT Class 9 Maths, Ch 4: Exploring Algebraic Identities",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh104.pdf"
+        },
+        {
+          "topic": "Laws of indices",
+          "title": "NCERT Class 8 Maths, Ch 10: Exponents and Powers",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh110.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Maths: Trigonometry",
+      "stage": "Written",
+      "topics": [
+        "sin, cos, tan for angles from 0 to 90 degrees",
+        "Values at 0, 30, 45, 60 and 90 degrees",
+        "Simple trigonometric identities",
+        "Use of trigonometric tables",
+        "Simple heights and distances"
+      ],
+      "materials": [
+        {
+          "topic": "sin, cos, tan for angles from 0 to 90 degrees",
+          "title": "NCERT Class 10 Maths, Ch 8: Introduction to Trigonometry",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh108.pdf"
+        },
+        {
+          "topic": "Values at 0, 30, 45, 60 and 90 degrees",
+          "title": "NCERT Class 10 Maths, Ch 8: Introduction to Trigonometry",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh108.pdf"
+        },
+        {
+          "topic": "Simple trigonometric identities",
+          "title": "NCERT Class 10 Maths, Ch 8: Introduction to Trigonometry",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh108.pdf"
+        },
+        {
+          "topic": "Simple heights and distances",
+          "title": "NCERT Class 10 Maths, Ch 9: Some Applications of Trigonometry",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh109.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Maths: Geometry",
+      "stage": "Written",
+      "topics": [
+        "Lines and angles",
+        "Plane and plane figures",
+        "Angles at a point",
+        "Parallel lines",
+        "Sides and angles of a triangle",
+        "Congruency of triangles",
+        "Similar triangles",
+        "Concurrence of medians and altitudes",
+        "Parallelogram, rectangle and square",
+        "Circles: tangents and normals",
+        "Loci"
+      ],
+      "materials": [
+        {
+          "topic": "Sides and angles of a triangle",
+          "title": "NCERT Class 10 Maths, Ch 6: Triangles",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh106.pdf"
+        },
+        {
+          "topic": "Congruency of triangles",
+          "title": "NCERT Class 10 Maths, Ch 6: Triangles",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh106.pdf"
+        },
+        {
+          "topic": "Similar triangles",
+          "title": "NCERT Class 10 Maths, Ch 6: Triangles",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh106.pdf"
+        },
+        {
+          "topic": "Parallelogram, rectangle and square",
+          "title": "NCERT Class 8 Maths, Ch 3: Understanding Quadrilaterals",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh103.pdf"
+        },
+        {
+          "topic": "Circles: tangents and normals",
+          "title": "NCERT Class 10 Maths, Ch 10: Circles",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh110.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Maths: Mensuration",
+      "stage": "Written",
+      "topics": [
+        "Areas of square, rectangle, parallelogram, triangle, circle",
+        "Areas of composite figures (field book)",
+        "Surface area and volume of cuboids",
+        "Lateral surface and volume of cones and cylinders",
+        "Surface area and volume of spheres"
+      ],
+      "materials": [
+        {
+          "topic": "Areas of square, rectangle, parallelogram, triangle, circle",
+          "title": "NCERT Class 9 Maths, Ch 6: Measuring Space: Perimeter and Area",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh106.pdf"
+        },
+        {
+          "topic": "Areas of square, rectangle, parallelogram, triangle, circle",
+          "title": "NCERT Class 10 Maths, Ch 11: Areas Related to Circles",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh111.pdf"
+        },
+        {
+          "topic": "Areas of composite figures (field book)",
+          "title": "NCERT Class 10 Maths, Ch 11: Areas Related to Circles",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh111.pdf"
+        },
+        {
+          "topic": "Surface area and volume of cuboids",
+          "title": "NCERT Class 10 Maths, Ch 12: Surface Areas and Volumes",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh112.pdf"
+        },
+        {
+          "topic": "Surface area and volume of cuboids",
+          "title": "NCERT Class 8 Maths, Ch 9: Mensuration",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh109.pdf"
+        },
+        {
+          "topic": "Lateral surface and volume of cones and cylinders",
+          "title": "NCERT Class 10 Maths, Ch 12: Surface Areas and Volumes",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh112.pdf"
+        },
+        {
+          "topic": "Surface area and volume of spheres",
+          "title": "NCERT Class 10 Maths, Ch 12: Surface Areas and Volumes",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh112.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Maths: Statistics",
+      "stage": "Written",
+      "topics": [
+        "Collection and tabulation of data",
+        "Frequency polygons and histograms",
+        "Bar charts and pie charts",
+        "Measures of central tendency"
+      ],
+      "materials": [
+        {
+          "topic": "Collection and tabulation of data",
+          "title": "NCERT Class 11 Statistics, Ch 2: Collection of Data",
+          "url": "https://ncert.nic.in/textbook/pdf/kest102.pdf"
+        },
+        {
+          "topic": "Collection and tabulation of data",
+          "title": "NCERT Class 11 Statistics, Ch 3: Organisation of Data",
+          "url": "https://ncert.nic.in/textbook/pdf/kest103.pdf"
+        },
+        {
+          "topic": "Frequency polygons and histograms",
+          "title": "NCERT Class 8 Maths, Ch 4: Data Handling",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh104.pdf"
+        },
+        {
+          "topic": "Frequency polygons and histograms",
+          "title": "NCERT Class 11 Statistics, Ch 4: Presentation of Data",
+          "url": "https://ncert.nic.in/textbook/pdf/kest104.pdf"
+        },
+        {
+          "topic": "Bar charts and pie charts",
+          "title": "NCERT Class 8 Maths, Ch 4: Data Handling",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh104.pdf"
+        },
+        {
+          "topic": "Bar charts and pie charts",
+          "title": "NCERT Class 11 Statistics, Ch 4: Presentation of Data",
+          "url": "https://ncert.nic.in/textbook/pdf/kest104.pdf"
+        },
+        {
+          "topic": "Measures of central tendency",
+          "title": "NCERT Class 10 Maths, Ch 13: Statistics",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh113.pdf"
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "last_verified": "2026-12-11",
+  "books": [
+    {
+      "title": "NCERT Mathematics, Class 6 to 10",
+      "author": "NCERT",
+      "level": "beginner",
+      "why": "CDS maths is at Class 10 level: these cover it fully.",
+      "subject": "Maths: Arithmetic",
+      "url": "https://ncert.nic.in/textbook.php"
+    },
+    {
+      "title": "NCERT History, Geography and Science, Class 6 to 10",
+      "author": "NCERT",
+      "level": "beginner",
+      "why": "Basics for the GK paper.",
+      "subject": "General Knowledge",
+      "url": "https://ncert.nic.in/textbook.php"
+    },
+    {
+      "title": "Objective General English",
+      "author": "S.P. Bakshi (Arihant)",
+      "level": "beginner",
+      "why": "Grammar rules plus thousands of objective questions, chapter by chapter.",
+      "subject": "English"
+    },
+    {
+      "title": "Lucent's General Knowledge",
+      "author": "Lucent Publications",
+      "level": "beginner",
+      "why": "Compact one-book coverage of static GK: history, geography, polity, science.",
+      "subject": "General Knowledge"
+    },
+    {
+      "title": "Pathfinder CDS",
+      "author": "Arihant",
+      "level": "intermediate",
+      "why": "One book covering English, GK and maths, with past questions."
+    },
+    {
+      "title": "Quantitative Aptitude for Competitive Examinations",
+      "author": "R.S. Aggarwal",
+      "level": "intermediate",
+      "why": "Every arithmetic chapter explained from scratch, with many solved examples.",
+      "subject": "Maths: Arithmetic"
+    },
+    {
+      "title": "Word Power Made Easy",
+      "author": "Norman Lewis",
+      "level": "intermediate",
+      "why": "Builds vocabulary through word roots, so words stick.",
+      "subject": "English"
+    },
+    {
+      "title": "Indian Polity",
+      "author": "M. Laxmikanth",
+      "level": "intermediate",
+      "why": "Polity questions in the GK paper.",
+      "subject": "General Knowledge"
+    },
+    {
+      "title": "A Brief History of Modern India",
+      "author": "Rajiv Ahir (Spectrum)",
+      "level": "experienced",
+      "why": "Modern history in depth for the GK paper.",
+      "subject": "General Knowledge"
+    },
+    {
+      "title": "Advance Maths",
+      "author": "Rakesh Yadav",
+      "level": "experienced",
+      "why": "Algebra, geometry, trigonometry and mensuration at the toughest exam level.",
+      "subject": "Maths: Geometry"
+    },
+    {
+      "title": "UPSC previous year question papers",
+      "author": "Union Public Service Commission",
+      "level": "intermediate",
+      "why": "Official past papers, free on the UPSC website. Solve them to learn the exam's level.",
+      "url": "https://upsc.gov.in/examinations/previous-question-papers"
+    },
+    {
+      "title": "CDS Chapterwise Solved Papers",
+      "author": "Arihant",
+      "level": "experienced",
+      "why": "Past papers by chapter: learn what UPSC repeats."
+    },
+    {
+      "title": "Pratiyogita Darpan (monthly)",
+      "author": "Pratiyogita Darpan",
+      "level": "experienced",
+      "why": "Monthly current affairs and GK, made for competitive exams.",
+      "subject": "General Knowledge"
+    }
+  ]
+}

@@ -45,6 +45,7 @@ class ExamOut(BaseModel):
     exam_date: str | None = None
     created_at: datetime
     progress: Progress
+    catalog_id: str | None = None  # set when the exam was added from the exam library
 
 
 # ---------- Subjects ----------
@@ -117,6 +118,7 @@ def exam_to_out(doc: dict, progress: Progress) -> ExamOut:
         exam_date=doc.get("exam_date"),
         created_at=as_utc(doc["created_at"]),
         progress=progress,
+        catalog_id=doc.get("catalog_id"),
     )
 
 

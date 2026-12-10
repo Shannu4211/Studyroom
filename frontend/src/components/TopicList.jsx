@@ -23,8 +23,9 @@ const STATUSES = [
 ]
 
 // The topics inside one subject.
-// Props: subjectId, and onChanged() which tells the parent to refresh the progress bars.
-export default function TopicList({ subjectId, onChanged }) {
+// Props: subjectId, onChanged() which tells the parent to refresh the progress bars,
+// and materials (optional): { topic name: [{ title, url }] } free study links shown with each topic.
+export default function TopicList({ subjectId, materials, onChanged }) {
   // useCallback keeps `fetcher` the same between renders, so useFetch doesn't reload in a loop.
   const fetcher = useCallback(() => syllabusApi.listTopics(subjectId), [subjectId])
   const { data: topics, setData: setTopics, loading, error, reload } = useFetch(fetcher)
@@ -107,6 +108,7 @@ export default function TopicList({ subjectId, onChanged }) {
             <TopicRow
               key={topic.id}
               topic={topic}
+              links={materials?.[topic.name]}
               onStatus={(status) => changeStatus(topic, status)}
               onRename={(name) => renameTopic(topic, name)}
               onDelete={() => removeTopic(topic)}
@@ -136,8 +138,9 @@ export default function TopicList({ subjectId, onChanged }) {
   )
 }
 
-function TopicRow({ topic, onStatus, onRename, onDelete, move }) {
+function TopicRow({ topic, links, onStatus, onRename, onDelete, move }) {
   const [editing, setEditing] = useState(false)
+  const [showLinks, setShowLinks] = useState(false) // is the study-material list open?
   const [name, setName] = useState(topic.name)
   const current = STATUSES.find((s) => s.value === topic.status)
   const revision = topicRevisionChip(topic, todayISO()) // e.g. "🔁 Revise 12 Mar", or null
@@ -195,6 +198,17 @@ function TopicRow({ topic, onStatus, onRename, onDelete, move }) {
               {revision.text}
             </Link>
           )}
+          {/* Free official chapters for this topic (library exams). Click to show / hide them. */}
+          {links?.length > 0 && (
+            <button
+              onClick={() => setShowLinks(!showLinks)}
+              title="Free study material for this topic"
+              aria-expanded={showLinks}
+              className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700 hover:bg-emerald-100"
+            >
+              📗 {links.length}
+            </button>
+          )}
           {/* How many notes are linked to this topic. Click to see them. */}
           {topic.notes_count > 0 && (
             <Link
@@ -229,6 +243,16 @@ function TopicRow({ topic, onStatus, onRename, onDelete, move }) {
             ✕
           </button>
         </>
+      )}
+      {/* basis-full: this list takes a whole line of its own, under the topic row */}
+      {showLinks && !editing && (
+        <div className="basis-full space-y-1 pl-8">
+          {links.map((m) => (
+            <a key={m.url} href={m.url} target="_blank" rel="noreferrer" className="block text-xs text-emerald-700 hover:underline">
+              {m.title} ↗
+            </a>
+          ))}
+        </div>
       )}
     </li>
   )

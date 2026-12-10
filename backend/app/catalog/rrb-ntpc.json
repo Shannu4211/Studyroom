@@ -1,0 +1,456 @@
+{
+  "id": "rrb-ntpc",
+  "name": "RRB Non-Technical Popular Categories (Graduate and Undergraduate)",
+  "short_name": "RRB NTPC",
+  "category": "railways",
+  "conducting_body": "Railway Recruitment Boards (RRBs), Ministry of Railways",
+  "description": "Recruitment to non-technical posts in Indian Railways: Goods Train Manager, Ticket Supervisor, Accounts Assistant, Senior Clerk (graduate level), and Ticket Clerk, Accounts Clerk, Junior Clerk, Trains Clerk (12th level).",
+  "eligibility": "Graduate posts: a degree, age 18-33. Undergraduate posts: Class 12 with 50% (not needed for SC/ST/PwBD/ex-servicemen), age 18-30. Relaxation: OBC +3, SC/ST +5.",
+  "official_url": "https://rrb.indianrailways.gov.in",
+  "syllabus_url": "https://www.rrbapply.gov.in/assets/forms/CEN_07_2026_NTPC_UG.pdf",
+  "source_note": "Read from the official NTPC Undergraduate notice (CEN 07/2026). The Graduate notice (CEN 06/2026) has the same syllabus and pattern. In 2026 the typing test was dropped for all typist posts. Check your regional RRB's notice for posts and vacancies.",
+  "stages": [
+    {
+      "name": "1st stage CBT",
+      "qualifying": true,
+      "note": "100 questions, 90 minutes. Screening only: shortlists 15x the vacancies for CBT 2. Minimum: UR/EWS 40%, OBC/SC 30%, ST 25%.",
+      "papers": [
+        {
+          "name": "General Awareness",
+          "questions": 40,
+          "marks": 40,
+          "negative": "1/3 mark"
+        },
+        {
+          "name": "Mathematics",
+          "questions": 30,
+          "marks": 30,
+          "negative": "1/3 mark"
+        },
+        {
+          "name": "General Intelligence and Reasoning",
+          "questions": 30,
+          "marks": 30,
+          "negative": "1/3 mark"
+        }
+      ]
+    },
+    {
+      "name": "2nd stage CBT",
+      "note": "120 questions, 90 minutes. This is the merit stage.",
+      "papers": [
+        {
+          "name": "General Awareness",
+          "questions": 50,
+          "marks": 50,
+          "negative": "1/3 mark"
+        },
+        {
+          "name": "Mathematics",
+          "questions": 35,
+          "marks": 35,
+          "negative": "1/3 mark"
+        },
+        {
+          "name": "General Intelligence and Reasoning",
+          "questions": 35,
+          "marks": 35,
+          "negative": "1/3 mark"
+        }
+      ]
+    },
+    {
+      "name": "Document verification and medical examination",
+      "qualifying": true,
+      "note": "No typing skill test in the 2026 notices: typing is checked after joining."
+    }
+  ],
+  "subjects": [
+    {
+      "name": "Mathematics",
+      "stage": "Same for CBT 1 and CBT 2, at both levels",
+      "topics": [
+        "Number system",
+        "Decimals",
+        "Fractions",
+        "LCM and HCF",
+        "Ratio and proportion",
+        "Percentage",
+        "Mensuration",
+        "Time and work",
+        "Time and distance",
+        "Simple and compound interest",
+        "Profit and loss",
+        "Elementary algebra",
+        "Geometry and trigonometry",
+        "Elementary statistics"
+      ],
+      "materials": [
+        {
+          "topic": "Number system",
+          "title": "NCERT Class 10 Maths, Ch 1: Real Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh101.pdf"
+        },
+        {
+          "topic": "Number system",
+          "title": "NCERT Class 9 Maths, Ch 3: The World of Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh103.pdf"
+        },
+        {
+          "topic": "Fractions",
+          "title": "NCERT Class 8 Maths, Ch 1: Rational Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh101.pdf"
+        },
+        {
+          "topic": "LCM and HCF",
+          "title": "NCERT Class 10 Maths, Ch 1: Real Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh101.pdf"
+        },
+        {
+          "topic": "Ratio and proportion",
+          "title": "NCERT Class 8 Maths, Ch 11: Direct and Inverse Proportions",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh111.pdf"
+        },
+        {
+          "topic": "Ratio and proportion",
+          "title": "NCERT Class 8 Maths, Ch 7: Comparing Quantities (percentages, discount, GST, compound interest)",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf"
+        },
+        {
+          "topic": "Percentage",
+          "title": "NCERT Class 8 Maths, Ch 7: Comparing Quantities (percentages, discount, GST, compound interest)",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf"
+        },
+        {
+          "topic": "Mensuration",
+          "title": "NCERT Class 8 Maths, Ch 9: Mensuration",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh109.pdf"
+        },
+        {
+          "topic": "Mensuration",
+          "title": "NCERT Class 9 Maths, Ch 6: Measuring Space: Perimeter and Area",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh106.pdf"
+        },
+        {
+          "topic": "Mensuration",
+          "title": "NCERT Class 10 Maths, Ch 11: Areas Related to Circles",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh111.pdf"
+        },
+        {
+          "topic": "Mensuration",
+          "title": "NCERT Class 10 Maths, Ch 12: Surface Areas and Volumes",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh112.pdf"
+        },
+        {
+          "topic": "Time and work",
+          "title": "NCERT Class 8 Maths, Ch 11: Direct and Inverse Proportions",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh111.pdf"
+        },
+        {
+          "topic": "Simple and compound interest",
+          "title": "NCERT Class 8 Maths, Ch 7: Comparing Quantities (percentages, discount, GST, compound interest)",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf"
+        },
+        {
+          "topic": "Elementary algebra",
+          "title": "NCERT Class 9 Maths, Ch 4: Exploring Algebraic Identities",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh104.pdf"
+        },
+        {
+          "topic": "Elementary algebra",
+          "title": "NCERT Class 8 Maths, Ch 8: Algebraic Expressions and Identities",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh108.pdf"
+        },
+        {
+          "topic": "Elementary algebra",
+          "title": "NCERT Class 10 Maths, Ch 4: Quadratic Equations",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh104.pdf"
+        },
+        {
+          "topic": "Geometry and trigonometry",
+          "title": "NCERT Class 10 Maths, Ch 6: Triangles",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh106.pdf"
+        },
+        {
+          "topic": "Geometry and trigonometry",
+          "title": "NCERT Class 10 Maths, Ch 10: Circles",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh110.pdf"
+        },
+        {
+          "topic": "Geometry and trigonometry",
+          "title": "NCERT Class 10 Maths, Ch 8: Introduction to Trigonometry",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh108.pdf"
+        },
+        {
+          "topic": "Geometry and trigonometry",
+          "title": "NCERT Class 10 Maths, Ch 9: Some Applications of Trigonometry",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh109.pdf"
+        },
+        {
+          "topic": "Elementary statistics",
+          "title": "NCERT Class 10 Maths, Ch 13: Statistics",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh113.pdf"
+        },
+        {
+          "topic": "Elementary statistics",
+          "title": "NCERT Class 8 Maths, Ch 4: Data Handling",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh104.pdf"
+        }
+      ]
+    },
+    {
+      "name": "General Intelligence and Reasoning",
+      "stage": "Same for CBT 1 and CBT 2, at both levels",
+      "topics": [
+        "Analogies",
+        "Number and alphabetical series",
+        "Coding and decoding",
+        "Mathematical operations",
+        "Similarities and differences",
+        "Relationships",
+        "Analytical reasoning",
+        "Syllogism",
+        "Jumbling",
+        "Venn diagrams",
+        "Puzzles",
+        "Data sufficiency",
+        "Statement and conclusion",
+        "Statement and courses of action",
+        "Decision making",
+        "Maps",
+        "Interpretation of graphs"
+      ]
+    },
+    {
+      "name": "General Awareness",
+      "stage": "Same for CBT 1 and CBT 2, at both levels",
+      "topics": [
+        "Current events of national and international importance",
+        "Games and sports",
+        "Art and culture of India",
+        "Indian literature",
+        "Monuments and places of India",
+        "General science and life science (up to Class 10 CBSE)",
+        "History of India and the freedom struggle",
+        "Physical, social and economic geography of India and the world",
+        "Indian polity: Constitution and political system",
+        "Scientific and technological developments incl. space and nuclear programmes",
+        "UN and other important world organisations",
+        "Environmental issues of India and the world",
+        "Basics of computers and computer applications",
+        "Common abbreviations",
+        "Transport systems in India",
+        "Indian economy",
+        "Famous personalities of India and the world",
+        "Flagship government programmes",
+        "Flora and fauna of India",
+        "Important government and public sector organisations"
+      ],
+      "materials": [
+        {
+          "topic": "General science and life science (up to Class 10 CBSE)",
+          "title": "NCERT Class 10 Science, Ch 1: Chemical Reactions and Equations",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        },
+        {
+          "topic": "General science and life science (up to Class 10 CBSE)",
+          "title": "NCERT Class 10 Science, Ch 2: Acids, Bases and Salts",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc102.pdf"
+        },
+        {
+          "topic": "General science and life science (up to Class 10 CBSE)",
+          "title": "NCERT Class 10 Science, Ch 5: Life Processes",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc105.pdf"
+        },
+        {
+          "topic": "General science and life science (up to Class 10 CBSE)",
+          "title": "NCERT Class 10 Science, Ch 9: Light - Reflection and Refraction",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc109.pdf"
+        },
+        {
+          "topic": "General science and life science (up to Class 10 CBSE)",
+          "title": "NCERT Class 10 Science, Ch 11: Electricity",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc111.pdf"
+        },
+        {
+          "topic": "History of India and the freedom struggle",
+          "title": "NCERT Class 10 History, Ch 2: Nationalism in India",
+          "url": "https://ncert.nic.in/textbook/pdf/jess302.pdf"
+        },
+        {
+          "topic": "Physical, social and economic geography of India and the world",
+          "title": "NCERT Class 10 Geography, Ch 1: Resources and Development",
+          "url": "https://ncert.nic.in/textbook/pdf/jess101.pdf"
+        },
+        {
+          "topic": "Physical, social and economic geography of India and the world",
+          "title": "NCERT Class 10 Geography, Ch 4: Agriculture",
+          "url": "https://ncert.nic.in/textbook/pdf/jess104.pdf"
+        },
+        {
+          "topic": "Physical, social and economic geography of India and the world",
+          "title": "NCERT Class 10 Geography, Ch 5: Minerals and Energy Resources",
+          "url": "https://ncert.nic.in/textbook/pdf/jess105.pdf"
+        },
+        {
+          "topic": "Physical, social and economic geography of India and the world",
+          "title": "NCERT Class 10 Geography, Ch 6: Manufacturing Industries",
+          "url": "https://ncert.nic.in/textbook/pdf/jess106.pdf"
+        },
+        {
+          "topic": "Indian polity: Constitution and political system",
+          "title": "NCERT Class 11 Polity, Ch 1: Constitution: Why and How?",
+          "url": "https://ncert.nic.in/textbook/pdf/keps201.pdf"
+        },
+        {
+          "topic": "Indian polity: Constitution and political system",
+          "title": "NCERT Class 11 Polity, Ch 2: Rights in the Indian Constitution",
+          "url": "https://ncert.nic.in/textbook/pdf/keps202.pdf"
+        },
+        {
+          "topic": "Indian polity: Constitution and political system",
+          "title": "NCERT Class 11 Polity, Ch 4: Executive",
+          "url": "https://ncert.nic.in/textbook/pdf/keps204.pdf"
+        },
+        {
+          "topic": "Indian polity: Constitution and political system",
+          "title": "NCERT Class 11 Polity, Ch 5: Legislature",
+          "url": "https://ncert.nic.in/textbook/pdf/keps205.pdf"
+        },
+        {
+          "topic": "Indian polity: Constitution and political system",
+          "title": "NCERT Class 11 Polity, Ch 6: Judiciary",
+          "url": "https://ncert.nic.in/textbook/pdf/keps206.pdf"
+        },
+        {
+          "topic": "Indian polity: Constitution and political system",
+          "title": "NCERT Class 11 Polity, Ch 7: Federalism",
+          "url": "https://ncert.nic.in/textbook/pdf/keps207.pdf"
+        },
+        {
+          "topic": "Environmental issues of India and the world",
+          "title": "NCERT Class 10 Science, Ch 13: Our Environment",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc113.pdf"
+        },
+        {
+          "topic": "Environmental issues of India and the world",
+          "title": "NCERT Class 11 Economics, Ch 7: Environment and Sustainable Development",
+          "url": "https://ncert.nic.in/textbook/pdf/keec107.pdf"
+        },
+        {
+          "topic": "Transport systems in India",
+          "title": "NCERT Class 10 Geography, Ch 7: Lifelines of National Economy",
+          "url": "https://ncert.nic.in/textbook/pdf/jess107.pdf"
+        },
+        {
+          "topic": "Indian economy",
+          "title": "NCERT Class 10 Economics, Ch 2: Sectors of the Indian Economy",
+          "url": "https://ncert.nic.in/textbook/pdf/jess202.pdf"
+        },
+        {
+          "topic": "Indian economy",
+          "title": "NCERT Class 10 Economics, Ch 3: Money and Credit",
+          "url": "https://ncert.nic.in/textbook/pdf/jess203.pdf"
+        },
+        {
+          "topic": "Indian economy",
+          "title": "NCERT Class 10 Economics, Ch 4: Globalisation and the Indian Economy",
+          "url": "https://ncert.nic.in/textbook/pdf/jess204.pdf"
+        },
+        {
+          "topic": "Indian economy",
+          "title": "NCERT Class 11 Economics, Ch 3: Economic Reforms since 1991",
+          "url": "https://ncert.nic.in/textbook/pdf/keec103.pdf"
+        },
+        {
+          "topic": "Flora and fauna of India",
+          "title": "NCERT Class 10 Geography, Ch 2: Forest and Wildlife Resources",
+          "url": "https://ncert.nic.in/textbook/pdf/jess102.pdf"
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "last_verified": "2026-12-11",
+  "books": [
+    {
+      "title": "NIOS Secondary course material (Maths, Science, Social Science)",
+      "author": "National Institute of Open Schooling",
+      "level": "beginner",
+      "why": "Free official Class 10 study material: simple, self-study friendly lessons.",
+      "subject": "Mathematics",
+      "url": "https://www.nios.ac.in/online-course-material.aspx"
+    },
+    {
+      "title": "NCERT Mathematics, Class 6 to 10",
+      "author": "NCERT",
+      "level": "beginner",
+      "why": "NTPC maths is Class 10 level: these cover it fully.",
+      "subject": "Mathematics",
+      "url": "https://ncert.nic.in/textbook.php"
+    },
+    {
+      "title": "NCERT Science, Class 9 and 10",
+      "author": "NCERT",
+      "level": "beginner",
+      "why": "General science questions come from this level.",
+      "subject": "General Awareness",
+      "url": "https://ncert.nic.in/textbook.php"
+    },
+    {
+      "title": "Lucent's General Knowledge",
+      "author": "Lucent Publications",
+      "level": "beginner",
+      "why": "Compact one-book coverage of static GK: history, geography, polity, science.",
+      "subject": "General Awareness"
+    },
+    {
+      "title": "A Modern Approach to Verbal & Non-Verbal Reasoning",
+      "author": "R.S. Aggarwal",
+      "level": "beginner",
+      "why": "Covers every verbal and non-verbal reasoning type with practice sets.",
+      "subject": "General Intelligence and Reasoning"
+    },
+    {
+      "title": "Quantitative Aptitude for Competitive Examinations",
+      "author": "R.S. Aggarwal",
+      "level": "intermediate",
+      "why": "Every arithmetic chapter explained from scratch, with many solved examples.",
+      "subject": "Mathematics"
+    },
+    {
+      "title": "Fast Track Objective Arithmetic",
+      "author": "Rajesh Verma (Arihant)",
+      "level": "intermediate",
+      "why": "Short-cut methods and a large question bank for speed.",
+      "subject": "Mathematics"
+    },
+    {
+      "title": "A New Approach to Reasoning: Verbal & Non-Verbal",
+      "author": "B.S. Sijwali and Indu Sijwali (Arihant)",
+      "level": "intermediate",
+      "why": "Exam-style reasoning questions, a step up in difficulty.",
+      "subject": "General Intelligence and Reasoning"
+    },
+    {
+      "title": "RRB NTPC Previous Years' Solved Papers",
+      "author": "Kiran Prakashan",
+      "level": "experienced",
+      "why": "Railway exams repeat question types: solve the past papers."
+    },
+    {
+      "title": "Advance Maths",
+      "author": "Rakesh Yadav",
+      "level": "experienced",
+      "why": "Algebra, geometry, trigonometry and mensuration at the toughest exam level.",
+      "subject": "Mathematics"
+    },
+    {
+      "title": "Pratiyogita Darpan (monthly)",
+      "author": "Pratiyogita Darpan",
+      "level": "experienced",
+      "why": "Monthly current affairs and GK, made for competitive exams.",
+      "subject": "General Awareness"
+    }
+  ]
+}

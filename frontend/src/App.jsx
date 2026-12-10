@@ -11,7 +11,9 @@ import { LoadingState } from './components/StateViews'
 import CurrentAffairs from './pages/CurrentAffairs'
 import Dashboard from './pages/Dashboard'
 import ExamDetail from './pages/ExamDetail'
+import ExamLibrary from './pages/ExamLibrary'
 import ForgotPassword from './pages/ForgotPassword'
+import LibraryExam from './pages/LibraryExam'
 import Login from './pages/Login'
 import MockTests from './pages/MockTests'
 import NotFound from './pages/NotFound'
@@ -61,6 +63,9 @@ export default function App() {
             >
               <Route index element={<Dashboard />} />
               <Route path="syllabus" element={<Syllabus />} />
+              {/* "library" is a fixed word, so React Router picks it before the :examId pattern below. */}
+              <Route path="syllabus/library" element={<ExamLibrary />} />
+              <Route path="syllabus/library/:catalogId" element={<LibraryExam />} />
               <Route path="syllabus/:examId" element={<ExamDetail />} />
               <Route path="planner" element={<Planner />} />
               <Route path="timer" element={<Timer />} />
