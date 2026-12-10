@@ -4,10 +4,12 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core import database
+from app.core.catalog import get_catalog
 from app.core.config import Settings, check_settings, settings
 from app.core.middleware import BodySizeLimit, SecurityHeaders
 from app.routes import (
     auth,
+    catalog,
     current_affairs,
     dashboard,
     devices,
@@ -32,6 +34,7 @@ from app.routes import (
 def create_app(config: Settings = settings) -> FastAPI:
     """Build the app. Unsafe settings stop it here, before it ever starts serving."""
     check_settings(config)
+    get_catalog()  # a broken exam-library file stops the start here, with a message naming the file
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -55,7 +58,7 @@ def create_app(config: Settings = settings) -> FastAPI:
         max_age=600,  # browsers may remember the CORS check for 10 minutes
     )
 
-    for module in (auth, syllabus, notes, tasks, dashboard, sessions, stats, revisions, resources, current_affairs, mock_tests, export, syllabus_tools, search, pyqs, review, reminders, devices, password_reset):
+    for module in (auth, syllabus, notes, tasks, dashboard, sessions, stats, revisions, resources, current_affairs, mock_tests, export, syllabus_tools, search, pyqs, review, reminders, devices, password_reset, catalog):
         app.include_router(module.router)
 
     @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)

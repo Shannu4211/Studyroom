@@ -128,3 +128,27 @@ Automated checks for every update: `pytest -q` in `backend`, `npm test`, `npm ru
 - Logins from before this update aren't listed; "Log out all other devices" ends them too.
 - Changing the password keeps this device and logs out the rest (as before).
 - Check: log in on your phone and laptop, see both in Profile, log the phone out from the laptop, refresh the phone.
+
+## 17. Exam library (ready-made syllabi)
+- **Syllabus → 📖 Exam library**: 10 central government exams with their full syllabus, exam pattern (stages, papers,
+  marks, time, negative marking), eligibility and links to the official website and notification.
+  Filter by category (Civil Services, Defence, SSC, Banking, Railways) or search.
+- Open an exam → **+ Add to my exams** (optional name and exam date): copies every subject and topic into your
+  exams, all "not started". From then on it's your own exam: tick topics, edit, reorder, add notes, revisions as usual.
+- An exam added from the library has a **📖 Exam pattern and official links** link on its page.
+- Adding the same exam twice is allowed (e.g. this year's and next year's attempt). It counts toward the 20-exam limit.
+- The syllabi are stored as files in `backend/app/catalog/` (no database space used). Each shows its "last checked" date.
+- **Recommended books** on every library exam, and on your own exam's page if you added it from the library.
+  Tabs: **Beginner / Intermediate / Experienced** (your choice is remembered) and **🆓 Free to read**.
+  Free books link only to official sites (NCERT, NIOS, UPSC, Economic Survey, RBI, PRS, PIB); paid books have no link,
+  and we never link to pirated copies. **+ Save** adds a book to your Resources (tagged with the exam and level,
+  linked to the matching subject when saved from your exam's page).
+- **No duplicate books:** each book is stored at most once per user (the server checks, and a unique database index
+  backs it up). Saving it again, or from another exam, keeps one copy and only adds that exam's tag.
+  Books you saved earlier show "✓ In Resources". Delete it in Resources and you can save it again.
+- **Free study material per topic** for all 10 exams: 615 links to 189 official NCERT chapter PDFs (Class 8-12 Maths,
+  Science, History, Geography, Polity, Economics, Sociology, Art, Statistics, Accountancy) on 373 topics. In the library they're listed under each topic; on your
+  own SSC CGL exam a green **📗 2** chip next to a topic opens its chapters. Every chapter title was checked against
+  the PDF itself. Reasoning, English and Computer topics have none (NCERT doesn't cover them).
+- Check: open the library, filter "SSC", open SSC CGL, look through the pattern and syllabus, add it with a date,
+  mark a topic done, and see the progress on Syllabus. Back in the library the card says "✓ In your exams".

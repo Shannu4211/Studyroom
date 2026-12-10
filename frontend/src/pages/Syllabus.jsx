@@ -69,12 +69,20 @@ export default function Syllabus() {
           <p className="mt-1 text-sm text-slate-500">Your exams, subjects and topics in one place.</p>
         </div>
         {!adding && (
-          <button
-            onClick={() => setAdding(true)}
-            className="shrink-0 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
-          >
-            + New exam
-          </button>
+          <div className="flex shrink-0 flex-wrap justify-end gap-2">
+            <Link
+              to="/syllabus/library"
+              className="rounded-lg px-4 py-2 text-sm font-medium text-indigo-700 ring-1 ring-indigo-200 hover:bg-indigo-50"
+            >
+              📖 Exam library
+            </Link>
+            <button
+              onClick={() => setAdding(true)}
+              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+            >
+              + New exam
+            </button>
+          </div>
         )}
       </div>
 
@@ -87,7 +95,16 @@ export default function Syllabus() {
         {loading && <LoadingState text="Loading your exams…" />}
         {!loading && error && <ErrorState message={error} onRetry={reload} />}
         {!loading && !error && exams?.length === 0 && !adding && (
-          <EmptyState title="No exams yet" hint='Click "New exam" to add your first one, e.g. "UPSC CSE 2027".' />
+          <>
+            <EmptyState title="No exams yet" hint='Click "New exam" to add your first one, e.g. "UPSC CSE 2027".' />
+            <Link
+              to="/syllabus/library"
+              className="block rounded-2xl border border-indigo-200 bg-indigo-50/50 p-4 text-sm text-indigo-800 hover:bg-indigo-50"
+            >
+              <span className="font-medium">Preparing for UPSC, SSC, Banking, Railways or Defence?</span> Start from a
+              ready-made syllabus in the 📖 Exam library →
+            </Link>
+          </>
         )}
 
         {!loading &&

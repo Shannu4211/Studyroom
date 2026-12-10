@@ -1,0 +1,464 @@
+{
+  "id": "sbi-po",
+  "name": "SBI Probationary Officer",
+  "short_name": "SBI PO",
+  "category": "banking",
+  "conducting_body": "State Bank of India (CRPD, Mumbai)",
+  "description": "Direct recruitment of Probationary Officers into the State Bank of India.",
+  "eligibility": "Graduate in any discipline (final-year students may apply). Age 21-30 years (relaxation: OBC +3, SC/ST +5, PwBD +10).",
+  "official_url": "https://sbi.bank.in/web/careers",
+  "syllabus_url": "https://sbi.bank.in/documents/77530/57941/18062026_1_Detailed_Adv.2026.pdf/1f1a9532-8a2f-6e59-08a0-616d62a497b1",
+  "source_note": "Exam pattern read from the official SBI PO 2026-27 advertisement (CRPD/PO/2026-27/09, 18.06.2026). The notice gives Prelims only as 100 marks in total, so per-section marks aren't shown. SBI does not publish a topic list, so the topics are the standard ones asked in past papers (not official).",
+  "stages": [
+    {
+      "name": "Phase I: Preliminary exam (online)",
+      "qualifying": true,
+      "note": "100 questions, 100 marks, 60 minutes (20 minutes per section). No sectional cut-off. Marks don't count in the final merit.",
+      "papers": [
+        {
+          "name": "English Language",
+          "questions": 40,
+          "duration_min": 20,
+          "negative": "1/4 of the question's marks"
+        },
+        {
+          "name": "Quantitative Aptitude",
+          "questions": 30,
+          "duration_min": 20,
+          "negative": "1/4 of the question's marks"
+        },
+        {
+          "name": "Reasoning Ability",
+          "questions": 30,
+          "duration_min": 20,
+          "negative": "1/4 of the question's marks"
+        }
+      ]
+    },
+    {
+      "name": "Phase II: Main exam (online)",
+      "note": "Objective: 170 questions, 200 marks, 3 hours. Descriptive: 30 marks, 30 minutes. Sectional cut-offs in every test.",
+      "papers": [
+        {
+          "name": "Reasoning & Computer Aptitude",
+          "questions": 40,
+          "marks": 60,
+          "duration_min": 50,
+          "negative": "1/4 of the question's marks"
+        },
+        {
+          "name": "Data Analysis & Interpretation",
+          "questions": 30,
+          "marks": 60,
+          "duration_min": 45,
+          "negative": "1/4 of the question's marks"
+        },
+        {
+          "name": "General / Economy / Banking Awareness",
+          "questions": 60,
+          "marks": 60,
+          "duration_min": 45,
+          "negative": "1/4 of the question's marks"
+        },
+        {
+          "name": "English Language",
+          "questions": 40,
+          "marks": 20,
+          "duration_min": 40,
+          "negative": "1/4 of the question's marks"
+        },
+        {
+          "name": "Descriptive: email, situation analysis, report / precis",
+          "questions": 3,
+          "marks": 30,
+          "duration_min": 30,
+          "negative": "None"
+        }
+      ]
+    },
+    {
+      "name": "Phase III: Psychometric test, group exercise and interview",
+      "papers": [
+        {
+          "name": "Psychometric test (no marks, compulsory)"
+        },
+        {
+          "name": "Group exercise",
+          "marks": 20
+        },
+        {
+          "name": "Interview",
+          "marks": 30
+        }
+      ],
+      "note": "Final merit out of 100: Mains (230, scaled to 75) + group exercise and interview (50, scaled to 25)."
+    }
+  ],
+  "subjects": [
+    {
+      "name": "Reasoning Ability",
+      "stage": "Prelims & Mains",
+      "topics": [
+        "Puzzles",
+        "Seating arrangement",
+        "Syllogism",
+        "Inequalities and coded inequalities",
+        "Blood relations",
+        "Direction sense",
+        "Coding and decoding",
+        "Order and ranking",
+        "Alphanumeric series",
+        "Input-output",
+        "Data sufficiency",
+        "Critical reasoning: assumption, inference, argument"
+      ]
+    },
+    {
+      "name": "Computer Aptitude",
+      "stage": "Mains",
+      "topics": [
+        "Computer fundamentals",
+        "Hardware and software",
+        "Operating systems",
+        "MS Office",
+        "Internet and networking",
+        "DBMS basics",
+        "Cyber security",
+        "Computer abbreviations and shortcuts"
+      ]
+    },
+    {
+      "name": "Quantitative Aptitude",
+      "stage": "Prelims",
+      "topics": [
+        "Simplification and approximation",
+        "Number series",
+        "Quadratic equations",
+        "Percentage",
+        "Ratio and proportion",
+        "Average",
+        "Profit and loss",
+        "Simple and compound interest",
+        "Time and work",
+        "Time, speed and distance",
+        "Boats and streams",
+        "Mixtures and alligation",
+        "Problems on ages",
+        "Mensuration",
+        "Permutation, combination and probability",
+        "Data sufficiency",
+        "Data interpretation (basic)"
+      ],
+      "materials": [
+        {
+          "topic": "Quadratic equations",
+          "title": "NCERT Class 10 Maths, Ch 4: Quadratic Equations",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh104.pdf"
+        },
+        {
+          "topic": "Percentage",
+          "title": "NCERT Class 8 Maths, Ch 7: Comparing Quantities (percentages, discount, GST, compound interest)",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf"
+        },
+        {
+          "topic": "Ratio and proportion",
+          "title": "NCERT Class 8 Maths, Ch 11: Direct and Inverse Proportions",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh111.pdf"
+        },
+        {
+          "topic": "Average",
+          "title": "NCERT Class 10 Maths, Ch 13: Statistics",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh113.pdf"
+        },
+        {
+          "topic": "Simple and compound interest",
+          "title": "NCERT Class 8 Maths, Ch 7: Comparing Quantities (percentages, discount, GST, compound interest)",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf"
+        },
+        {
+          "topic": "Time and work",
+          "title": "NCERT Class 8 Maths, Ch 11: Direct and Inverse Proportions",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh111.pdf"
+        },
+        {
+          "topic": "Mensuration",
+          "title": "NCERT Class 9 Maths, Ch 6: Measuring Space: Perimeter and Area",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh106.pdf"
+        },
+        {
+          "topic": "Mensuration",
+          "title": "NCERT Class 10 Maths, Ch 11: Areas Related to Circles",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh111.pdf"
+        },
+        {
+          "topic": "Mensuration",
+          "title": "NCERT Class 10 Maths, Ch 12: Surface Areas and Volumes",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh112.pdf"
+        },
+        {
+          "topic": "Permutation, combination and probability",
+          "title": "NCERT Class 11 Maths, Ch 6: Permutations and Combinations",
+          "url": "https://ncert.nic.in/textbook/pdf/kemh106.pdf"
+        },
+        {
+          "topic": "Permutation, combination and probability",
+          "title": "NCERT Class 11 Maths, Ch 14: Probability",
+          "url": "https://ncert.nic.in/textbook/pdf/kemh114.pdf"
+        },
+        {
+          "topic": "Data interpretation (basic)",
+          "title": "NCERT Class 8 Maths, Ch 4: Data Handling",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh104.pdf"
+        },
+        {
+          "topic": "Data interpretation (basic)",
+          "title": "NCERT Class 11 Statistics, Ch 4: Presentation of Data",
+          "url": "https://ncert.nic.in/textbook/pdf/kest104.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Data Analysis & Interpretation",
+      "stage": "Mains",
+      "topics": [
+        "Tabular DI",
+        "Bar, line and pie chart DI",
+        "Caselet DI",
+        "Missing DI",
+        "Data sufficiency",
+        "Probability",
+        "Permutation and combination",
+        "Arithmetic word problems",
+        "Quantity comparison"
+      ],
+      "materials": [
+        {
+          "topic": "Tabular DI",
+          "title": "NCERT Class 11 Statistics, Ch 3: Organisation of Data",
+          "url": "https://ncert.nic.in/textbook/pdf/kest103.pdf"
+        },
+        {
+          "topic": "Bar, line and pie chart DI",
+          "title": "NCERT Class 11 Statistics, Ch 4: Presentation of Data",
+          "url": "https://ncert.nic.in/textbook/pdf/kest104.pdf"
+        },
+        {
+          "topic": "Probability",
+          "title": "NCERT Class 10 Maths, Ch 14: Probability",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh114.pdf"
+        },
+        {
+          "topic": "Probability",
+          "title": "NCERT Class 11 Maths, Ch 14: Probability",
+          "url": "https://ncert.nic.in/textbook/pdf/kemh114.pdf"
+        },
+        {
+          "topic": "Permutation and combination",
+          "title": "NCERT Class 11 Maths, Ch 6: Permutations and Combinations",
+          "url": "https://ncert.nic.in/textbook/pdf/kemh106.pdf"
+        }
+      ]
+    },
+    {
+      "name": "English Language",
+      "stage": "Prelims & Mains",
+      "topics": [
+        "Reading comprehension",
+        "Cloze test",
+        "Error detection",
+        "Sentence improvement",
+        "Para jumbles",
+        "Fillers",
+        "Vocabulary and word usage",
+        "Phrase replacement",
+        "Sentence connectors",
+        "Paragraph completion"
+      ]
+    },
+    {
+      "name": "General, Economy & Banking Awareness",
+      "stage": "Mains",
+      "topics": [
+        "Current affairs",
+        "Banking awareness",
+        "RBI and monetary policy",
+        "Financial awareness",
+        "Indian economy",
+        "Union Budget and Economic Survey",
+        "Government schemes",
+        "Financial regulators and institutions",
+        "Digital payments",
+        "Static GK"
+      ],
+      "materials": [
+        {
+          "topic": "Banking awareness",
+          "title": "NCERT Class 12 Macroeconomics, Ch 3: Money and Banking",
+          "url": "https://ncert.nic.in/textbook/pdf/leec103.pdf"
+        },
+        {
+          "topic": "Banking awareness",
+          "title": "NCERT Class 10 Economics, Ch 3: Money and Credit",
+          "url": "https://ncert.nic.in/textbook/pdf/jess203.pdf"
+        },
+        {
+          "topic": "RBI and monetary policy",
+          "title": "NCERT Class 12 Macroeconomics, Ch 3: Money and Banking",
+          "url": "https://ncert.nic.in/textbook/pdf/leec103.pdf"
+        },
+        {
+          "topic": "Indian economy",
+          "title": "NCERT Class 11 Economics, Ch 3: Economic Reforms since 1991",
+          "url": "https://ncert.nic.in/textbook/pdf/keec103.pdf"
+        },
+        {
+          "topic": "Indian economy",
+          "title": "NCERT Class 10 Economics, Ch 2: Sectors of the Indian Economy",
+          "url": "https://ncert.nic.in/textbook/pdf/jess202.pdf"
+        },
+        {
+          "topic": "Union Budget and Economic Survey",
+          "title": "NCERT Class 12 Macroeconomics, Ch 5: Government Budget and the Economy",
+          "url": "https://ncert.nic.in/textbook/pdf/leec105.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Descriptive: communication skills",
+      "stage": "Mains",
+      "topics": [
+        "Email writing",
+        "Situation analysis",
+        "Report writing",
+        "Precis writing"
+      ]
+    },
+    {
+      "name": "Phase III preparation",
+      "stage": "Phase III",
+      "topics": [
+        "Group exercise practice",
+        "Interview: about yourself and why SBI",
+        "Current banking news",
+        "Mock interviews"
+      ]
+    }
+  ],
+  "version": 1,
+  "last_verified": "2026-12-11",
+  "books": [
+    {
+      "title": "Quantitative Aptitude for Competitive Examinations",
+      "author": "R.S. Aggarwal",
+      "level": "beginner",
+      "why": "Every arithmetic chapter explained from scratch, with many solved examples.",
+      "subject": "Quantitative Aptitude"
+    },
+    {
+      "title": "A Modern Approach to Verbal & Non-Verbal Reasoning",
+      "author": "R.S. Aggarwal",
+      "level": "beginner",
+      "why": "Covers every verbal and non-verbal reasoning type with practice sets.",
+      "subject": "Reasoning Ability"
+    },
+    {
+      "title": "High School English Grammar and Composition",
+      "author": "Wren & Martin",
+      "level": "beginner",
+      "why": "The classic grammar reference. Read it to fix the basics.",
+      "subject": "English Language"
+    },
+    {
+      "title": "Banking Awareness",
+      "author": "Arihant",
+      "level": "beginner",
+      "why": "Banking history, terms, RBI and financial institutions from scratch.",
+      "subject": "General, Economy & Banking Awareness"
+    },
+    {
+      "title": "Magical Book on Quicker Maths",
+      "author": "M. Tyra",
+      "level": "intermediate",
+      "why": "Calculation tricks for simplification, approximation and arithmetic.",
+      "subject": "Quantitative Aptitude"
+    },
+    {
+      "title": "A New Approach to Reasoning: Verbal & Non-Verbal",
+      "author": "B.S. Sijwali and Indu Sijwali (Arihant)",
+      "level": "intermediate",
+      "why": "Exam-style reasoning questions, a step up in difficulty.",
+      "subject": "Reasoning Ability"
+    },
+    {
+      "title": "Objective General English",
+      "author": "S.P. Bakshi (Arihant)",
+      "level": "intermediate",
+      "why": "Grammar rules plus thousands of objective questions, chapter by chapter.",
+      "subject": "English Language"
+    },
+    {
+      "title": "Word Power Made Easy",
+      "author": "Norman Lewis",
+      "level": "intermediate",
+      "why": "Builds vocabulary through word roots, so words stick.",
+      "subject": "English Language"
+    },
+    {
+      "title": "Indian Economy",
+      "author": "Ramesh Singh",
+      "level": "intermediate",
+      "why": "Economy concepts behind the banking and economy questions.",
+      "subject": "General, Economy & Banking Awareness"
+    },
+    {
+      "title": "How to Prepare for Data Interpretation for the CAT",
+      "author": "Arun Sharma",
+      "level": "experienced",
+      "why": "Tough DI sets: the Mains DI section is at this level.",
+      "subject": "Data Analysis & Interpretation"
+    },
+    {
+      "title": "Analytical Reasoning",
+      "author": "M.K. Pandey",
+      "level": "experienced",
+      "why": "Hard puzzles and critical reasoning for the Mains.",
+      "subject": "Reasoning Ability"
+    },
+    {
+      "title": "Indian Financial System",
+      "author": "Bharati V. Pathak",
+      "level": "experienced",
+      "why": "In-depth banking, markets and regulators for top GA scores.",
+      "subject": "General, Economy & Banking Awareness"
+    },
+    {
+      "title": "RBI Annual Report and monetary policy statements",
+      "author": "Reserve Bank of India",
+      "level": "experienced",
+      "why": "Straight from the source: the Mains asks about recent RBI decisions.",
+      "subject": "General, Economy & Banking Awareness",
+      "url": "https://www.rbi.org.in/Scripts/AnnualReportMainDisplay.aspx"
+    },
+    {
+      "title": "Pratiyogita Darpan (monthly)",
+      "author": "Pratiyogita Darpan",
+      "level": "experienced",
+      "why": "Monthly current affairs and GK, made for competitive exams.",
+      "subject": "General, Economy & Banking Awareness"
+    },
+    {
+      "title": "Descriptive English",
+      "author": "S.P. Bakshi and Richa Sharma (Arihant)",
+      "level": "intermediate",
+      "why": "Letter, report and precis practice for the descriptive paper.",
+      "subject": "Descriptive: communication skills"
+    },
+    {
+      "title": "Objective Computer Awareness",
+      "author": "Arihant",
+      "level": "intermediate",
+      "why": "Computer basics, MS Office, internet and security in objective form.",
+      "subject": "Computer Aptitude"
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "id": "ssc-gd",
+  "name": "SSC Constable (GD) in CAPFs, SSF and Rifleman (GD) in Assam Rifles",
+  "short_name": "SSC GD Constable",
+  "category": "ssc",
+  "conducting_body": "Staff Selection Commission (SSC)",
+  "description": "Recruitment of Constable (General Duty) in BSF, CISF, CRPF, ITBP, SSB and SSF, and Rifleman (GD) in Assam Rifles.",
+  "eligibility": "Class 10 pass. Age 18-23 years (relaxation: OBC +3, SC/ST +5). Physical standards apply.",
+  "official_url": "https://ssc.gov.in",
+  "source_note": "From the GD 2026 notice (01.12.2025); the GD 2027 notice was not out when this was checked. The notice describes the English/Hindi part in one line; those topics are the usual question areas.",
+  "stages": [
+    {
+      "name": "Computer-based examination",
+      "note": "80 questions, 160 marks, 60 minutes. In English, Hindi and 13 regional languages. NCC certificate holders get bonus marks.",
+      "papers": [
+        {
+          "name": "General Intelligence & Reasoning",
+          "questions": 20,
+          "marks": 40,
+          "negative": "0.25"
+        },
+        {
+          "name": "General Knowledge & General Awareness",
+          "questions": 20,
+          "marks": 40,
+          "negative": "0.25"
+        },
+        {
+          "name": "Elementary Mathematics",
+          "questions": 20,
+          "marks": 40,
+          "negative": "0.25"
+        },
+        {
+          "name": "English / Hindi",
+          "questions": 20,
+          "marks": 40,
+          "negative": "0.25"
+        }
+      ]
+    },
+    {
+      "name": "Physical Efficiency Test and Physical Standard Test",
+      "qualifying": true,
+      "note": "Race: men 5 km in 24 minutes, women 1.6 km in 8.5 minutes. Height: men 170 cm, women 157 cm (relaxations for some regions and categories)."
+    },
+    {
+      "name": "Medical examination and document verification",
+      "qualifying": true
+    }
+  ],
+  "subjects": [
+    {
+      "name": "General Intelligence & Reasoning",
+      "stage": "CBE",
+      "topics": [
+        "Analogies",
+        "Similarities and differences",
+        "Spatial visualization",
+        "Spatial orientation",
+        "Visual memory",
+        "Discrimination",
+        "Observation",
+        "Relationship concepts",
+        "Arithmetical reasoning",
+        "Figural classification",
+        "Arithmetic number series",
+        "Non-verbal series",
+        "Coding and decoding",
+        "Analytical aptitude",
+        "Pattern ability"
+      ]
+    },
+    {
+      "name": "General Knowledge & General Awareness",
+      "stage": "CBE",
+      "topics": [
+        "Current events",
+        "Everyday science",
+        "Sports",
+        "History",
+        "Culture",
+        "Geography",
+        "Economic scene",
+        "General polity",
+        "Indian Constitution",
+        "Scientific research",
+        "India and its neighbouring countries"
+      ],
+      "materials": [
+        {
+          "topic": "Everyday science",
+          "title": "NCERT Class 10 Science, Ch 2: Acids, Bases and Salts",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc102.pdf"
+        },
+        {
+          "topic": "Everyday science",
+          "title": "NCERT Class 10 Science, Ch 5: Life Processes",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc105.pdf"
+        },
+        {
+          "topic": "Everyday science",
+          "title": "NCERT Class 10 Science, Ch 11: Electricity",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc111.pdf"
+        },
+        {
+          "topic": "Everyday science",
+          "title": "NCERT Class 10 Science, Ch 13: Our Environment",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc113.pdf"
+        },
+        {
+          "topic": "History",
+          "title": "NCERT Class 10 History, Ch 2: Nationalism in India",
+          "url": "https://ncert.nic.in/textbook/pdf/jess302.pdf"
+        },
+        {
+          "topic": "History",
+          "title": "NCERT Class 10 History, Ch 1: The Rise of Nationalism in Europe",
+          "url": "https://ncert.nic.in/textbook/pdf/jess301.pdf"
+        },
+        {
+          "topic": "Geography",
+          "title": "NCERT Class 10 Geography, Ch 1: Resources and Development",
+          "url": "https://ncert.nic.in/textbook/pdf/jess101.pdf"
+        },
+        {
+          "topic": "Geography",
+          "title": "NCERT Class 10 Geography, Ch 4: Agriculture",
+          "url": "https://ncert.nic.in/textbook/pdf/jess104.pdf"
+        },
+        {
+          "topic": "Geography",
+          "title": "NCERT Class 10 Geography, Ch 5: Minerals and Energy Resources",
+          "url": "https://ncert.nic.in/textbook/pdf/jess105.pdf"
+        },
+        {
+          "topic": "Geography",
+          "title": "NCERT Class 10 Geography, Ch 7: Lifelines of National Economy",
+          "url": "https://ncert.nic.in/textbook/pdf/jess107.pdf"
+        },
+        {
+          "topic": "Economic scene",
+          "title": "NCERT Class 10 Economics, Ch 2: Sectors of the Indian Economy",
+          "url": "https://ncert.nic.in/textbook/pdf/jess202.pdf"
+        },
+        {
+          "topic": "Economic scene",
+          "title": "NCERT Class 10 Economics, Ch 3: Money and Credit",
+          "url": "https://ncert.nic.in/textbook/pdf/jess203.pdf"
+        },
+        {
+          "topic": "General polity",
+          "title": "NCERT Class 10 Political Science, Ch 1: Power-sharing",
+          "url": "https://ncert.nic.in/textbook/pdf/jess401.pdf"
+        },
+        {
+          "topic": "General polity",
+          "title": "NCERT Class 10 Political Science, Ch 2: Federalism",
+          "url": "https://ncert.nic.in/textbook/pdf/jess402.pdf"
+        },
+        {
+          "topic": "General polity",
+          "title": "NCERT Class 10 Political Science, Ch 4: Political Parties",
+          "url": "https://ncert.nic.in/textbook/pdf/jess404.pdf"
+        },
+        {
+          "topic": "Indian Constitution",
+          "title": "NCERT Class 11 Polity, Ch 1: Constitution: Why and How?",
+          "url": "https://ncert.nic.in/textbook/pdf/keps201.pdf"
+        },
+        {
+          "topic": "Indian Constitution",
+          "title": "NCERT Class 11 Polity, Ch 2: Rights in the Indian Constitution",
+          "url": "https://ncert.nic.in/textbook/pdf/keps202.pdf"
+        },
+        {
+          "topic": "Indian Constitution",
+          "title": "NCERT Class 11 Polity, Ch 4: Executive",
+          "url": "https://ncert.nic.in/textbook/pdf/keps204.pdf"
+        },
+        {
+          "topic": "Indian Constitution",
+          "title": "NCERT Class 11 Polity, Ch 6: Judiciary",
+          "url": "https://ncert.nic.in/textbook/pdf/keps206.pdf"
+        },
+        {
+          "topic": "India and its neighbouring countries",
+          "title": "NCERT Class 11 Economics, Ch 8: Development Experiences of India: A Comparison with Neighbours",
+          "url": "https://ncert.nic.in/textbook/pdf/keec108.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Elementary Mathematics",
+      "stage": "CBE",
+      "topics": [
+        "Number systems",
+        "Whole numbers, decimals and fractions",
+        "Relationship between numbers",
+        "Fundamental arithmetical operations",
+        "Percentages",
+        "Ratio and proportion",
+        "Averages",
+        "Interest",
+        "Profit and loss",
+        "Discount",
+        "Mensuration",
+        "Time and distance",
+        "Time and work"
+      ],
+      "materials": [
+        {
+          "topic": "Number systems",
+          "title": "NCERT Class 10 Maths, Ch 1: Real Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh101.pdf"
+        },
+        {
+          "topic": "Number systems",
+          "title": "NCERT Class 9 Maths, Ch 3: The World of Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh103.pdf"
+        },
+        {
+          "topic": "Whole numbers, decimals and fractions",
+          "title": "NCERT Class 8 Maths, Ch 1: Rational Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh101.pdf"
+        },
+        {
+          "topic": "Percentages",
+          "title": "NCERT Class 8 Maths, Ch 7: Comparing Quantities (percentages, discount, GST, compound interest)",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf"
+        },
+        {
+          "topic": "Ratio and proportion",
+          "title": "NCERT Class 8 Maths, Ch 11: Direct and Inverse Proportions",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh111.pdf"
+        },
+        {
+          "topic": "Ratio and proportion",
+          "title": "NCERT Class 8 Maths, Ch 7: Comparing Quantities (percentages, discount, GST, compound interest)",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf"
+        },
+        {
+          "topic": "Averages",
+          "title": "NCERT Class 10 Maths, Ch 13: Statistics",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh113.pdf"
+        },
+        {
+          "topic": "Interest",
+          "title": "NCERT Class 8 Maths, Ch 7: Comparing Quantities (percentages, discount, GST, compound interest)",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf"
+        },
+        {
+          "topic": "Discount",
+          "title": "NCERT Class 8 Maths, Ch 7: Comparing Quantities (percentages, discount, GST, compound interest)",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf"
+        },
+        {
+          "topic": "Mensuration",
+          "title": "NCERT Class 8 Maths, Ch 9: Mensuration",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh109.pdf"
+        },
+        {
+          "topic": "Mensuration",
+          "title": "NCERT Class 9 Maths, Ch 6: Measuring Space: Perimeter and Area",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh106.pdf"
+        },
+        {
+          "topic": "Mensuration",
+          "title": "NCERT Class 10 Maths, Ch 11: Areas Related to Circles",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh111.pdf"
+        },
+        {
+          "topic": "Time and work",
+          "title": "NCERT Class 8 Maths, Ch 11: Direct and Inverse Proportions",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh111.pdf"
+        }
+      ]
+    },
+    {
+      "name": "English / Hindi",
+      "stage": "CBE",
+      "topics": [
+        "Basic comprehension",
+        "Vocabulary",
+        "Grammar",
+        "Sentence structure",
+        "Synonyms and antonyms",
+        "Error spotting",
+        "Fill in the blanks"
+      ]
+    },
+    {
+      "name": "Physical test preparation",
+      "stage": "PET/PST",
+      "topics": [
+        "Running practice: 5 km in 24 min (men) / 1.6 km in 8.5 min (women)",
+        "Stamina and endurance training",
+        "Height and chest standards check",
+        "Medical fitness: eyesight and general health"
+      ]
+    }
+  ],
+  "version": 1,
+  "last_verified": "2026-12-11",
+  "books": [
+    {
+      "title": "NIOS Secondary course material (Maths, Science, Social Science)",
+      "author": "National Institute of Open Schooling",
+      "level": "beginner",
+      "why": "Free official Class 10 study material: simple, self-study friendly lessons.",
+      "subject": "Elementary Mathematics",
+      "url": "https://www.nios.ac.in/online-course-material.aspx"
+    },
+    {
+      "title": "NCERT Mathematics, Class 6 to 10",
+      "author": "NCERT",
+      "level": "beginner",
+      "why": "GD maths is Class 10 level: these cover it fully.",
+      "subject": "Elementary Mathematics",
+      "url": "https://ncert.nic.in/textbook.php"
+    },
+    {
+      "title": "Lucent's General Knowledge",
+      "author": "Lucent Publications",
+      "level": "beginner",
+      "why": "Compact one-book coverage of static GK: history, geography, polity, science.",
+      "subject": "General Knowledge & General Awareness"
+    },
+    {
+      "title": "A Modern Approach to Verbal & Non-Verbal Reasoning",
+      "author": "R.S. Aggarwal",
+      "level": "beginner",
+      "why": "Covers every verbal and non-verbal reasoning type with practice sets.",
+      "subject": "General Intelligence & Reasoning"
+    },
+    {
+      "title": "High School English Grammar and Composition",
+      "author": "Wren & Martin",
+      "level": "beginner",
+      "why": "The classic grammar reference. Read it to fix the basics.",
+      "subject": "English / Hindi"
+    },
+    {
+      "title": "Quantitative Aptitude for Competitive Examinations",
+      "author": "R.S. Aggarwal",
+      "level": "intermediate",
+      "why": "Every arithmetic chapter explained from scratch, with many solved examples.",
+      "subject": "Elementary Mathematics"
+    },
+    {
+      "title": "Objective General English",
+      "author": "S.P. Bakshi (Arihant)",
+      "level": "intermediate",
+      "why": "Grammar rules plus thousands of objective questions, chapter by chapter.",
+      "subject": "English / Hindi"
+    },
+    {
+      "title": "Fast Track Objective Arithmetic",
+      "author": "Rajesh Verma (Arihant)",
+      "level": "intermediate",
+      "why": "Short-cut methods and a large question bank for speed.",
+      "subject": "Elementary Mathematics"
+    },
+    {
+      "title": "SSC GD Constable Previous Years' Solved Papers",
+      "author": "Kiran Prakashan",
+      "level": "experienced",
+      "why": "Past questions: the best way to learn the exam's level."
+    },
+    {
+      "title": "Pratiyogita Darpan (monthly)",
+      "author": "Pratiyogita Darpan",
+      "level": "experienced",
+      "why": "Monthly current affairs and GK, made for competitive exams.",
+      "subject": "General Knowledge & General Awareness"
+    }
+  ]
+}

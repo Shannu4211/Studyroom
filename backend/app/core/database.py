@@ -42,6 +42,11 @@ async def create_indexes(db) -> None:
     await db.resources.create_index([("user_id", 1), ("subject_id", 1)])
     await db.resources.create_index([("user_id", 1), ("topic_id", 1)])
     await db.resources.create_index([("user_id", 1), ("tags", 1)])
+    # A book saved from the exam library exists at most once per user, even if two clicks arrive together.
+    # Partial: only resources that came from the library have a book_key.
+    await db.resources.create_index(
+        [("user_id", 1), ("book_key", 1)], unique=True, partialFilterExpression={"book_key": {"$exists": True}}
+    )
     # Current affairs: newest news day first, filtered by category / tag / linked topic.
     await db.current_affairs.create_index([("user_id", 1), ("date", -1), ("created_at", -1), ("_id", -1)])
     await db.current_affairs.create_index([("user_id", 1), ("category", 1), ("date", -1)])

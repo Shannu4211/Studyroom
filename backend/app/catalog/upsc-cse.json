@@ -1,0 +1,990 @@
+{
+  "id": "upsc-cse",
+  "name": "UPSC Civil Services Examination",
+  "short_name": "UPSC CSE",
+  "category": "civil_services",
+  "conducting_body": "Union Public Service Commission (UPSC)",
+  "description": "Three-stage exam for the IAS, IPS, IFS and other Group A and B central services.",
+  "eligibility": "Any graduate degree (final-year students may apply). Age 21 to 32 for General (relaxation: OBC +3, SC/ST +5, PwBD +10 years). 6 attempts for General.",
+  "official_url": "https://upsc.gov.in",
+  "syllabus_url": "https://www.upsc.gov.in/examinations/Civil%20Services%20%28Preliminary%29%20Examination%2C%202026",
+  "source_note": "Scheme and syllabus from the CSE 2026 notice (No. 05/2026-CSE, 04.02.2026). The CSE 2027 notice is due on 13 Jan 2027: check it for changes. Prelims question counts are from past papers. The optional subject is not included: add your optional's syllabus with \"Import topics\".",
+  "stages": [
+    {
+      "name": "Preliminary examination",
+      "qualifying": true,
+      "note": "Screening only: marks don't count in the final merit. CSAT is qualifying at 33%; the GS Paper I score decides who reaches the Mains.",
+      "papers": [
+        {
+          "name": "General Studies Paper I",
+          "questions": 100,
+          "marks": 200,
+          "duration_min": 120,
+          "negative": "1/3 of the question's marks (0.66)"
+        },
+        {
+          "name": "General Studies Paper II (CSAT)",
+          "questions": 80,
+          "marks": 200,
+          "duration_min": 120,
+          "negative": "1/3 of the question's marks (0.83)"
+        }
+      ]
+    },
+    {
+      "name": "Main examination (written)",
+      "note": "Descriptive papers. Paper A (Indian language) and Paper B (English) are qualifying at 25%. The other 7 papers make 1,750 merit marks. Optional: pick 1 of 48 subjects (2 papers).",
+      "papers": [
+        {
+          "name": "Paper A: Indian language (qualifying)",
+          "marks": 300,
+          "duration_min": 180
+        },
+        {
+          "name": "Paper B: English (qualifying)",
+          "marks": 300,
+          "duration_min": 180
+        },
+        {
+          "name": "Essay",
+          "marks": 250,
+          "duration_min": 180
+        },
+        {
+          "name": "General Studies I",
+          "marks": 250,
+          "duration_min": 180
+        },
+        {
+          "name": "General Studies II",
+          "marks": 250,
+          "duration_min": 180
+        },
+        {
+          "name": "General Studies III",
+          "marks": 250,
+          "duration_min": 180
+        },
+        {
+          "name": "General Studies IV (Ethics)",
+          "marks": 250,
+          "duration_min": 180
+        },
+        {
+          "name": "Optional Paper 1",
+          "marks": 250,
+          "duration_min": 180
+        },
+        {
+          "name": "Optional Paper 2",
+          "marks": 250,
+          "duration_min": 180
+        }
+      ]
+    },
+    {
+      "name": "Personality test (interview)",
+      "papers": [
+        {
+          "name": "Interview",
+          "marks": 275
+        }
+      ],
+      "note": "Final merit out of 2,025 (Mains 1,750 + interview 275)."
+    }
+  ],
+  "subjects": [
+    {
+      "name": "Prelims: General Studies I",
+      "stage": "Prelims",
+      "topics": [
+        "Current events of national and international importance",
+        "History of India and Indian National Movement",
+        "Indian and World Geography: physical, social, economic",
+        "Indian Polity and Governance: Constitution, political system",
+        "Panchayati Raj, public policy, rights issues",
+        "Economic and social development: sustainable development, poverty, inclusion",
+        "Demographics and social sector initiatives",
+        "Environmental ecology, biodiversity and climate change",
+        "General Science"
+      ],
+      "materials": [
+        {
+          "topic": "History of India and Indian National Movement",
+          "title": "NCERT Class 12 Themes in Indian History, Theme 1: Bricks, Beads and Bones (Harappan Civilisation)",
+          "url": "https://ncert.nic.in/textbook/pdf/lehs101.pdf"
+        },
+        {
+          "topic": "History of India and Indian National Movement",
+          "title": "NCERT Class 12 Themes in Indian History, Theme 11: Mahatma Gandhi and the Nationalist Movement",
+          "url": "https://ncert.nic.in/textbook/pdf/lehs303.pdf"
+        },
+        {
+          "topic": "History of India and Indian National Movement",
+          "title": "NCERT Class 10 History, Ch 2: Nationalism in India",
+          "url": "https://ncert.nic.in/textbook/pdf/jess302.pdf"
+        },
+        {
+          "topic": "Indian and World Geography: physical, social, economic",
+          "title": "NCERT Class 11 Physical Geography, Ch 2: The Origin and Evolution of the Earth",
+          "url": "https://ncert.nic.in/textbook/pdf/kegy202.pdf"
+        },
+        {
+          "topic": "Indian and World Geography: physical, social, economic",
+          "title": "NCERT Class 11 India: Physical Environment, Ch 2: Structure and Physiography",
+          "url": "https://ncert.nic.in/textbook/pdf/kegy102.pdf"
+        },
+        {
+          "topic": "Indian and World Geography: physical, social, economic",
+          "title": "NCERT Class 12 India: People and Economy, Ch 3: Land Resources and Agriculture",
+          "url": "https://ncert.nic.in/textbook/pdf/legy203.pdf"
+        },
+        {
+          "topic": "Indian Polity and Governance: Constitution, political system",
+          "title": "NCERT Class 11 Polity, Ch 1: Constitution: Why and How?",
+          "url": "https://ncert.nic.in/textbook/pdf/keps201.pdf"
+        },
+        {
+          "topic": "Indian Polity and Governance: Constitution, political system",
+          "title": "NCERT Class 11 Polity, Ch 2: Rights in the Indian Constitution",
+          "url": "https://ncert.nic.in/textbook/pdf/keps202.pdf"
+        },
+        {
+          "topic": "Indian Polity and Governance: Constitution, political system",
+          "title": "NCERT Class 11 Polity, Ch 4: Executive",
+          "url": "https://ncert.nic.in/textbook/pdf/keps204.pdf"
+        },
+        {
+          "topic": "Indian Polity and Governance: Constitution, political system",
+          "title": "NCERT Class 11 Polity, Ch 5: Legislature",
+          "url": "https://ncert.nic.in/textbook/pdf/keps205.pdf"
+        },
+        {
+          "topic": "Panchayati Raj, public policy, rights issues",
+          "title": "NCERT Class 11 Polity, Ch 8: Local Governments",
+          "url": "https://ncert.nic.in/textbook/pdf/keps208.pdf"
+        },
+        {
+          "topic": "Panchayati Raj, public policy, rights issues",
+          "title": "NCERT Class 11 Polity, Ch 2: Rights in the Indian Constitution",
+          "url": "https://ncert.nic.in/textbook/pdf/keps202.pdf"
+        },
+        {
+          "topic": "Economic and social development: sustainable development, poverty, inclusion",
+          "title": "NCERT Class 11 Economics, Ch 3: Economic Reforms since 1991",
+          "url": "https://ncert.nic.in/textbook/pdf/keec103.pdf"
+        },
+        {
+          "topic": "Economic and social development: sustainable development, poverty, inclusion",
+          "title": "NCERT Class 11 Economics, Ch 6: Employment: Growth, Informalisation and Other Issues",
+          "url": "https://ncert.nic.in/textbook/pdf/keec106.pdf"
+        },
+        {
+          "topic": "Economic and social development: sustainable development, poverty, inclusion",
+          "title": "NCERT Class 10 Economics, Ch 1: Development",
+          "url": "https://ncert.nic.in/textbook/pdf/jess201.pdf"
+        },
+        {
+          "topic": "Demographics and social sector initiatives",
+          "title": "NCERT Class 12 Indian Society, Ch 2: The Demographic Structure of the Indian Society",
+          "url": "https://ncert.nic.in/textbook/pdf/lesy102.pdf"
+        },
+        {
+          "topic": "Demographics and social sector initiatives",
+          "title": "NCERT Class 12 India: People and Economy, Ch 1: Population",
+          "url": "https://ncert.nic.in/textbook/pdf/legy201.pdf"
+        },
+        {
+          "topic": "Environmental ecology, biodiversity and climate change",
+          "title": "NCERT Class 11 Economics, Ch 7: Environment and Sustainable Development",
+          "url": "https://ncert.nic.in/textbook/pdf/keec107.pdf"
+        },
+        {
+          "topic": "Environmental ecology, biodiversity and climate change",
+          "title": "NCERT Class 11 Physical Geography, Ch 14: Biodiversity and Conservation",
+          "url": "https://ncert.nic.in/textbook/pdf/kegy214.pdf"
+        },
+        {
+          "topic": "Environmental ecology, biodiversity and climate change",
+          "title": "NCERT Class 10 Science, Ch 13: Our Environment",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc113.pdf"
+        },
+        {
+          "topic": "General Science",
+          "title": "NCERT Class 10 Science, Ch 5: Life Processes",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc105.pdf"
+        },
+        {
+          "topic": "General Science",
+          "title": "NCERT Class 10 Science, Ch 11: Electricity",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc111.pdf"
+        },
+        {
+          "topic": "General Science",
+          "title": "NCERT Class 9 Science, Ch 2: Cell: The Building Block of Life",
+          "url": "https://ncert.nic.in/textbook/pdf/iesc102.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Prelims: CSAT (General Studies II)",
+      "stage": "Prelims",
+      "topics": [
+        "Comprehension",
+        "Interpersonal skills including communication skills",
+        "Logical reasoning and analytical ability",
+        "Decision making and problem solving",
+        "General mental ability",
+        "Basic numeracy (Class X level)",
+        "Data interpretation: charts, graphs, tables, data sufficiency"
+      ],
+      "materials": [
+        {
+          "topic": "Basic numeracy (Class X level)",
+          "title": "NCERT Class 10 Maths, Ch 1: Real Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh101.pdf"
+        },
+        {
+          "topic": "Basic numeracy (Class X level)",
+          "title": "NCERT Class 8 Maths, Ch 7: Comparing Quantities (percentages, discount, GST, compound interest)",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf"
+        },
+        {
+          "topic": "Data interpretation: charts, graphs, tables, data sufficiency",
+          "title": "NCERT Class 11 Statistics, Ch 4: Presentation of Data",
+          "url": "https://ncert.nic.in/textbook/pdf/kest104.pdf"
+        },
+        {
+          "topic": "Data interpretation: charts, graphs, tables, data sufficiency",
+          "title": "NCERT Class 8 Maths, Ch 4: Data Handling",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh104.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Mains: Essay",
+      "stage": "Mains",
+      "topics": [
+        "Essay writing on multiple topics",
+        "Orderly arrangement of ideas",
+        "Concise, effective and exact expression",
+        "Practice: philosophical essays",
+        "Practice: issue-based essays"
+      ]
+    },
+    {
+      "name": "Mains: GS I (Heritage, History, Geography, Society)",
+      "stage": "Mains",
+      "topics": [
+        "Indian culture: art forms, literature, architecture (ancient to modern)",
+        "Modern Indian history from the mid-18th century",
+        "Freedom struggle: stages and important contributors",
+        "Post-independence consolidation and reorganisation",
+        "World history from the 18th century: revolutions, world wars",
+        "Colonisation, decolonisation, redrawing of national boundaries",
+        "Political philosophies: communism, capitalism, socialism",
+        "Salient features of Indian society and diversity",
+        "Role of women and women's organisations",
+        "Population and associated issues",
+        "Poverty and developmental issues",
+        "Urbanisation: problems and remedies",
+        "Effects of globalisation on Indian society",
+        "Social empowerment, communalism, regionalism, secularism",
+        "Salient features of world physical geography",
+        "Distribution of key natural resources (world and India)",
+        "Factors for the location of industries",
+        "Geophysical phenomena: earthquakes, tsunami, volcanoes, cyclones",
+        "Changes in geographical features, water bodies and ice caps"
+      ],
+      "materials": [
+        {
+          "topic": "Indian culture: art forms, literature, architecture (ancient to modern)",
+          "title": "NCERT Class 11 An Introduction to Indian Art, Ch 1: Prehistoric Rock Paintings",
+          "url": "https://ncert.nic.in/textbook/pdf/kefa101.pdf"
+        },
+        {
+          "topic": "Indian culture: art forms, literature, architecture (ancient to modern)",
+          "title": "NCERT Class 11 An Introduction to Indian Art, Ch 2: Arts of the Indus Valley",
+          "url": "https://ncert.nic.in/textbook/pdf/kefa102.pdf"
+        },
+        {
+          "topic": "Indian culture: art forms, literature, architecture (ancient to modern)",
+          "title": "NCERT Class 11 An Introduction to Indian Art, Ch 3: Arts of the Mauryan Period",
+          "url": "https://ncert.nic.in/textbook/pdf/kefa103.pdf"
+        },
+        {
+          "topic": "Indian culture: art forms, literature, architecture (ancient to modern)",
+          "title": "NCERT Class 11 An Introduction to Indian Art, Ch 4: Post-Mauryan Trends in Indian Art and Architecture",
+          "url": "https://ncert.nic.in/textbook/pdf/kefa104.pdf"
+        },
+        {
+          "topic": "Indian culture: art forms, literature, architecture (ancient to modern)",
+          "title": "NCERT Class 11 An Introduction to Indian Art, Ch 5: Later Mural Traditions",
+          "url": "https://ncert.nic.in/textbook/pdf/kefa105.pdf"
+        },
+        {
+          "topic": "Indian culture: art forms, literature, architecture (ancient to modern)",
+          "title": "NCERT Class 11 An Introduction to Indian Art, Ch 7: Indian Bronze Sculpture",
+          "url": "https://ncert.nic.in/textbook/pdf/kefa107.pdf"
+        },
+        {
+          "topic": "Indian culture: art forms, literature, architecture (ancient to modern)",
+          "title": "NCERT Class 11 An Introduction to Indian Art, Ch 8: Some Aspects of Indo-Islamic Architecture",
+          "url": "https://ncert.nic.in/textbook/pdf/kefa108.pdf"
+        },
+        {
+          "topic": "Indian culture: art forms, literature, architecture (ancient to modern)",
+          "title": "NCERT Class 12 Themes in Indian History, Theme 4: Thinkers, Beliefs and Buildings",
+          "url": "https://ncert.nic.in/textbook/pdf/lehs104.pdf"
+        },
+        {
+          "topic": "Indian culture: art forms, literature, architecture (ancient to modern)",
+          "title": "NCERT Class 12 Themes in Indian History, Theme 6: Bhakti-Sufi Traditions",
+          "url": "https://ncert.nic.in/textbook/pdf/lehs202.pdf"
+        },
+        {
+          "topic": "Modern Indian history from the mid-18th century",
+          "title": "NCERT Class 12 Themes in Indian History, Theme 9: Colonialism and the Countryside",
+          "url": "https://ncert.nic.in/textbook/pdf/lehs301.pdf"
+        },
+        {
+          "topic": "Modern Indian history from the mid-18th century",
+          "title": "NCERT Class 12 Themes in Indian History, Theme 10: Rebels and the Raj (Revolt of 1857)",
+          "url": "https://ncert.nic.in/textbook/pdf/lehs302.pdf"
+        },
+        {
+          "topic": "Freedom struggle: stages and important contributors",
+          "title": "NCERT Class 12 Themes in Indian History, Theme 11: Mahatma Gandhi and the Nationalist Movement",
+          "url": "https://ncert.nic.in/textbook/pdf/lehs303.pdf"
+        },
+        {
+          "topic": "Freedom struggle: stages and important contributors",
+          "title": "NCERT Class 10 History, Ch 2: Nationalism in India",
+          "url": "https://ncert.nic.in/textbook/pdf/jess302.pdf"
+        },
+        {
+          "topic": "Post-independence consolidation and reorganisation",
+          "title": "NCERT Class 12 Politics in India since Independence, Ch 1: Challenges of Nation Building",
+          "url": "https://ncert.nic.in/textbook/pdf/leps201.pdf"
+        },
+        {
+          "topic": "Post-independence consolidation and reorganisation",
+          "title": "NCERT Class 12 Politics in India since Independence, Ch 7: Regional Aspirations",
+          "url": "https://ncert.nic.in/textbook/pdf/leps207.pdf"
+        },
+        {
+          "topic": "World history from the 18th century: revolutions, world wars",
+          "title": "NCERT Class 10 History, Ch 1: The Rise of Nationalism in Europe",
+          "url": "https://ncert.nic.in/textbook/pdf/jess301.pdf"
+        },
+        {
+          "topic": "World history from the 18th century: revolutions, world wars",
+          "title": "NCERT Class 11 Themes in World History: Paths to Modernisation",
+          "url": "https://ncert.nic.in/textbook/pdf/kehs107.pdf"
+        },
+        {
+          "topic": "Colonisation, decolonisation, redrawing of national boundaries",
+          "title": "NCERT Class 10 History, Ch 3: The Making of a Global World",
+          "url": "https://ncert.nic.in/textbook/pdf/jess303.pdf"
+        },
+        {
+          "topic": "Political philosophies: communism, capitalism, socialism",
+          "title": "NCERT Class 12 Contemporary World Politics, Ch 1: The End of Bipolarity",
+          "url": "https://ncert.nic.in/textbook/pdf/leps101.pdf"
+        },
+        {
+          "topic": "Salient features of Indian society and diversity",
+          "title": "NCERT Class 12 Indian Society, Ch 1: Introducing Indian Society",
+          "url": "https://ncert.nic.in/textbook/pdf/lesy101.pdf"
+        },
+        {
+          "topic": "Salient features of Indian society and diversity",
+          "title": "NCERT Class 12 Indian Society, Ch 6: The Challenges of Cultural Diversity",
+          "url": "https://ncert.nic.in/textbook/pdf/lesy106.pdf"
+        },
+        {
+          "topic": "Population and associated issues",
+          "title": "NCERT Class 12 Indian Society, Ch 2: The Demographic Structure of the Indian Society",
+          "url": "https://ncert.nic.in/textbook/pdf/lesy102.pdf"
+        },
+        {
+          "topic": "Population and associated issues",
+          "title": "NCERT Class 12 Human Geography, Ch 2: The World Population: Distribution, Density and Growth",
+          "url": "https://ncert.nic.in/textbook/pdf/legy102.pdf"
+        },
+        {
+          "topic": "Population and associated issues",
+          "title": "NCERT Class 12 India: People and Economy, Ch 1: Population",
+          "url": "https://ncert.nic.in/textbook/pdf/legy201.pdf"
+        },
+        {
+          "topic": "Poverty and developmental issues",
+          "title": "NCERT Class 11 Economics, Ch 6: Employment: Growth, Informalisation and Other Issues",
+          "url": "https://ncert.nic.in/textbook/pdf/keec106.pdf"
+        },
+        {
+          "topic": "Poverty and developmental issues",
+          "title": "NCERT Class 10 Economics, Ch 1: Development",
+          "url": "https://ncert.nic.in/textbook/pdf/jess201.pdf"
+        },
+        {
+          "topic": "Urbanisation: problems and remedies",
+          "title": "NCERT Class 12 India: People and Economy, Ch 2: Human Settlements",
+          "url": "https://ncert.nic.in/textbook/pdf/legy202.pdf"
+        },
+        {
+          "topic": "Effects of globalisation on Indian society",
+          "title": "NCERT Class 10 Economics, Ch 4: Globalisation and the Indian Economy",
+          "url": "https://ncert.nic.in/textbook/pdf/jess204.pdf"
+        },
+        {
+          "topic": "Effects of globalisation on Indian society",
+          "title": "NCERT Class 12 Contemporary World Politics, Ch 7: Globalisation",
+          "url": "https://ncert.nic.in/textbook/pdf/leps107.pdf"
+        },
+        {
+          "topic": "Social empowerment, communalism, regionalism, secularism",
+          "title": "NCERT Class 12 Indian Society, Ch 5: Patterns of Social Inequality and Exclusion",
+          "url": "https://ncert.nic.in/textbook/pdf/lesy105.pdf"
+        },
+        {
+          "topic": "Social empowerment, communalism, regionalism, secularism",
+          "title": "NCERT Class 12 Indian Society, Ch 6: The Challenges of Cultural Diversity",
+          "url": "https://ncert.nic.in/textbook/pdf/lesy106.pdf"
+        },
+        {
+          "topic": "Social empowerment, communalism, regionalism, secularism",
+          "title": "NCERT Class 10 Political Science, Ch 3: Gender, Religion and Caste",
+          "url": "https://ncert.nic.in/textbook/pdf/jess403.pdf"
+        },
+        {
+          "topic": "Salient features of world physical geography",
+          "title": "NCERT Class 11 Physical Geography, Ch 2: The Origin and Evolution of the Earth",
+          "url": "https://ncert.nic.in/textbook/pdf/kegy202.pdf"
+        },
+        {
+          "topic": "Salient features of world physical geography",
+          "title": "NCERT Class 11 Physical Geography, Ch 4: Distribution of Oceans and Continents",
+          "url": "https://ncert.nic.in/textbook/pdf/kegy204.pdf"
+        },
+        {
+          "topic": "Salient features of world physical geography",
+          "title": "NCERT Class 11 Physical Geography, Ch 6: Landforms and their Evolution",
+          "url": "https://ncert.nic.in/textbook/pdf/kegy206.pdf"
+        },
+        {
+          "topic": "Salient features of world physical geography",
+          "title": "NCERT Class 11 Physical Geography, Ch 11: World Climate and Climate Change",
+          "url": "https://ncert.nic.in/textbook/pdf/kegy211.pdf"
+        },
+        {
+          "topic": "Salient features of world physical geography",
+          "title": "NCERT Class 11 Physical Geography, Ch 13: Movements of Ocean Water",
+          "url": "https://ncert.nic.in/textbook/pdf/kegy213.pdf"
+        },
+        {
+          "topic": "Distribution of key natural resources (world and India)",
+          "title": "NCERT Class 10 Geography, Ch 1: Resources and Development",
+          "url": "https://ncert.nic.in/textbook/pdf/jess101.pdf"
+        },
+        {
+          "topic": "Distribution of key natural resources (world and India)",
+          "title": "NCERT Class 12 India: People and Economy, Ch 4: Water Resources",
+          "url": "https://ncert.nic.in/textbook/pdf/legy204.pdf"
+        },
+        {
+          "topic": "Distribution of key natural resources (world and India)",
+          "title": "NCERT Class 12 India: People and Economy, Ch 5: Mineral and Energy Resources",
+          "url": "https://ncert.nic.in/textbook/pdf/legy205.pdf"
+        },
+        {
+          "topic": "Factors for the location of industries",
+          "title": "NCERT Class 10 Geography, Ch 6: Manufacturing Industries",
+          "url": "https://ncert.nic.in/textbook/pdf/jess106.pdf"
+        },
+        {
+          "topic": "Factors for the location of industries",
+          "title": "NCERT Class 12 Human Geography, Ch 5: Secondary Activities",
+          "url": "https://ncert.nic.in/textbook/pdf/legy105.pdf"
+        },
+        {
+          "topic": "Geophysical phenomena: earthquakes, tsunami, volcanoes, cyclones",
+          "title": "NCERT Class 11 Physical Geography, Ch 3: Interior of the Earth",
+          "url": "https://ncert.nic.in/textbook/pdf/kegy203.pdf"
+        },
+        {
+          "topic": "Geophysical phenomena: earthquakes, tsunami, volcanoes, cyclones",
+          "title": "NCERT Class 11 India: Physical Environment, Ch 6: Natural Hazards and Disasters",
+          "url": "https://ncert.nic.in/textbook/pdf/kegy106.pdf"
+        },
+        {
+          "topic": "Geophysical phenomena: earthquakes, tsunami, volcanoes, cyclones",
+          "title": "NCERT Class 11 Physical Geography, Ch 9: Atmospheric Circulation and Weather Systems",
+          "url": "https://ncert.nic.in/textbook/pdf/kegy209.pdf"
+        },
+        {
+          "topic": "Changes in geographical features, water bodies and ice caps",
+          "title": "NCERT Class 11 Physical Geography, Ch 11: World Climate and Climate Change",
+          "url": "https://ncert.nic.in/textbook/pdf/kegy211.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Mains: GS II (Polity, Governance, Social Justice, IR)",
+      "stage": "Mains",
+      "topics": [
+        "Constitution: history, features, amendments, basic structure",
+        "Functions of the Union and States, federal issues",
+        "Devolution of powers and finances to local levels",
+        "Separation of powers, dispute redressal",
+        "Comparison with other countries' constitutions",
+        "Parliament and State Legislatures",
+        "Executive and Judiciary, Ministries and Departments",
+        "Pressure groups and formal/informal associations",
+        "Representation of People's Act",
+        "Constitutional posts and bodies",
+        "Statutory, regulatory and quasi-judicial bodies",
+        "Government policies and interventions",
+        "Development processes: NGOs, SHGs, donors, charities",
+        "Welfare schemes for vulnerable sections",
+        "Health, education and human resources",
+        "Issues relating to poverty and hunger",
+        "Governance, transparency, accountability, e-governance",
+        "Citizens' charters",
+        "Role of civil services in a democracy",
+        "India and its neighbourhood",
+        "Bilateral, regional and global groupings",
+        "Effect of other countries' policies on India",
+        "Indian diaspora",
+        "International institutions and their mandates"
+      ],
+      "materials": [
+        {
+          "topic": "Constitution: history, features, amendments, basic structure",
+          "title": "NCERT Class 11 Polity, Ch 1: Constitution: Why and How?",
+          "url": "https://ncert.nic.in/textbook/pdf/keps201.pdf"
+        },
+        {
+          "topic": "Constitution: history, features, amendments, basic structure",
+          "title": "NCERT Class 11 Polity, Ch 9: Constitution as a Living Document",
+          "url": "https://ncert.nic.in/textbook/pdf/keps209.pdf"
+        },
+        {
+          "topic": "Constitution: history, features, amendments, basic structure",
+          "title": "NCERT Class 11 Polity, Ch 10: The Philosophy of the Constitution",
+          "url": "https://ncert.nic.in/textbook/pdf/keps210.pdf"
+        },
+        {
+          "topic": "Constitution: history, features, amendments, basic structure",
+          "title": "NCERT Class 12 Themes in Indian History, Theme 12: Framing the Constitution",
+          "url": "https://ncert.nic.in/textbook/pdf/lehs304.pdf"
+        },
+        {
+          "topic": "Functions of the Union and States, federal issues",
+          "title": "NCERT Class 11 Polity, Ch 7: Federalism",
+          "url": "https://ncert.nic.in/textbook/pdf/keps207.pdf"
+        },
+        {
+          "topic": "Functions of the Union and States, federal issues",
+          "title": "NCERT Class 10 Political Science, Ch 2: Federalism",
+          "url": "https://ncert.nic.in/textbook/pdf/jess402.pdf"
+        },
+        {
+          "topic": "Devolution of powers and finances to local levels",
+          "title": "NCERT Class 11 Polity, Ch 8: Local Governments",
+          "url": "https://ncert.nic.in/textbook/pdf/keps208.pdf"
+        },
+        {
+          "topic": "Separation of powers, dispute redressal",
+          "title": "NCERT Class 11 Polity, Ch 4: Executive",
+          "url": "https://ncert.nic.in/textbook/pdf/keps204.pdf"
+        },
+        {
+          "topic": "Separation of powers, dispute redressal",
+          "title": "NCERT Class 11 Polity, Ch 6: Judiciary",
+          "url": "https://ncert.nic.in/textbook/pdf/keps206.pdf"
+        },
+        {
+          "topic": "Parliament and State Legislatures",
+          "title": "NCERT Class 11 Polity, Ch 5: Legislature",
+          "url": "https://ncert.nic.in/textbook/pdf/keps205.pdf"
+        },
+        {
+          "topic": "Executive and Judiciary, Ministries and Departments",
+          "title": "NCERT Class 11 Polity, Ch 4: Executive",
+          "url": "https://ncert.nic.in/textbook/pdf/keps204.pdf"
+        },
+        {
+          "topic": "Executive and Judiciary, Ministries and Departments",
+          "title": "NCERT Class 11 Polity, Ch 6: Judiciary",
+          "url": "https://ncert.nic.in/textbook/pdf/keps206.pdf"
+        },
+        {
+          "topic": "Representation of People's Act",
+          "title": "NCERT Class 11 Polity, Ch 3: Election and Representation",
+          "url": "https://ncert.nic.in/textbook/pdf/keps203.pdf"
+        },
+        {
+          "topic": "Health, education and human resources",
+          "title": "NCERT Class 11 Economics, Ch 4: Human Capital Formation in India",
+          "url": "https://ncert.nic.in/textbook/pdf/keec104.pdf"
+        },
+        {
+          "topic": "Issues relating to poverty and hunger",
+          "title": "NCERT Class 11 Economics, Ch 6: Employment: Growth, Informalisation and Other Issues",
+          "url": "https://ncert.nic.in/textbook/pdf/keec106.pdf"
+        },
+        {
+          "topic": "India and its neighbourhood",
+          "title": "NCERT Class 12 Contemporary World Politics, Ch 3: Contemporary South Asia",
+          "url": "https://ncert.nic.in/textbook/pdf/leps103.pdf"
+        },
+        {
+          "topic": "India and its neighbourhood",
+          "title": "NCERT Class 11 Economics, Ch 8: Development Experiences of India: A Comparison with Neighbours",
+          "url": "https://ncert.nic.in/textbook/pdf/keec108.pdf"
+        },
+        {
+          "topic": "Bilateral, regional and global groupings",
+          "title": "NCERT Class 12 Contemporary World Politics, Ch 2: Contemporary Centres of Power",
+          "url": "https://ncert.nic.in/textbook/pdf/leps102.pdf"
+        },
+        {
+          "topic": "International institutions and their mandates",
+          "title": "NCERT Class 12 Contemporary World Politics, Ch 4: International Organisations",
+          "url": "https://ncert.nic.in/textbook/pdf/leps104.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Mains: GS III (Economy, Environment, S&T, Security)",
+      "stage": "Mains",
+      "topics": [
+        "Indian economy: planning, resource mobilisation, growth, employment",
+        "Inclusive growth",
+        "Government budgeting",
+        "Cropping patterns, irrigation, agricultural marketing",
+        "Farm subsidies and MSP",
+        "PDS, buffer stocks, food security",
+        "Technology missions in agriculture",
+        "Economics of animal rearing",
+        "Food processing industries",
+        "Land reforms",
+        "Effects of liberalisation on the economy",
+        "Industrial policy",
+        "Infrastructure: energy, ports, roads, airports, railways",
+        "Investment models",
+        "Science and technology developments",
+        "Indigenisation of technology",
+        "IT, space, computers, robotics, nanotech, biotech",
+        "Intellectual property rights",
+        "Conservation, pollution and environmental degradation",
+        "Environmental impact assessment",
+        "Disasters and disaster management",
+        "Development and spread of extremism",
+        "Internal security challenges from state and non-state actors",
+        "Communication networks, media and social networking in security",
+        "Cyber security",
+        "Money laundering",
+        "Border security",
+        "Organised crime and terrorism",
+        "Security forces and agencies and their mandate"
+      ],
+      "materials": [
+        {
+          "topic": "Indian economy: planning, resource mobilisation, growth, employment",
+          "title": "NCERT Class 11 Economics, Ch 2: Indian Economy 1950-1990",
+          "url": "https://ncert.nic.in/textbook/pdf/keec102.pdf"
+        },
+        {
+          "topic": "Indian economy: planning, resource mobilisation, growth, employment",
+          "title": "NCERT Class 12 India: People and Economy, Ch 6: Planning and Sustainable Development",
+          "url": "https://ncert.nic.in/textbook/pdf/legy206.pdf"
+        },
+        {
+          "topic": "Inclusive growth",
+          "title": "NCERT Class 11 Economics, Ch 5: Rural Development",
+          "url": "https://ncert.nic.in/textbook/pdf/keec105.pdf"
+        },
+        {
+          "topic": "Government budgeting",
+          "title": "NCERT Class 12 Macroeconomics, Ch 5: Government Budget and the Economy",
+          "url": "https://ncert.nic.in/textbook/pdf/leec105.pdf"
+        },
+        {
+          "topic": "Cropping patterns, irrigation, agricultural marketing",
+          "title": "NCERT Class 12 India: People and Economy, Ch 3: Land Resources and Agriculture",
+          "url": "https://ncert.nic.in/textbook/pdf/legy203.pdf"
+        },
+        {
+          "topic": "Cropping patterns, irrigation, agricultural marketing",
+          "title": "NCERT Class 10 Geography, Ch 4: Agriculture",
+          "url": "https://ncert.nic.in/textbook/pdf/jess104.pdf"
+        },
+        {
+          "topic": "Cropping patterns, irrigation, agricultural marketing",
+          "title": "NCERT Class 12 India: People and Economy, Ch 4: Water Resources",
+          "url": "https://ncert.nic.in/textbook/pdf/legy204.pdf"
+        },
+        {
+          "topic": "Land reforms",
+          "title": "NCERT Class 11 Economics, Ch 2: Indian Economy 1950-1990",
+          "url": "https://ncert.nic.in/textbook/pdf/keec102.pdf"
+        },
+        {
+          "topic": "Effects of liberalisation on the economy",
+          "title": "NCERT Class 11 Economics, Ch 3: Economic Reforms since 1991",
+          "url": "https://ncert.nic.in/textbook/pdf/keec103.pdf"
+        },
+        {
+          "topic": "Industrial policy",
+          "title": "NCERT Class 11 Economics, Ch 2: Indian Economy 1950-1990",
+          "url": "https://ncert.nic.in/textbook/pdf/keec102.pdf"
+        },
+        {
+          "topic": "Industrial policy",
+          "title": "NCERT Class 11 Economics, Ch 3: Economic Reforms since 1991",
+          "url": "https://ncert.nic.in/textbook/pdf/keec103.pdf"
+        },
+        {
+          "topic": "Infrastructure: energy, ports, roads, airports, railways",
+          "title": "NCERT Class 12 India: People and Economy, Ch 7: Transport and Communication",
+          "url": "https://ncert.nic.in/textbook/pdf/legy207.pdf"
+        },
+        {
+          "topic": "Infrastructure: energy, ports, roads, airports, railways",
+          "title": "NCERT Class 10 Geography, Ch 7: Lifelines of National Economy",
+          "url": "https://ncert.nic.in/textbook/pdf/jess107.pdf"
+        },
+        {
+          "topic": "Conservation, pollution and environmental degradation",
+          "title": "NCERT Class 12 India: People and Economy, Ch 9: Geographical Perspective on Selected Issues",
+          "url": "https://ncert.nic.in/textbook/pdf/legy209.pdf"
+        },
+        {
+          "topic": "Conservation, pollution and environmental degradation",
+          "title": "NCERT Class 11 Economics, Ch 7: Environment and Sustainable Development",
+          "url": "https://ncert.nic.in/textbook/pdf/keec107.pdf"
+        },
+        {
+          "topic": "Conservation, pollution and environmental degradation",
+          "title": "NCERT Class 12 Contemporary World Politics, Ch 6: Environment and Natural Resources",
+          "url": "https://ncert.nic.in/textbook/pdf/leps106.pdf"
+        },
+        {
+          "topic": "Disasters and disaster management",
+          "title": "NCERT Class 11 India: Physical Environment, Ch 6: Natural Hazards and Disasters",
+          "url": "https://ncert.nic.in/textbook/pdf/kegy106.pdf"
+        },
+        {
+          "topic": "Internal security challenges from state and non-state actors",
+          "title": "NCERT Class 12 Contemporary World Politics, Ch 5: Security in the Contemporary World",
+          "url": "https://ncert.nic.in/textbook/pdf/leps105.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Mains: GS IV (Ethics, Integrity, Aptitude)",
+      "stage": "Mains",
+      "topics": [
+        "Ethics and human interface",
+        "Human values: lessons from leaders, reformers, administrators",
+        "Role of family, society and education in values",
+        "Attitude: content, structure, function",
+        "Moral and political attitudes, social influence, persuasion",
+        "Aptitude and foundational values for civil service",
+        "Emotional intelligence",
+        "Contributions of moral thinkers of India and the world",
+        "Public service values and ethics in public administration",
+        "Ethical dilemmas, laws, rules and conscience",
+        "Accountability and ethical governance",
+        "Ethics in international relations and funding",
+        "Corporate governance",
+        "Probity in governance",
+        "Codes of ethics and conduct",
+        "Citizens' charters, work culture, service delivery",
+        "Utilisation of public funds",
+        "Challenges of corruption",
+        "Case studies"
+      ]
+    },
+    {
+      "name": "Mains: Language papers (qualifying)",
+      "stage": "Mains",
+      "topics": [
+        "Paper A: comprehension of passages",
+        "Paper A: precis writing",
+        "Paper A: usage and vocabulary",
+        "Paper A: short essays",
+        "Paper A: translation English to Indian language",
+        "Paper A: translation Indian language to English",
+        "Paper B (English): comprehension of passages",
+        "Paper B (English): precis writing",
+        "Paper B (English): usage and vocabulary",
+        "Paper B (English): short essays"
+      ]
+    }
+  ],
+  "version": 1,
+  "last_verified": "2026-12-11",
+  "books": [
+    {
+      "title": "NCERT History, Geography, Polity and Economics textbooks, Class 6 to 12",
+      "author": "NCERT",
+      "level": "beginner",
+      "why": "UPSC's own foundation: read these before any standard book.",
+      "url": "https://ncert.nic.in/textbook.php"
+    },
+    {
+      "title": "NCERT Science textbooks, Class 6 to 10",
+      "author": "NCERT",
+      "level": "beginner",
+      "why": "Enough General Science for the Prelims at the start.",
+      "subject": "Prelims: General Studies I",
+      "url": "https://ncert.nic.in/textbook.php"
+    },
+    {
+      "title": "Oxford Student Atlas for India",
+      "author": "Oxford University Press",
+      "level": "beginner",
+      "why": "Keep it open while reading geography and current affairs.",
+      "subject": "Mains: GS I (Heritage, History, Geography, Society)"
+    },
+    {
+      "title": "Indian Polity",
+      "author": "M. Laxmikanth",
+      "level": "intermediate",
+      "why": "The standard polity book for both Prelims and Mains.",
+      "subject": "Mains: GS II (Polity, Governance, Social Justice, IR)"
+    },
+    {
+      "title": "A Brief History of Modern India",
+      "author": "Rajiv Ahir (Spectrum)",
+      "level": "intermediate",
+      "why": "Modern history and the freedom struggle, exam-focused.",
+      "subject": "Mains: GS I (Heritage, History, Geography, Society)"
+    },
+    {
+      "title": "Certificate Physical and Human Geography",
+      "author": "Goh Cheng Leong",
+      "level": "intermediate",
+      "why": "Clear physical geography: landforms, climate, oceans.",
+      "subject": "Mains: GS I (Heritage, History, Geography, Society)"
+    },
+    {
+      "title": "Indian Art and Culture",
+      "author": "Nitin Singhania",
+      "level": "intermediate",
+      "why": "Art, architecture, music, dance and literature in one place.",
+      "subject": "Mains: GS I (Heritage, History, Geography, Society)"
+    },
+    {
+      "title": "Indian Economy",
+      "author": "Ramesh Singh",
+      "level": "intermediate",
+      "why": "Economy concepts with an Indian focus, for Prelims and Mains.",
+      "subject": "Mains: GS III (Economy, Environment, S&T, Security)"
+    },
+    {
+      "title": "Environment",
+      "author": "Shankar IAS Academy",
+      "level": "intermediate",
+      "why": "Ecology, biodiversity and climate change, the way UPSC asks them.",
+      "subject": "Prelims: General Studies I"
+    },
+    {
+      "title": "Analytical Reasoning",
+      "author": "M.K. Pandey",
+      "level": "intermediate",
+      "why": "Logical reasoning for CSAT; enough to clear the 33% bar safely.",
+      "subject": "Prelims: CSAT (General Studies II)"
+    },
+    {
+      "title": "India's Struggle for Independence",
+      "author": "Bipan Chandra and others",
+      "level": "experienced",
+      "why": "Depth and analysis for Mains answers on the freedom struggle.",
+      "subject": "Mains: GS I (Heritage, History, Geography, Society)"
+    },
+    {
+      "title": "India After Gandhi",
+      "author": "Ramachandra Guha",
+      "level": "experienced",
+      "why": "Post-independence history: consolidation and reorganisation.",
+      "subject": "Mains: GS I (Heritage, History, Geography, Society)"
+    },
+    {
+      "title": "Geography of India",
+      "author": "Majid Husain",
+      "level": "experienced",
+      "why": "Detailed Indian geography: resources, agriculture, industries.",
+      "subject": "Mains: GS I (Heritage, History, Geography, Society)"
+    },
+    {
+      "title": "Governance in India",
+      "author": "M. Laxmikanth",
+      "level": "experienced",
+      "why": "Governance, e-governance, civil services and citizens' charters.",
+      "subject": "Mains: GS II (Polity, Governance, Social Justice, IR)"
+    },
+    {
+      "title": "Pax Indica",
+      "author": "Shashi Tharoor",
+      "level": "experienced",
+      "why": "India's foreign policy and relations, for IR answers.",
+      "subject": "Mains: GS II (Polity, Governance, Social Justice, IR)"
+    },
+    {
+      "title": "Challenges to Internal Security of India",
+      "author": "Ashok Kumar and Vipul",
+      "level": "experienced",
+      "why": "The internal security part of GS III, topic by topic.",
+      "subject": "Mains: GS III (Economy, Environment, S&T, Security)"
+    },
+    {
+      "title": "Economic Survey and Union Budget",
+      "author": "Ministry of Finance, Government of India",
+      "level": "experienced",
+      "why": "The year's official data and policy; quoted in the best answers.",
+      "subject": "Mains: GS III (Economy, Environment, S&T, Security)",
+      "url": "https://www.indiabudget.gov.in/economicsurvey/"
+    },
+    {
+      "title": "PRS Legislative Research: bill and policy summaries",
+      "author": "PRS India",
+      "level": "experienced",
+      "why": "Free, clear summaries of new bills, acts and budgets.",
+      "subject": "Mains: GS II (Polity, Governance, Social Justice, IR)",
+      "url": "https://prsindia.org"
+    },
+    {
+      "title": "PIB press releases",
+      "author": "Press Information Bureau, Government of India",
+      "level": "experienced",
+      "why": "Official source for government schemes and news. Read daily.",
+      "subject": "Prelims: General Studies I",
+      "url": "https://pib.gov.in"
+    },
+    {
+      "title": "UPSC previous year question papers",
+      "author": "Union Public Service Commission",
+      "level": "intermediate",
+      "why": "Official past papers, free on the UPSC website. Solve them to learn the exam's level.",
+      "url": "https://upsc.gov.in/examinations/previous-question-papers"
+    },
+    {
+      "title": "Lexicon for Ethics, Integrity & Aptitude",
+      "author": "Chronicle Publications",
+      "level": "experienced",
+      "why": "Definitions, thinkers and case studies for the ethics paper.",
+      "subject": "Mains: GS IV (Ethics, Integrity, Aptitude)"
+    },
+    {
+      "title": "Yojana (monthly)",
+      "author": "Publications Division, Government of India",
+      "level": "experienced",
+      "why": "Government policy articles: ideas and examples for essays and GS.",
+      "subject": "Mains: Essay"
+    }
+  ]
+}

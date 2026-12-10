@@ -1,0 +1,854 @@
+{
+  "id": "ssc-cgl",
+  "name": "SSC Combined Graduate Level Examination",
+  "short_name": "SSC CGL",
+  "category": "ssc",
+  "conducting_body": "Staff Selection Commission (SSC)",
+  "description": "Graduate-level recruitment to Group B and C posts in central ministries: ASO, Inspector (Income Tax, GST, Excise), Auditor, Accountant, AAO, JSO, Tax Assistant and more.",
+  "eligibility": "Bachelor's degree (JSO / Statistical Investigator posts need Statistics or Maths). Age 18-27, 18-30, 20-30 or 18-32 depending on the post (relaxation: OBC +3, SC/ST +5).",
+  "official_url": "https://ssc.gov.in",
+  "syllabus_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
+  "source_note": "Scheme and syllabus read from the official CGL 2026 notice (21.05.2026). Tier I and Tier II test mostly the same topics, so they are merged into one subject per area. Statistics and Finance & Economics are only for JSO and AAO posts: delete them if you don't need them.",
+  "stages": [
+    {
+      "name": "Tier I (computer-based)",
+      "qualifying": true,
+      "note": "Shortlisting only: final merit uses Tier II. 60 minutes in total, 15 minutes per section.",
+      "papers": [
+        {
+          "name": "General Intelligence & Reasoning",
+          "questions": 25,
+          "marks": 50,
+          "duration_min": 15,
+          "negative": "0.50"
+        },
+        {
+          "name": "General Awareness",
+          "questions": 25,
+          "marks": 50,
+          "duration_min": 15,
+          "negative": "0.50"
+        },
+        {
+          "name": "Quantitative Aptitude",
+          "questions": 25,
+          "marks": 50,
+          "duration_min": 15,
+          "negative": "0.50"
+        },
+        {
+          "name": "English Comprehension",
+          "questions": 25,
+          "marks": 50,
+          "duration_min": 15,
+          "negative": "0.50"
+        }
+      ]
+    },
+    {
+      "name": "Tier II (computer-based)",
+      "note": "Paper I is for all posts; merit = Sections I + II. Each section must be qualified (UR 30%, OBC/EWS 25%, others 20%). Paper II only for JSO / Statistical Investigator, Paper III only for AAO.",
+      "papers": [
+        {
+          "name": "Paper I, Section I: Mathematical Abilities",
+          "questions": 30,
+          "marks": 90,
+          "duration_min": 30,
+          "negative": "1"
+        },
+        {
+          "name": "Paper I, Section I: Reasoning & General Intelligence",
+          "questions": 30,
+          "marks": 90,
+          "duration_min": 30,
+          "negative": "1"
+        },
+        {
+          "name": "Paper I, Section II: English Language & Comprehension",
+          "questions": 45,
+          "marks": 135,
+          "duration_min": 40,
+          "negative": "1"
+        },
+        {
+          "name": "Paper I, Section II: General Awareness",
+          "questions": 25,
+          "marks": 75,
+          "duration_min": 20,
+          "negative": "1"
+        },
+        {
+          "name": "Paper I, Section III: Computer Knowledge (qualifying)",
+          "questions": 20,
+          "marks": 60,
+          "duration_min": 15,
+          "negative": "1"
+        },
+        {
+          "name": "Paper I, Section IV: Data Entry Speed Test (qualifying)",
+          "duration_min": 15
+        },
+        {
+          "name": "Paper II: Statistics (JSO only)",
+          "questions": 100,
+          "marks": 200,
+          "duration_min": 120,
+          "negative": "0.50"
+        },
+        {
+          "name": "Paper III: Finance & Economics (AAO only)",
+          "questions": 100,
+          "marks": 200,
+          "duration_min": 120,
+          "negative": "0.50"
+        }
+      ]
+    },
+    {
+      "name": "Document verification",
+      "qualifying": true
+    }
+  ],
+  "subjects": [
+    {
+      "name": "Quantitative Aptitude / Mathematical Abilities",
+      "stage": "Tier I & II",
+      "topics": [
+        "Number systems: whole numbers, decimals, fractions",
+        "Percentages",
+        "Ratio and proportion",
+        "Square roots",
+        "Averages",
+        "Simple and compound interest",
+        "Profit and loss",
+        "Discount",
+        "Partnership business",
+        "Mixture and alligation",
+        "Time and distance",
+        "Time and work",
+        "Algebraic identities and elementary surds",
+        "Graphs of linear equations",
+        "Triangle and its centres",
+        "Congruence and similarity of triangles",
+        "Circle: chords, tangents, angles",
+        "Common tangents to two or more circles",
+        "Quadrilaterals and regular polygons",
+        "Mensuration: 2D figures",
+        "Mensuration: prism, cone, cylinder, sphere, hemisphere",
+        "Rectangular parallelepiped, pyramid",
+        "Trigonometric ratios, degree and radian measures",
+        "Standard identities, complementary angles",
+        "Heights and distances",
+        "Histogram, frequency polygon, bar diagram, pie chart",
+        "Mean, median, mode, standard deviation (Tier II)",
+        "Simple probability (Tier II)"
+      ],
+      "materials": [
+        {
+          "topic": "Number systems: whole numbers, decimals, fractions",
+          "title": "NCERT Class 10 Maths, Ch 1: Real Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh101.pdf"
+        },
+        {
+          "topic": "Number systems: whole numbers, decimals, fractions",
+          "title": "NCERT Class 9 Maths, Ch 3: The World of Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh103.pdf"
+        },
+        {
+          "topic": "Number systems: whole numbers, decimals, fractions",
+          "title": "NCERT Class 8 Maths, Ch 1: Rational Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh101.pdf"
+        },
+        {
+          "topic": "Percentages",
+          "title": "NCERT Class 8 Maths, Ch 7: Comparing Quantities (percentages, discount, GST, compound interest)",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf"
+        },
+        {
+          "topic": "Ratio and proportion",
+          "title": "NCERT Class 8 Maths, Ch 11: Direct and Inverse Proportions",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh111.pdf"
+        },
+        {
+          "topic": "Ratio and proportion",
+          "title": "NCERT Class 8 Maths, Ch 7: Comparing Quantities (percentages, discount, GST, compound interest)",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf"
+        },
+        {
+          "topic": "Square roots",
+          "title": "NCERT Class 8 Maths, Ch 5: Squares and Square Roots",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh105.pdf"
+        },
+        {
+          "topic": "Square roots",
+          "title": "NCERT Class 8 Maths, Ch 6: Cubes and Cube Roots",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh106.pdf"
+        },
+        {
+          "topic": "Simple and compound interest",
+          "title": "NCERT Class 8 Maths, Ch 7: Comparing Quantities (percentages, discount, GST, compound interest)",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf"
+        },
+        {
+          "topic": "Discount",
+          "title": "NCERT Class 8 Maths, Ch 7: Comparing Quantities (percentages, discount, GST, compound interest)",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf"
+        },
+        {
+          "topic": "Time and work",
+          "title": "NCERT Class 8 Maths, Ch 11: Direct and Inverse Proportions",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh111.pdf"
+        },
+        {
+          "topic": "Algebraic identities and elementary surds",
+          "title": "NCERT Class 9 Maths, Ch 4: Exploring Algebraic Identities",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh104.pdf"
+        },
+        {
+          "topic": "Algebraic identities and elementary surds",
+          "title": "NCERT Class 8 Maths, Ch 8: Algebraic Expressions and Identities",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh108.pdf"
+        },
+        {
+          "topic": "Algebraic identities and elementary surds",
+          "title": "NCERT Class 9 Maths, Ch 3: The World of Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh103.pdf"
+        },
+        {
+          "topic": "Graphs of linear equations",
+          "title": "NCERT Class 10 Maths, Ch 3: Pair of Linear Equations in Two Variables",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh103.pdf"
+        },
+        {
+          "topic": "Graphs of linear equations",
+          "title": "NCERT Class 9 Maths, Ch 1: The Use of Coordinates",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh101.pdf"
+        },
+        {
+          "topic": "Graphs of linear equations",
+          "title": "NCERT Class 9 Maths, Ch 2: Introduction to Linear Polynomials",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh102.pdf"
+        },
+        {
+          "topic": "Triangle and its centres",
+          "title": "NCERT Class 10 Maths, Ch 6: Triangles",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh106.pdf"
+        },
+        {
+          "topic": "Congruence and similarity of triangles",
+          "title": "NCERT Class 10 Maths, Ch 6: Triangles",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh106.pdf"
+        },
+        {
+          "topic": "Circle: chords, tangents, angles",
+          "title": "NCERT Class 10 Maths, Ch 10: Circles",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh110.pdf"
+        },
+        {
+          "topic": "Common tangents to two or more circles",
+          "title": "NCERT Class 10 Maths, Ch 10: Circles",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh110.pdf"
+        },
+        {
+          "topic": "Quadrilaterals and regular polygons",
+          "title": "NCERT Class 8 Maths, Ch 3: Understanding Quadrilaterals",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh103.pdf"
+        },
+        {
+          "topic": "Mensuration: 2D figures",
+          "title": "NCERT Class 9 Maths, Ch 6: Measuring Space: Perimeter and Area",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh106.pdf"
+        },
+        {
+          "topic": "Mensuration: 2D figures",
+          "title": "NCERT Class 10 Maths, Ch 11: Areas Related to Circles",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh111.pdf"
+        },
+        {
+          "topic": "Mensuration: 2D figures",
+          "title": "NCERT Class 8 Maths, Ch 9: Mensuration",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh109.pdf"
+        },
+        {
+          "topic": "Mensuration: prism, cone, cylinder, sphere, hemisphere",
+          "title": "NCERT Class 10 Maths, Ch 12: Surface Areas and Volumes",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh112.pdf"
+        },
+        {
+          "topic": "Mensuration: prism, cone, cylinder, sphere, hemisphere",
+          "title": "NCERT Class 8 Maths, Ch 9: Mensuration",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh109.pdf"
+        },
+        {
+          "topic": "Rectangular parallelepiped, pyramid",
+          "title": "NCERT Class 10 Maths, Ch 12: Surface Areas and Volumes",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh112.pdf"
+        },
+        {
+          "topic": "Trigonometric ratios, degree and radian measures",
+          "title": "NCERT Class 10 Maths, Ch 8: Introduction to Trigonometry",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh108.pdf"
+        },
+        {
+          "topic": "Standard identities, complementary angles",
+          "title": "NCERT Class 10 Maths, Ch 8: Introduction to Trigonometry",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh108.pdf"
+        },
+        {
+          "topic": "Heights and distances",
+          "title": "NCERT Class 10 Maths, Ch 9: Some Applications of Trigonometry",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh109.pdf"
+        },
+        {
+          "topic": "Histogram, frequency polygon, bar diagram, pie chart",
+          "title": "NCERT Class 8 Maths, Ch 4: Data Handling",
+          "url": "https://ncert.nic.in/textbook/pdf/hemh104.pdf"
+        },
+        {
+          "topic": "Histogram, frequency polygon, bar diagram, pie chart",
+          "title": "NCERT Class 11 Statistics, Ch 4: Presentation of Data",
+          "url": "https://ncert.nic.in/textbook/pdf/kest104.pdf"
+        },
+        {
+          "topic": "Mean, median, mode, standard deviation (Tier II)",
+          "title": "NCERT Class 10 Maths, Ch 13: Statistics",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh113.pdf"
+        },
+        {
+          "topic": "Mean, median, mode, standard deviation (Tier II)",
+          "title": "NCERT Class 11 Statistics, Ch 5: Measures of Central Tendency",
+          "url": "https://ncert.nic.in/textbook/pdf/kest105.pdf"
+        },
+        {
+          "topic": "Simple probability (Tier II)",
+          "title": "NCERT Class 10 Maths, Ch 14: Probability",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh114.pdf"
+        },
+        {
+          "topic": "Simple probability (Tier II)",
+          "title": "NCERT Class 9 Maths, Ch 7: Introduction to Probability",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh107.pdf"
+        }
+      ]
+    },
+    {
+      "name": "General Intelligence & Reasoning",
+      "stage": "Tier I & II",
+      "topics": [
+        "Semantic analogy",
+        "Symbolic and number analogy",
+        "Figural analogy",
+        "Semantic classification",
+        "Symbolic and number classification",
+        "Figural classification",
+        "Semantic series",
+        "Number series",
+        "Figural series",
+        "Problem solving",
+        "Word building",
+        "Coding and decoding",
+        "Numerical operations",
+        "Symbolic operations",
+        "Trends",
+        "Space orientation",
+        "Space visualization",
+        "Venn diagrams",
+        "Drawing inferences",
+        "Punched hole / pattern folding and unfolding",
+        "Figural pattern folding and completion",
+        "Embedded figures",
+        "Critical thinking",
+        "Emotional intelligence",
+        "Social intelligence",
+        "Indexing",
+        "Address matching",
+        "Date and city matching",
+        "Classification of centre codes / roll numbers",
+        "Small and capital letters / numbers coding"
+      ]
+    },
+    {
+      "name": "English Language & Comprehension",
+      "stage": "Tier I & II",
+      "topics": [
+        "Vocabulary",
+        "Grammar",
+        "Sentence structure",
+        "Synonyms and homonyms",
+        "Antonyms",
+        "Spot the error",
+        "Fill in the blanks",
+        "Spellings / mis-spelt words",
+        "Idioms and phrases",
+        "One word substitution",
+        "Improvement of sentences",
+        "Active and passive voice",
+        "Direct and indirect narration",
+        "Shuffling of sentence parts",
+        "Shuffling of sentences in a passage",
+        "Cloze passage",
+        "Comprehension passage"
+      ]
+    },
+    {
+      "name": "General Awareness",
+      "stage": "Tier I & II",
+      "topics": [
+        "Current events",
+        "Everyday science",
+        "History",
+        "Culture",
+        "Geography",
+        "Economic scene",
+        "General policy (polity and government schemes)",
+        "Scientific research",
+        "India and its neighbouring countries"
+      ],
+      "materials": [
+        {
+          "topic": "Everyday science",
+          "title": "NCERT Class 10 Science, Ch 2: Acids, Bases and Salts",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc102.pdf"
+        },
+        {
+          "topic": "Everyday science",
+          "title": "NCERT Class 10 Science, Ch 5: Life Processes",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc105.pdf"
+        },
+        {
+          "topic": "Everyday science",
+          "title": "NCERT Class 10 Science, Ch 9: Light - Reflection and Refraction",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc109.pdf"
+        },
+        {
+          "topic": "Everyday science",
+          "title": "NCERT Class 10 Science, Ch 11: Electricity",
+          "url": "https://ncert.nic.in/textbook/pdf/jesc111.pdf"
+        },
+        {
+          "topic": "History",
+          "title": "NCERT Class 10 History, Ch 2: Nationalism in India",
+          "url": "https://ncert.nic.in/textbook/pdf/jess302.pdf"
+        },
+        {
+          "topic": "History",
+          "title": "NCERT Class 10 History, Ch 1: The Rise of Nationalism in Europe",
+          "url": "https://ncert.nic.in/textbook/pdf/jess301.pdf"
+        },
+        {
+          "topic": "History",
+          "title": "NCERT Class 10 History, Ch 4: The Age of Industrialisation",
+          "url": "https://ncert.nic.in/textbook/pdf/jess304.pdf"
+        },
+        {
+          "topic": "Geography",
+          "title": "NCERT Class 10 Geography, Ch 1: Resources and Development",
+          "url": "https://ncert.nic.in/textbook/pdf/jess101.pdf"
+        },
+        {
+          "topic": "Geography",
+          "title": "NCERT Class 10 Geography, Ch 4: Agriculture",
+          "url": "https://ncert.nic.in/textbook/pdf/jess104.pdf"
+        },
+        {
+          "topic": "Geography",
+          "title": "NCERT Class 10 Geography, Ch 5: Minerals and Energy Resources",
+          "url": "https://ncert.nic.in/textbook/pdf/jess105.pdf"
+        },
+        {
+          "topic": "Geography",
+          "title": "NCERT Class 11 Economics, Ch 7: Environment and Sustainable Development",
+          "url": "https://ncert.nic.in/textbook/pdf/keec107.pdf"
+        },
+        {
+          "topic": "Economic scene",
+          "title": "NCERT Class 10 Economics, Ch 2: Sectors of the Indian Economy",
+          "url": "https://ncert.nic.in/textbook/pdf/jess202.pdf"
+        },
+        {
+          "topic": "Economic scene",
+          "title": "NCERT Class 11 Economics, Ch 2: Indian Economy 1950-1990",
+          "url": "https://ncert.nic.in/textbook/pdf/keec102.pdf"
+        },
+        {
+          "topic": "Economic scene",
+          "title": "NCERT Class 11 Economics, Ch 3: Economic Reforms since 1991",
+          "url": "https://ncert.nic.in/textbook/pdf/keec103.pdf"
+        },
+        {
+          "topic": "Economic scene",
+          "title": "NCERT Class 11 Economics, Ch 6: Employment: Growth, Informalisation and Other Issues",
+          "url": "https://ncert.nic.in/textbook/pdf/keec106.pdf"
+        },
+        {
+          "topic": "General policy (polity and government schemes)",
+          "title": "NCERT Class 11 Polity, Ch 1: Constitution: Why and How?",
+          "url": "https://ncert.nic.in/textbook/pdf/keps201.pdf"
+        },
+        {
+          "topic": "General policy (polity and government schemes)",
+          "title": "NCERT Class 11 Polity, Ch 2: Rights in the Indian Constitution",
+          "url": "https://ncert.nic.in/textbook/pdf/keps202.pdf"
+        },
+        {
+          "topic": "General policy (polity and government schemes)",
+          "title": "NCERT Class 11 Polity, Ch 5: Legislature",
+          "url": "https://ncert.nic.in/textbook/pdf/keps205.pdf"
+        },
+        {
+          "topic": "General policy (polity and government schemes)",
+          "title": "NCERT Class 11 Polity, Ch 7: Federalism",
+          "url": "https://ncert.nic.in/textbook/pdf/keps207.pdf"
+        },
+        {
+          "topic": "General policy (polity and government schemes)",
+          "title": "NCERT Class 11 Polity, Ch 8: Local Governments",
+          "url": "https://ncert.nic.in/textbook/pdf/keps208.pdf"
+        },
+        {
+          "topic": "General policy (polity and government schemes)",
+          "title": "NCERT Class 11 Polity, Ch 3: Election and Representation",
+          "url": "https://ncert.nic.in/textbook/pdf/keps203.pdf"
+        },
+        {
+          "topic": "India and its neighbouring countries",
+          "title": "NCERT Class 11 Economics, Ch 8: Development Experiences of India: A Comparison with Neighbours",
+          "url": "https://ncert.nic.in/textbook/pdf/keec108.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Computer Knowledge",
+      "stage": "Tier II",
+      "topics": [
+        "Organisation of a computer, CPU",
+        "Input and output devices",
+        "Computer memory and memory organisation",
+        "Backup devices, ports",
+        "Windows OS and Windows Explorer",
+        "Keyboard shortcuts",
+        "MS Word",
+        "MS Excel",
+        "MS PowerPoint",
+        "Web browsing and searching",
+        "Downloading and uploading",
+        "Managing an e-mail account",
+        "e-Banking",
+        "Networking devices and protocols",
+        "Security threats: hacking, virus, worms, Trojans",
+        "Preventive measures for cyber security"
+      ]
+    },
+    {
+      "name": "Statistics (JSO only)",
+      "stage": "Tier II Paper II",
+      "topics": [
+        "Collection, classification and presentation of data",
+        "Measures of central tendency and partition values",
+        "Measures of dispersion",
+        "Moments, skewness and kurtosis",
+        "Correlation and regression",
+        "Probability theory, Bayes' theorem",
+        "Random variables and probability distributions",
+        "Sampling theory and techniques",
+        "Statistical inference: estimation and hypothesis tests (Z, t, chi-square, F)",
+        "Analysis of variance",
+        "Time series analysis",
+        "Index numbers"
+      ],
+      "materials": [
+        {
+          "topic": "Collection, classification and presentation of data",
+          "title": "NCERT Class 11 Statistics, Ch 1: Introduction",
+          "url": "https://ncert.nic.in/textbook/pdf/kest101.pdf"
+        },
+        {
+          "topic": "Collection, classification and presentation of data",
+          "title": "NCERT Class 11 Statistics, Ch 2: Collection of Data",
+          "url": "https://ncert.nic.in/textbook/pdf/kest102.pdf"
+        },
+        {
+          "topic": "Collection, classification and presentation of data",
+          "title": "NCERT Class 11 Statistics, Ch 3: Organisation of Data",
+          "url": "https://ncert.nic.in/textbook/pdf/kest103.pdf"
+        },
+        {
+          "topic": "Collection, classification and presentation of data",
+          "title": "NCERT Class 11 Statistics, Ch 4: Presentation of Data",
+          "url": "https://ncert.nic.in/textbook/pdf/kest104.pdf"
+        },
+        {
+          "topic": "Measures of central tendency and partition values",
+          "title": "NCERT Class 11 Statistics, Ch 5: Measures of Central Tendency",
+          "url": "https://ncert.nic.in/textbook/pdf/kest105.pdf"
+        },
+        {
+          "topic": "Correlation and regression",
+          "title": "NCERT Class 11 Statistics, Ch 6: Correlation",
+          "url": "https://ncert.nic.in/textbook/pdf/kest106.pdf"
+        },
+        {
+          "topic": "Index numbers",
+          "title": "NCERT Class 11 Statistics, Ch 7: Index Numbers",
+          "url": "https://ncert.nic.in/textbook/pdf/kest107.pdf"
+        },
+        {
+          "topic": "Index numbers",
+          "title": "NCERT Class 11 Statistics, Ch 8: Use of Statistical Tools",
+          "url": "https://ncert.nic.in/textbook/pdf/kest108.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Finance & Economics (AAO only)",
+      "stage": "Tier II Paper III",
+      "topics": [
+        "Financial accounting: nature, scope, limitations",
+        "Accounting concepts, conventions, GAAP",
+        "Single and double entry",
+        "Books of original entry, journal, ledger",
+        "Bank reconciliation",
+        "Trial balance, rectification of errors",
+        "Manufacturing, trading, P&L and appropriation accounts",
+        "Balance sheet",
+        "Capital vs revenue expenditure",
+        "Depreciation accounting",
+        "Valuation of inventories",
+        "Accounts of non-profit organisations",
+        "Receipts and payments, income and expenditure accounts",
+        "Bills of exchange",
+        "Self-balancing ledgers",
+        "CAG: constitutional provisions and role",
+        "Finance Commission",
+        "Micro economics basics, production possibility curve",
+        "Demand, supply and elasticity",
+        "Consumer behaviour: Marshallian and indifference curve",
+        "Production and cost, returns to scale",
+        "Market forms and price determination",
+        "Indian economy: sectors",
+        "National income",
+        "Population and economic growth",
+        "Poverty and unemployment",
+        "Infrastructure: energy, transport, communication",
+        "Economic reforms since 1991: LPG, disinvestment",
+        "RBI, monetary and fiscal policy, banks and payments banks",
+        "Budget, fiscal deficit, balance of payments",
+        "FRBM Act 2003",
+        "Role of IT in governance"
+      ],
+      "materials": [
+        {
+          "topic": "Financial accounting: nature, scope, limitations",
+          "title": "NCERT Class 11 Accountancy, Ch 1: Introduction to Accounting",
+          "url": "https://ncert.nic.in/textbook/pdf/keac101.pdf"
+        },
+        {
+          "topic": "Accounting concepts, conventions, GAAP",
+          "title": "NCERT Class 11 Accountancy, Ch 2: Theory Base of Accounting",
+          "url": "https://ncert.nic.in/textbook/pdf/keac102.pdf"
+        },
+        {
+          "topic": "Single and double entry",
+          "title": "NCERT Class 11 Accountancy, Ch 3: Recording of Transactions-I",
+          "url": "https://ncert.nic.in/textbook/pdf/keac103.pdf"
+        },
+        {
+          "topic": "Books of original entry, journal, ledger",
+          "title": "NCERT Class 11 Accountancy, Ch 3: Recording of Transactions-I",
+          "url": "https://ncert.nic.in/textbook/pdf/keac103.pdf"
+        },
+        {
+          "topic": "Books of original entry, journal, ledger",
+          "title": "NCERT Class 11 Accountancy, Ch 4: Recording of Transactions-II",
+          "url": "https://ncert.nic.in/textbook/pdf/keac104.pdf"
+        },
+        {
+          "topic": "Bank reconciliation",
+          "title": "NCERT Class 11 Accountancy, Ch 5: Bank Reconciliation Statement",
+          "url": "https://ncert.nic.in/textbook/pdf/keac105.pdf"
+        },
+        {
+          "topic": "Trial balance, rectification of errors",
+          "title": "NCERT Class 11 Accountancy, Ch 6: Trial Balance and Rectification of Errors",
+          "url": "https://ncert.nic.in/textbook/pdf/keac106.pdf"
+        },
+        {
+          "topic": "Manufacturing, trading, P&L and appropriation accounts",
+          "title": "NCERT Class 11 Accountancy, Ch 8: Financial Statements - I",
+          "url": "https://ncert.nic.in/textbook/pdf/keac201.pdf"
+        },
+        {
+          "topic": "Balance sheet",
+          "title": "NCERT Class 11 Accountancy, Ch 8: Financial Statements - I",
+          "url": "https://ncert.nic.in/textbook/pdf/keac201.pdf"
+        },
+        {
+          "topic": "Balance sheet",
+          "title": "NCERT Class 11 Accountancy, Ch 9: Financial Statements - II",
+          "url": "https://ncert.nic.in/textbook/pdf/keac202.pdf"
+        },
+        {
+          "topic": "Depreciation accounting",
+          "title": "NCERT Class 11 Accountancy, Ch 7: Depreciation, Provisions and Reserves",
+          "url": "https://ncert.nic.in/textbook/pdf/keac107.pdf"
+        },
+        {
+          "topic": "Indian economy: sectors",
+          "title": "NCERT Class 10 Economics, Ch 2: Sectors of the Indian Economy",
+          "url": "https://ncert.nic.in/textbook/pdf/jess202.pdf"
+        },
+        {
+          "topic": "Indian economy: sectors",
+          "title": "NCERT Class 11 Economics, Ch 2: Indian Economy 1950-1990",
+          "url": "https://ncert.nic.in/textbook/pdf/keec102.pdf"
+        },
+        {
+          "topic": "Poverty and unemployment",
+          "title": "NCERT Class 11 Economics, Ch 6: Employment: Growth, Informalisation and Other Issues",
+          "url": "https://ncert.nic.in/textbook/pdf/keec106.pdf"
+        },
+        {
+          "topic": "Economic reforms since 1991: LPG, disinvestment",
+          "title": "NCERT Class 11 Economics, Ch 3: Economic Reforms since 1991",
+          "url": "https://ncert.nic.in/textbook/pdf/keec103.pdf"
+        },
+        {
+          "topic": "RBI, monetary and fiscal policy, banks and payments banks",
+          "title": "NCERT Class 10 Economics, Ch 3: Money and Credit",
+          "url": "https://ncert.nic.in/textbook/pdf/jess203.pdf"
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "last_verified": "2026-12-11",
+  "books": [
+    {
+      "title": "NCERT Mathematics, Class 6 to 10",
+      "author": "NCERT",
+      "level": "beginner",
+      "why": "SSC maths is Class 10 level: start here if maths is weak.",
+      "subject": "Quantitative Aptitude / Mathematical Abilities",
+      "url": "https://ncert.nic.in/textbook.php"
+    },
+    {
+      "title": "Quantitative Aptitude for Competitive Examinations",
+      "author": "R.S. Aggarwal",
+      "level": "beginner",
+      "why": "Every arithmetic chapter explained from scratch, with many solved examples.",
+      "subject": "Quantitative Aptitude / Mathematical Abilities"
+    },
+    {
+      "title": "A Modern Approach to Verbal & Non-Verbal Reasoning",
+      "author": "R.S. Aggarwal",
+      "level": "beginner",
+      "why": "Covers every verbal and non-verbal reasoning type with practice sets.",
+      "subject": "General Intelligence & Reasoning"
+    },
+    {
+      "title": "High School English Grammar and Composition",
+      "author": "Wren & Martin",
+      "level": "beginner",
+      "why": "The classic grammar reference. Read it to fix the basics.",
+      "subject": "English Language & Comprehension"
+    },
+    {
+      "title": "Lucent's General Knowledge",
+      "author": "Lucent Publications",
+      "level": "beginner",
+      "why": "Compact one-book coverage of static GK: history, geography, polity, science.",
+      "subject": "General Awareness"
+    },
+    {
+      "title": "Fast Track Objective Arithmetic",
+      "author": "Rajesh Verma (Arihant)",
+      "level": "intermediate",
+      "why": "Short-cut methods and a large question bank for speed.",
+      "subject": "Quantitative Aptitude / Mathematical Abilities"
+    },
+    {
+      "title": "A New Approach to Reasoning: Verbal & Non-Verbal",
+      "author": "B.S. Sijwali and Indu Sijwali (Arihant)",
+      "level": "intermediate",
+      "why": "Exam-style reasoning questions, a step up in difficulty.",
+      "subject": "General Intelligence & Reasoning"
+    },
+    {
+      "title": "Objective General English",
+      "author": "S.P. Bakshi (Arihant)",
+      "level": "intermediate",
+      "why": "Grammar rules plus thousands of objective questions, chapter by chapter.",
+      "subject": "English Language & Comprehension"
+    },
+    {
+      "title": "Plinth to Paramount",
+      "author": "Neetu Singh",
+      "level": "intermediate",
+      "why": "English made for SSC: grammar rules with SSC-style questions.",
+      "subject": "English Language & Comprehension"
+    },
+    {
+      "title": "Objective Computer Awareness",
+      "author": "Arihant",
+      "level": "intermediate",
+      "why": "Computer basics, MS Office, internet and security in objective form.",
+      "subject": "Computer Knowledge"
+    },
+    {
+      "title": "Advance Maths",
+      "author": "Rakesh Yadav",
+      "level": "experienced",
+      "why": "Algebra, geometry, trigonometry and mensuration at the toughest exam level.",
+      "subject": "Quantitative Aptitude / Mathematical Abilities"
+    },
+    {
+      "title": "Word Power Made Easy",
+      "author": "Norman Lewis",
+      "level": "experienced",
+      "why": "Builds vocabulary through word roots, so words stick.",
+      "subject": "English Language & Comprehension"
+    },
+    {
+      "title": "SSC CGL Previous Years' Solved Papers",
+      "author": "Kiran Prakashan",
+      "level": "experienced",
+      "why": "Thousands of past questions: SSC repeats a lot, so solve them all."
+    },
+    {
+      "title": "Pratiyogita Darpan (monthly)",
+      "author": "Pratiyogita Darpan",
+      "level": "experienced",
+      "why": "Monthly current affairs and GK, made for competitive exams.",
+      "subject": "General Awareness"
+    },
+    {
+      "title": "Fundamentals of Mathematical Statistics",
+      "author": "S.C. Gupta and V.K. Kapoor",
+      "level": "intermediate",
+      "why": "The standard statistics text; covers the whole JSO paper.",
+      "subject": "Statistics (JSO only)"
+    },
+    {
+      "title": "NCERT Accountancy, Class 11",
+      "author": "NCERT",
+      "level": "beginner",
+      "why": "Accounting basics for the AAO paper.",
+      "subject": "Finance & Economics (AAO only)",
+      "url": "https://ncert.nic.in/textbook.php"
+    },
+    {
+      "title": "Double Entry Book Keeping",
+      "author": "T.S. Grewal",
+      "level": "intermediate",
+      "why": "Accounting practice: journals, ledgers, final accounts.",
+      "subject": "Finance & Economics (AAO only)"
+    },
+    {
+      "title": "Indian Economy",
+      "author": "Ramesh Singh",
+      "level": "experienced",
+      "why": "Economy and governance part of the AAO paper.",
+      "subject": "Finance & Economics (AAO only)"
+    }
+  ]
+}
