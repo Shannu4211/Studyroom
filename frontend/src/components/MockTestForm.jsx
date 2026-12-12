@@ -9,17 +9,21 @@ const inputClass =
 const MAX_WEAK = 10
 
 // Add or edit a mock test. `initial` is only passed when editing.
+// `preset` (optional, new tests only) pre-fills a few boxes, e.g. from "Log my score" on a past paper:
+//   { name, exam_id, total_marks, total_questions }
 // Props: exams and subjects (for the dropdown and the weak-subject chips), onSave(data) -> promise, onCancel()
-export default function MockTestForm({ initial, exams, subjects, onSave, onCancel }) {
+export default function MockTestForm({ initial, preset, exams, subjects, onSave, onCancel }) {
   // Number boxes hold text while you type ('' = empty); they become numbers when saving.
   const text = (v) => (v === null || v === undefined ? '' : String(v))
+  const start = initial ?? preset // where the boxes start from
   const [form, setForm] = useState({
-    name: initial?.name ?? '',
+    name: start?.name ?? '',
     date: initial?.date ?? todayISO(),
-    exam_id: initial?.exam_id ?? '',
-    total_marks: text(initial?.total_marks),
+    // Only keep the exam if it's still one of yours (it may have been deleted since).
+    exam_id: exams.some((x) => x.id === start?.exam_id) ? start.exam_id : (initial?.exam_id ?? ''),
+    total_marks: text(start?.total_marks),
     scored_marks: text(initial?.scored_marks),
-    total_questions: text(initial?.total_questions),
+    total_questions: text(start?.total_questions),
     attempted: text(initial?.attempted),
     correct: text(initial?.correct),
     wrong: text(initial?.wrong),

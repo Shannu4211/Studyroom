@@ -14,10 +14,12 @@ from app.routes import (
     dashboard,
     devices,
     export,
+    library_update,
     mock_tests,
     notes,
     password_reset,
     pyqs,
+    readiness,
     reminders,
     resources,
     review,
@@ -58,7 +60,7 @@ def create_app(config: Settings = settings) -> FastAPI:
         max_age=600,  # browsers may remember the CORS check for 10 minutes
     )
 
-    for module in (auth, syllabus, notes, tasks, dashboard, sessions, stats, revisions, resources, current_affairs, mock_tests, export, syllabus_tools, search, pyqs, review, reminders, devices, password_reset, catalog):
+    for module in (auth, syllabus, notes, tasks, dashboard, sessions, stats, revisions, resources, current_affairs, mock_tests, export, syllabus_tools, search, pyqs, review, reminders, devices, password_reset, catalog, readiness, library_update):
         app.include_router(module.router)
 
     @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)

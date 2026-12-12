@@ -13,7 +13,8 @@ import TopicList from './TopicList'
 //   onDelete  - ask the parent to show the "are you sure?" popup
 //   move      - { onMove, isFirst, isLast } for the ▲ ▼ buttons (optional)
 //   materials - { topic name: [{ title, url }] } free study links (optional, library exams only)
-export default function SubjectCard({ subject, materials, onChanged, onDelete, move }) {
+//   highOnly  - true = show only High-priority topics (the filter on the exam page)
+export default function SubjectCard({ subject, materials, highOnly = false, onChanged, onDelete, move }) {
   const [open, setOpen] = useState(false)
   const [editing, setEditing] = useState(false)
   const [name, setName] = useState(subject.name)
@@ -92,7 +93,7 @@ export default function SubjectCard({ subject, materials, onChanged, onDelete, m
       {/* Topics are only loaded once the card is opened (saves requests). */}
       {open && (
         <div className="border-t border-slate-100 px-4 py-3">
-          <TopicList subjectId={subject.id} materials={materials} onChanged={onChanged} />
+          <TopicList subjectId={subject.id} materials={materials} highOnly={highOnly} onChanged={onChanged} />
         </div>
       )}
     </div>

@@ -75,6 +75,18 @@
         "Calendar and clock",
         "Pipes and cisterns"
       ],
+      "high_priority": [
+        "Number system",
+        "Ratio and proportion",
+        "Mensuration",
+        "Time and distance",
+        "Profit and loss"
+      ],
+      "low_priority": [
+        "Elementary statistics",
+        "Calendar and clock",
+        "Pipes and cisterns"
+      ],
       "materials": [
         {
           "topic": "Number system",
@@ -212,6 +224,108 @@
         "Classification",
         "Directions",
         "Statement: arguments and assumptions"
+      ],
+      "high_priority": [
+        "Alphabetical and number series",
+        "Coding and decoding",
+        "Conclusions and decision making",
+        "Classification"
+      ],
+      "low_priority": [
+        "Jumbling",
+        "Data interpretation and sufficiency"
+      ],
+      "materials": [
+        {
+          "topic": "Alphabetical and number series",
+          "title": "NCERT Class 6 Maths (Ganita Prakash), Ch 1: Patterns in Mathematics",
+          "url": "https://ncert.nic.in/textbook/pdf/fegp101.pdf"
+        },
+        {
+          "topic": "Alphabetical and number series",
+          "title": "NCERT Class 9 Maths (Ganita Manjari Part I), Ch 8: Predicting What Comes Next: Exploring Sequences and Progressions",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh108.pdf"
+        },
+        {
+          "topic": "Alphabetical and number series",
+          "title": "NCERT Class 10 Maths, Ch 5: Arithmetic Progressions",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh105.pdf"
+        },
+        {
+          "topic": "Mathematical operations",
+          "title": "NCERT Class 7 Maths (Ganita Prakash Part I), Ch 2: Arithmetic Expressions",
+          "url": "https://ncert.nic.in/textbook/pdf/gegp102.pdf"
+        },
+        {
+          "topic": "Syllogism",
+          "title": "IGNOU BPYC-105 Logic, Unit 13: Nature of Categorical Syllogism",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118187/1/Unit-13.pdf"
+        },
+        {
+          "topic": "Syllogism",
+          "title": "IGNOU BPYC-105 Logic, Unit 14: Methods for Testing Categorical Syllogism: Aristotelian and Venn Diagram",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118190/1/Unit-14.pdf"
+        },
+        {
+          "topic": "Syllogism",
+          "title": "IGNOU BPYC-105 Logic, Unit 12: Immediate Inferences",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118176/1/Unit-12.pdf"
+        },
+        {
+          "topic": "Venn diagrams",
+          "title": "NCERT Class 11 Maths, Ch 1: Sets",
+          "url": "https://ncert.nic.in/textbook/pdf/kemh101.pdf"
+        },
+        {
+          "topic": "Data interpretation and sufficiency",
+          "title": "NCERT Class 8 Maths (Ganita Prakash Part II), Ch 5: Tales by Dots and Lines",
+          "url": "https://ncert.nic.in/textbook/pdf/hegp205.pdf"
+        },
+        {
+          "topic": "Data interpretation and sufficiency",
+          "title": "NCERT Class 9 Maths (Ganita Manjari Part II), Ch 10: How Quantities Combine: Understanding Data",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh202.pdf"
+        },
+        {
+          "topic": "Data interpretation and sufficiency",
+          "title": "NCERT Class 11 Statistics for Economics, Ch 4: Presentation of Data",
+          "url": "https://ncert.nic.in/textbook/pdf/kest104.pdf"
+        },
+        {
+          "topic": "Conclusions and decision making",
+          "title": "NCERT Class 11 Psychology, Ch 7: Thinking",
+          "url": "https://ncert.nic.in/textbook/pdf/kepy107.pdf"
+        },
+        {
+          "topic": "Conclusions and decision making",
+          "title": "IGNOU BEGE-145 Soft Skills, Block 4 Unit 3: Decision Making and Problem Solving",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/77175/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Conclusions and decision making",
+          "title": "IGNOU BPYC-105 Logic, Unit 4: Inductive Reasoning and Deductive Reasoning",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118161/1/Unit-4.pdf"
+        },
+        {
+          "topic": "Directions",
+          "title": "NCERT Class 6 Social Science (Exploring Society: India and Beyond), Ch 1: Locating Places on the Earth",
+          "url": "https://ncert.nic.in/textbook/pdf/fees101.pdf"
+        },
+        {
+          "topic": "Statement: arguments and assumptions",
+          "title": "IGNOU BEGG-173 Academic Writing & Composition, Unit 11: Argumentation",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76151/3/Unit-11.pdf"
+        },
+        {
+          "topic": "Statement: arguments and assumptions",
+          "title": "IGNOU BEGE-145 Soft Skills, Block 4 Unit 2: Critical Thinking",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/77174/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Statement: arguments and assumptions",
+          "title": "IGNOU BPYC-105 Logic, Unit 6: Informal Fallacies",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118163/1/Unit-6.pdf"
+        }
       ]
     },
     {
@@ -241,6 +355,8 @@
         "Life science: human body and diseases",
         "Life science: our environment and natural resources"
       ],
+      "high_priority": [],
+      "low_priority": [],
       "materials": [
         {
           "topic": "Physics: motion, force and laws of motion",
@@ -387,6 +503,13 @@
         "Politics",
         "Railways and transport facts"
       ],
+      "high_priority": [
+        "Current affairs (national and international)",
+        "Politics"
+      ],
+      "low_priority": [
+        "Railways and transport facts"
+      ],
       "materials": [
         {
           "topic": "Economics",
@@ -432,7 +555,9 @@
         "Weight carrying: 35 kg (men) / 20 kg (women) for 100 m in 2 minutes",
         "Running: 1,000 m in 4 min 15 s (men) / 5 min 40 s (women)",
         "Stamina and endurance training"
-      ]
+      ],
+      "high_priority": [],
+      "low_priority": []
     }
   ],
   "version": 1,
@@ -510,5 +635,26 @@
       "why": "Monthly current affairs and GK, made for competitive exams.",
       "subject": "General Awareness and Current Affairs"
     }
-  ]
+  ],
+  "pattern_history": [
+    {
+      "year": 2025,
+      "title": "Level-1 notified on the RRB annual calendar (CEN 08/2024)",
+      "details": "Level-1 posts are now notified by RRBs as part of a yearly calendar; the CBT stays at 100 questions in 90 minutes (General Science 25, Maths 25, Reasoning 30, General Awareness 20) and was held from 27 November 2025 to 10 February 2026.",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2100785"
+    },
+    {
+      "year": 2022,
+      "title": "Plan for a second CBT dropped; Level-1 stays a single-stage CBT",
+      "details": "A second-stage CBT announced for RRC 01/2019 was reviewed by a high-power committee in early 2022, after which the Level-1 exam remained one CBT (held August-October 2022) followed by PET.",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1792744"
+    },
+    {
+      "year": 2018,
+      "title": "Nationwide Level-1 CBT in 15 languages (CEN RRC 02/2018)",
+      "details": "Level-1 (former Group D) selection used one computer-based test of 100 questions in 90 minutes (1/3 mark negative), offered in 15 languages and held September-December 2018 for about 1.9 crore eligible applicants, followed by a qualifying PET.",
+      "source_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1590890"
+    }
+  ],
+  "past_papers": []
 }

@@ -53,7 +53,12 @@ def test_every_exam_has_books_at_every_level():
         assert {b.level for b in exam.books} == {"beginner", "intermediate", "experienced"}, exam.id
 
 
-OFFICIAL_SITES = ("ncert.nic.in", "nios.ac.in", "upsc.gov.in", "indiabudget.gov.in", "rbi.org.in", "prsindia.org", "pib.gov.in")
+# Government publishers only. Update #23 added IGNOU's eGyanKosh (a central university), NPTEL (IITs, Ministry of
+# Education) and CBSE's academic site, for reasoning, English and computer topics that NCERT doesn't cover.
+OFFICIAL_SITES = (
+    "ncert.nic.in", "nios.ac.in", "upsc.gov.in", "indiabudget.gov.in", "rbi.org.in", "prsindia.org", "pib.gov.in",
+    "egyankosh.ac.in", "nptel.ac.in", "cbseacademic.nic.in",
+)
 
 
 def _host(url):
@@ -75,6 +80,23 @@ def test_every_exam_has_topic_study_material():
     for exam in get_catalog().values():
         topics_with_links = {(s.name, m.topic) for s in exam.subjects for m in s.materials}
         assert len(topics_with_links) >= 15, exam.id
+
+
+def test_reasoning_english_and_computer_topics_have_study_links():
+    """Update #23: these subjects had no links before. English and computer subjects are well covered;
+    reasoning only partly (little official material exists for it). At most 3 links per topic."""
+    for exam in get_catalog().values():
+        for s in exam.subjects:
+            name = s.name.lower()
+            is_english_or_computer = "computer" in name or name.startswith(("english", "gat: english"))
+            if not (is_english_or_computer or "reasoning" in name):
+                continue
+            per_topic = {}
+            for m in s.materials:
+                per_topic[m.topic] = per_topic.get(m.topic, 0) + 1
+            label = f"{exam.id} / {s.name}: {len(per_topic)}/{len(s.topics)} topics"
+            assert len(per_topic) >= (len(s.topics) * 0.8 if is_english_or_computer else 3), label
+            assert max(per_topic.values()) <= 3, label
 
 
 def _write(tmp_path, name, data):

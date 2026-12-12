@@ -7,6 +7,8 @@ from datetime import date
 from fastapi import APIRouter, Depends, Query
 
 from app.core.database import get_db
+from app.core.next_steps import next_steps
+from app.core.readiness import readiness_by_exam
 from app.core.progress import progress_by
 from app.core.revision_queries import revision_items
 from app.core.security import get_current_user
@@ -46,6 +48,7 @@ async def get_dashboard(
     # --- Exams: countdown + syllabus progress ---
     exams = await db.exams.find({"user_id": uid}).sort("created_at", 1).to_list()
     progress = await progress_by(db.topics, uid, "exam_id")
+    readiness = await readiness_by_exam(db, user, today, [e["_id"] for e in exams])
     exam_rows = [
         DashboardExam(
             id=str(e["_id"]),
@@ -53,8 +56,9 @@ async def get_dashboard(
             exam_date=e.get("exam_date"),
             days_left=(date.fromisoformat(e["exam_date"]) - today_date).days if e.get("exam_date") else None,
             progress=progress.get(e["_id"], make_progress()),
+            readiness=r,
         )
-        for e in exams
+        for e, r in zip(exams, readiness)
     ]
 
     def upcoming_first(e: DashboardExam):
@@ -63,6 +67,9 @@ async def get_dashboard(
         return (1, 0, e.name)
 
     exam_rows.sort(key=upcoming_first)
+    # The same order for the exam documents: "what to study next" focuses on the first one.
+    position = {row.id: i for i, row in enumerate(exam_rows)}
+    exams.sort(key=lambda e: position[str(e["_id"])])
 
     # --- Topics due for revision: next_revision_at ("YYYY-MM-DD") is today or earlier ---
     # Dates are the user's own days, so "today" here is exactly the user's today.
@@ -83,5 +90,11 @@ async def get_dashboard(
     )
 
     return DashboardOut(
-        today=today, tasks=tasks, overdue_count=overdue_count, exams=exam_rows, revision=revision, study=study
+        today=today,
+        tasks=tasks,
+        overdue_count=overdue_count,
+        exams=exam_rows,
+        revision=revision,
+        study=study,
+        next_steps=await next_steps(db, user, today, exams),
     )

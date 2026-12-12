@@ -149,6 +149,115 @@ Automated checks for every update: `pytest -q` in `backend`, `npm test`, `npm ru
 - **Free study material per topic** for all 10 exams: 615 links to 189 official NCERT chapter PDFs (Class 8-12 Maths,
   Science, History, Geography, Polity, Economics, Sociology, Art, Statistics, Accountancy) on 373 topics. In the library they're listed under each topic; on your
   own SSC CGL exam a green **📗 2** chip next to a topic opens its chapters. Every chapter title was checked against
-  the PDF itself. Reasoning, English and Computer topics have none (NCERT doesn't cover them).
+  the PDF itself. (Reasoning, English and Computer topics got their links in update #23.)
 - Check: open the library, filter "SSC", open SSC CGL, look through the pattern and syllabus, add it with a date,
   mark a topic done, and see the progress on Syllabus. Back in the library the card says "✓ In your exams".
+
+## 18. Topic priorities (High / Medium / Low)
+- Every topic can have a priority tag: **🔴 High**, **🟡 Medium** or **⚪ Low**. Click the tag on a topic row to change it.
+- **Suggested priorities** for all 10 library exams, from topic-wise analyses of recent past papers (several sources
+  cross-checked per exam). A suggestion has a **dashed** border and says "suggested"; once you pick one yourself it turns
+  solid and stays yours (even if you rename the topic). Subjects with no reliable data (essay, interview, skill and physical
+  tests, a few specialist papers) have no suggestions rather than a guess.
+- Suggestions also appear on exams you added from the library **before** this update (nothing is stored, so no extra space).
+- Hand-made exams start with no tags; set them yourself.
+- **🎯 PYQs** chip on a topic: how many PYQs you've logged on it. With 3 or more and the topic isn't High yet,
+  a **make High?** link sets it in one click.
+- **🔴 High priority only** filter on the exam page: open any subject to see just its High topics.
+- In the library, topics show their suggested **High** / **Low** tag before you add the exam.
+- Check: open your SSC CGL exam (or add it from the library), open Quantitative Aptitude: Percentages shows a dashed
+  "High". Change one topic to Low: it turns solid. Log 3 PYQs on a topic and see "🎯 3 PYQs · make High?".
+
+## 19. Past question papers and how the pattern changed
+- **📅 How the pattern changed** on every library exam (and on your own exam's page if you added it from the library):
+  a timeline of the main changes to the exam pattern, newest first, with the latest one marked **⚠ Latest change**.
+  50 changes across the 10 exams, written from the official notices; most link to the official notice
+  (upsc.gov.in, ssc.gov.in, ibps.in, sbi.bank.in, rrbcdg.gov.in, pib.gov.in). Ones we couldn't link to an official page have no link.
+- **📄 Past question papers**: 90 official UPSC papers from 2022 to 2026, all from upsc.gov.in. Each link was checked to
+  open a PDF.
+  - CSE: Prelims GS I and CSAT, plus Mains Essay, GS I–IV and English.
+  - NDA: Maths and GAT, (I) and (II).
+  - CDS: English, GK and Elementary Maths, (I) and (II).
+  - SSC, IBPS, SBI and RRB don't keep a permanent official archive (SSC and RRB papers come with the answer keys for a
+    short time only), so those exams show the pattern history but no papers. We never link to unofficial copies.
+- **✍ Log my score** next to each paper: opens Mock Tests with the form already filled in (paper name, your exam,
+  total marks and questions from the pattern). Solve the paper, then just enter your score.
+- Library files: `pattern_history` (year, title, details, source_url) and `past_papers` (year, stage, paper, title, url).
+  A paper's stage and paper must exist in the exam's pattern, or the server won't start (tests check this).
+- Check: open the library → UPSC CSE → see the timeline and the 2026 papers. Click "Open paper" (the PDF opens), then
+  "Log my score": Mock Tests opens with "UPSC CSE Prelims 2026: General Studies Paper I", 200 marks and 100 questions filled in.
+
+## 20. What to study next (Dashboard)
+- A new **🧭 What to study next** card at the top of the Dashboard: up to 5 topics, each with the reason it was picked.
+  Click one to open its exam (or the revision planner for revisions).
+- Picked from your own data, most urgent first; a topic is never listed twice:
+  1. **🔁 Revisions** overdue or due today (at most 2): "Revision overdue by 4 days".
+  2. **📉 Weakest mock-test subject**: from your last 5 mock tests with marks per subject, the subject averaging under 50%.
+     It suggests the topic to work on there: one you're in the middle of, else a High-priority one, else the next in order.
+     "Economy averaged 40% in your last 2 mock tests".
+  3. **⏸ Stuck topics**: "in progress" but not touched for more than 7 days.
+  4. **🔴 High priority, not started** in your nearest exam (by exam date): "High priority, not started · exam in 45 days".
+     Library suggestions count, so a freshly added library exam gets suggestions at once.
+- Worked out each time you open the Dashboard (still one request); nothing extra is stored.
+- Check: add SSC CGL from the library with a date, open the Dashboard: High-priority topics appear. Log a mock test with
+  marks per subject where one subject is below 50%: that subject's topic appears with the reason.
+
+## 21. Readiness score
+- One number out of 100 per exam, with a label: **Early days** (under 40), **Getting there** (40-69), **On track** (70+).
+  Shown as a badge on each exam (Syllabus page and the Dashboard), and in full on the exam's own page.
+- Made of three parts, each shown with its own bar so the score is never a mystery:
+  - **Syllabus done (50%)**: done topics weighted by priority: High counts 3, Medium (or no tag) 2, Low 1.
+    So finishing High topics moves the score most.
+  - **Revisions on time (20%)**: of your done topics, the share whose revision isn't overdue (due today is fine).
+  - **Mock test average (30%)**: your latest 5 mock tests linked to that exam (negative scores count as 0).
+- A part with no data yet (no done topics, or no mock tests for the exam) is **left out** and the others count more;
+  the page says what to do to add it. An exam with no topics has no score.
+- Changing a topic's status or priority updates the score on the exam page straight away.
+- Worked out on request (one extra request on the Syllabus page; inside the Dashboard's single request). Nothing stored.
+- Check: open an exam, mark a High topic done and see "Syllabus done" jump more than for a Low one. Log a mock test
+  for that exam: "Mock test average" appears and the score changes.
+
+## 22. "Syllabus updated" notice for library exams
+- When a library exam's syllabus gets a new version, everyone who added it earlier sees **📢 Syllabus updated** on the
+  exam card, and on the exam's page a panel: **"The official syllabus has changed"** with the reason (from the notice).
+- It lists only what affects **your** copy, with a tick box per change:
+  - **New topics** (ticked): topics you don't have yet; a whole new subject is created if needed.
+  - **Renamed** (ticked): the topic is renamed in place, so its progress, revisions and notes stay.
+  - **Dropped** (not ticked): topics no longer in the official syllabus that you still have. Removing works like
+    deleting by hand (notes are kept, just unlinked), with a warning on topics you've already studied.
+  - A topic you already added by hand, or already deleted, isn't listed again.
+- **Apply ticked changes**, or **Keep my syllabus as it is**. Either way the notice goes away (your copy is now
+  "up to date"). Nothing ever changes without you clicking.
+- Several versions behind? The changes are combined (e.g. added in v2 and removed in v3 = nothing to do).
+- For whoever updates a library file: raise `version`, and add a `changelog` entry saying what changed (the server
+  refuses to start without one, so users never see an unexplained notice). Use `renamed` for renames.
+- Right now every library exam is still version 1 (no syllabus has changed since they were written), so no one sees
+  the notice yet.
+- Check (locally, then undo it): in `backend/app/catalog/ssc-gd.json` set `"version": 2`, add the topic `"Test topic"`
+  to the first subject's `topics`, and add
+  `"changelog": [{"version": 2, "date": "2026-12-12", "summary": "Test change.", "added": [{"subject": "<first subject's name>", "topic": "Test topic"}]}]`.
+  Restart the backend: your SSC GD exam shows "📢 Syllabus updated"; apply it and "Test topic" appears at the end of the
+  subject. Then `git checkout backend/app/catalog/ssc-gd.json`.
+
+## 23. Study links for Reasoning, English and Computer topics
+- **430 new free study links** on topics that had none, shown with the same green **📗** chip (your exam) and under
+  each topic in the library. Only official, free sources:
+  - **IGNOU eGyanKosh** (egyankosh.ac.in): university course units on grammar, vocabulary, comprehension, précis,
+    essay and letter writing, logic (syllogisms, inferences, fallacies), critical thinking, decision making, and
+    computer basics, MS Office, internet, e-banking.
+  - **NIOS** (nios.ac.in): Data Entry Operations and Computer Science lessons, English lessons, a reasoning lesson.
+  - **NCERT** (ncert.nic.in): Computer Science / Informatics Practices chapters, and maths chapters for series,
+    patterns, Venn diagrams, symmetry (mirror images, paper folding) and data.
+  - **NPTEL** (nptel.ac.in): the IIT Madras course "English Language for Competitive Exams" (for fillers and sentence
+    improvement only).
+  - **CBSE** (cbseacademic.nic.in): the Cyber Safety handbook, for the cyber security topics.
+- Every link was opened and its unit or chapter title read from the PDF before adding it; at most 3 links per topic.
+- Coverage:
+  - **Computer**: every topic (SSC CGL, CHSL, SBI PO).
+  - **English**: every topic in SSC, CDS, NDA and SBI; 11 of 12 in IBPS; most essay / descriptive topics.
+  - **Reasoning**: partly, about a third to a half of the topics per exam (series, Venn diagrams, syllogisms,
+    statements and conclusions, mirror images, directions, decision making). Exam-style topics such as coding-decoding,
+    blood relations, seating arrangement and puzzles have no official free material, so they have no links.
+- Some material uses old software versions (NIOS teaches Office 2007); the ideas are the same.
+- Check: open your SSC CGL exam → Computer Knowledge → a topic like "MS Excel" shows **📗 3**; click it and open a PDF.
+

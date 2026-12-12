@@ -6,6 +6,7 @@ import { tasksApi } from '../api/tasks'
 import { ErrorBox } from '../components/AuthLayout'
 import { DayBars } from '../components/Charts'
 import ProgressBar from '../components/ProgressBar'
+import { ReadinessBadge } from '../components/Readiness'
 import { ErrorState, LoadingState } from '../components/StateViews'
 import { useAuth } from '../context/AuthContext'
 import { useFetch } from '../hooks/useFetch'
@@ -57,6 +58,7 @@ export default function Dashboard() {
 
         {!loading && !error && data && (
           <div className="grid gap-4 md:grid-cols-2">
+            <NextStepsCard steps={data.next_steps ?? []} />
             <CountdownCard exams={data.exams} />
             <StudyCard study={data.study} />
             <TasksCard tasks={data.tasks} overdueCount={data.overdue_count} onToggle={toggleTask} />
@@ -82,6 +84,55 @@ function Card({ title, link, linkText, children }) {
       </div>
       <div className="mt-3">{children}</div>
     </section>
+  )
+}
+
+// How each kind of suggestion looks, and where clicking it takes you.
+const STEP_KINDS = {
+  revise: { icon: '🔁', style: 'bg-amber-50 text-amber-800', link: () => '/revision' },
+  weak: { icon: '📉', style: 'bg-rose-50 text-rose-800', link: (s) => `/syllabus/${s.exam_id}` },
+  stalled: { icon: '⏸', style: 'bg-slate-100 text-slate-700', link: (s) => `/syllabus/${s.exam_id}` },
+  high: { icon: '🔴', style: 'bg-indigo-50 text-indigo-800', link: (s) => `/syllabus/${s.exam_id}` },
+}
+
+// "What to study next" (update #20): up to 5 topics picked by the server, each with its reason.
+// It takes the whole width on bigger screens (md:col-span-2) because it's the first thing to look at.
+function NextStepsCard({ steps }) {
+  return (
+    <div className="md:col-span-2">
+      <Card title="🧭 What to study next">
+        {steps.length === 0 ? (
+          <p className="text-sm text-slate-500">
+            Nothing to suggest yet. Add an exam (the Exam library is the quickest), mark topics as done, and log your mock
+            tests with marks per subject: suggestions appear here.
+          </p>
+        ) : (
+          <ul className="divide-y divide-slate-100">
+            {steps.map((step) => {
+              const kind = STEP_KINDS[step.kind]
+              return (
+                <li key={step.topic_id}>
+                  <Link to={kind.link(step)} className="-mx-2 flex items-start gap-3 rounded-lg px-2 py-2 hover:bg-slate-50">
+                    <span className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-xs ${kind.style}`} aria-hidden="true">
+                      {kind.icon}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block wrap-break-word text-sm font-medium">{step.topic_name}</span>
+                      <span className="block text-xs text-slate-500">
+                        {step.reason} · {step.subject_name}, {step.exam_name}
+                      </span>
+                    </span>
+                    <span className="shrink-0 text-sm text-indigo-600" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </Card>
+    </div>
   )
 }
 
@@ -230,9 +281,12 @@ function SyllabusCard({ exams }) {
         <ul className="space-y-4">
           {exams.slice(0, SHOW_EXAMS).map((exam) => (
             <li key={exam.id}>
-              <Link to={`/syllabus/${exam.id}`} className="block truncate text-sm font-medium hover:text-indigo-700">
-                {exam.name}
-              </Link>
+              <div className="flex items-center justify-between gap-2">
+                <Link to={`/syllabus/${exam.id}`} className="min-w-0 truncate text-sm font-medium hover:text-indigo-700">
+                  {exam.name}
+                </Link>
+                <ReadinessBadge readiness={exam.readiness} />
+              </div>
               <div className="mt-1.5">
                 <ProgressBar progress={exam.progress} />
               </div>

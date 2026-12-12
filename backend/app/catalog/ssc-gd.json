@@ -69,6 +69,49 @@
         "Coding and decoding",
         "Analytical aptitude",
         "Pattern ability"
+      ],
+      "high_priority": [
+        "Analogies",
+        "Similarities and differences",
+        "Arithmetical reasoning",
+        "Arithmetic number series",
+        "Coding and decoding"
+      ],
+      "low_priority": [
+        "Visual memory",
+        "Discrimination"
+      ],
+      "materials": [
+        {
+          "topic": "Spatial visualization",
+          "title": "NCERT Class 8 Maths (Ganita Prakash Part II), Ch 4: Exploring Some Geometric Themes",
+          "url": "https://ncert.nic.in/textbook/pdf/hegp204.pdf"
+        },
+        {
+          "topic": "Arithmetic number series",
+          "title": "NCERT Class 6 Maths (Ganita Prakash), Ch 1: Patterns in Mathematics",
+          "url": "https://ncert.nic.in/textbook/pdf/fegp101.pdf"
+        },
+        {
+          "topic": "Arithmetic number series",
+          "title": "NCERT Class 9 Maths (Ganita Manjari Part I), Ch 8: Predicting What Comes Next: Exploring Sequences and Progressions",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh108.pdf"
+        },
+        {
+          "topic": "Arithmetic number series",
+          "title": "NCERT Class 10 Maths, Ch 5: Arithmetic Progressions",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh105.pdf"
+        },
+        {
+          "topic": "Non-verbal series",
+          "title": "NCERT Class 6 Maths (Ganita Prakash), Ch 1: Patterns in Mathematics",
+          "url": "https://ncert.nic.in/textbook/pdf/fegp101.pdf"
+        },
+        {
+          "topic": "Pattern ability",
+          "title": "NCERT Class 6 Maths (Ganita Prakash), Ch 1: Patterns in Mathematics",
+          "url": "https://ncert.nic.in/textbook/pdf/fegp101.pdf"
+        }
       ]
     },
     {
@@ -84,6 +127,15 @@
         "Economic scene",
         "General polity",
         "Indian Constitution",
+        "Scientific research",
+        "India and its neighbouring countries"
+      ],
+      "high_priority": [
+        "Current events",
+        "Everyday science",
+        "History"
+      ],
+      "low_priority": [
         "Scientific research",
         "India and its neighbouring countries"
       ],
@@ -208,6 +260,13 @@
         "Time and distance",
         "Time and work"
       ],
+      "high_priority": [
+        "Percentages",
+        "Ratio and proportion",
+        "Profit and loss",
+        "Time and distance"
+      ],
+      "low_priority": [],
       "materials": [
         {
           "topic": "Number systems",
@@ -287,6 +346,93 @@
         "Synonyms and antonyms",
         "Error spotting",
         "Fill in the blanks"
+      ],
+      "high_priority": [
+        "Basic comprehension",
+        "Fill in the blanks"
+      ],
+      "low_priority": [],
+      "materials": [
+        {
+          "topic": "Basic comprehension",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 1: The Reading Skill",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61335/3/Unit-1.pdf"
+        },
+        {
+          "topic": "Basic comprehension",
+          "title": "NIOS Senior Secondary English (302), Lesson 3: Reading with Understanding",
+          "url": "https://www.nios.ac.in/media/documents/srsec302new/302EL3.pdf"
+        },
+        {
+          "topic": "Vocabulary",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 2: Vocabulary Development",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61336/3/Unit-2.pdf"
+        },
+        {
+          "topic": "Vocabulary",
+          "title": "IGNOU BEGE-101, Unit 19: Word-Formation-1",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26645/1/Unit-19.pdf"
+        },
+        {
+          "topic": "Grammar",
+          "title": "IGNOU BCOA-001, Part 1 Unit 1: Basic Grammar Skills",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/14851/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Grammar",
+          "title": "IGNOU BEGS-183, Block 1 Unit 3: Improving Grammar and Punctuation Skills",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67254/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Grammar",
+          "title": "IGNOU BEGE-101, Unit 12: Structure Words-2: The Articles",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26636/1/Unit-12.pdf"
+        },
+        {
+          "topic": "Sentence structure",
+          "title": "IGNOU BEGG-172, Block 4 Unit 1: Basic Sentence Patterns in English",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76787/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Sentence structure",
+          "title": "IGNOU BEGG-172, Block 4 Unit 4: Compound and Complex Sentences",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76790/1/Unit-4.pdf"
+        },
+        {
+          "topic": "Synonyms and antonyms",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 2: Vocabulary Development (2.4: synonyms and antonyms)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61336/3/Unit-2.pdf"
+        },
+        {
+          "topic": "Synonyms and antonyms",
+          "title": "IGNOU BEGE-101, Unit 5: Overlap of Meaning-1",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26619/1/Unit-5.pdf"
+        },
+        {
+          "topic": "Error spotting",
+          "title": "IGNOU BEGS-186, Unit 13: Drafting Business Reports (13.4 Grammar: Spotting the Errors)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/81833/1/Unit-13.pdf"
+        },
+        {
+          "topic": "Error spotting",
+          "title": "IGNOU BCOA-001, Part 1 Unit 2: Putting Grammar to Use (2.2 Mastering Subject-Verb Agreement)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/14850/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Error spotting",
+          "title": "IGNOU BSSI-011, Block 7 Unit 1: Responding to Advertisements (1.6 Grammar: word order, correction of errors)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/74098/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Fill in the blanks",
+          "title": "IGNOU BEGE-101, Unit 14: Structure Words-4: Prepositions",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26638/1/Unit-14.pdf"
+        },
+        {
+          "topic": "Fill in the blanks",
+          "title": "NPTEL (IIT Madras) course: English Language for Competitive Exams (see its Text Completion lessons)",
+          "url": "https://nptel.ac.in/courses/109106116"
+        }
       ]
     },
     {
@@ -297,7 +443,9 @@
         "Stamina and endurance training",
         "Height and chest standards check",
         "Medical fitness: eyesight and general health"
-      ]
+      ],
+      "high_priority": [],
+      "low_priority": []
     }
   ],
   "version": 1,
@@ -374,5 +522,29 @@
       "why": "Monthly current affairs and GK, made for competitive exams.",
       "subject": "General Knowledge & General Awareness"
     }
-  ]
+  ],
+  "pattern_history": [
+    {
+      "year": 2024,
+      "title": "Exam offered in 13 regional languages",
+      "details": "Under a Home Ministry decision of April 2023, the Constable (GD) computer-based exam has been held from 1 January 2024 in 13 regional languages (including Assamese, Bengali, Tamil, Telugu, Urdu) in addition to Hindi and English.",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1916769"
+    },
+    {
+      "year": 2024,
+      "title": "Negative marking lowered to 0.25 per wrong answer",
+      "details": "The paper stayed at 80 questions for 160 marks in 60 minutes, but the penalty per wrong answer was reduced from 0.50 to 0.25 marks."
+    },
+    {
+      "year": 2022,
+      "title": "Shorter paper: 80 questions, 160 marks, 60 minutes",
+      "details": "The computer-based exam was cut to 4 parts of 20 questions each, at 2 marks per question (160 marks), with 60 minutes instead of 90, and 0.50 marks deducted per wrong answer."
+    },
+    {
+      "year": 2018,
+      "title": "Computer-based exam becomes the first stage, before PET/PST",
+      "details": "The written stage was a computer-based exam of 100 objective questions (4 parts of 25) for 100 marks in 90 minutes, with 0.25 marks deducted per wrong answer. Roughly 10 times the vacancies were then called for the physical tests (PET/PST)."
+    }
+  ],
+  "past_papers": []
 }

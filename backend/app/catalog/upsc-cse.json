@@ -108,6 +108,14 @@
         "Environmental ecology, biodiversity and climate change",
         "General Science"
       ],
+      "high_priority": [
+        "Indian Polity and Governance: Constitution, political system",
+        "Economic and social development: sustainable development, poverty, inclusion",
+        "Environmental ecology, biodiversity and climate change"
+      ],
+      "low_priority": [
+        "Demographics and social sector initiatives"
+      ],
       "materials": [
         {
           "topic": "History of India and Indian National Movement",
@@ -238,7 +246,60 @@
         "Basic numeracy (Class X level)",
         "Data interpretation: charts, graphs, tables, data sufficiency"
       ],
+      "high_priority": [
+        "Comprehension",
+        "Basic numeracy (Class X level)"
+      ],
+      "low_priority": [
+        "Interpersonal skills including communication skills",
+        "Decision making and problem solving"
+      ],
       "materials": [
+        {
+          "topic": "Comprehension",
+          "title": "IGNOU BEGLA-138, Block 1 Unit 3: Learning Reading Comprehension Strategies",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/69573/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Comprehension",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 1: The Reading Skill",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61335/3/Unit-1.pdf"
+        },
+        {
+          "topic": "Comprehension",
+          "title": "IGNOU BEGLA-138, Block 2 Unit 4: Argumentative Text",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/69580/1/Unit-4.pdf"
+        },
+        {
+          "topic": "Logical reasoning and analytical ability",
+          "title": "IGNOU BPYC-105 Logic, Unit 4: Inductive Reasoning and Deductive Reasoning",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118161/1/Unit-4.pdf"
+        },
+        {
+          "topic": "Logical reasoning and analytical ability",
+          "title": "IGNOU BPYC-105 Logic, Unit 14: Methods for Testing Categorical Syllogism: Aristotelian and Venn Diagram",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118190/1/Unit-14.pdf"
+        },
+        {
+          "topic": "Logical reasoning and analytical ability",
+          "title": "NIOS Senior Secondary Mathematics (311), Lesson 38: Mathematical Reasoning",
+          "url": "https://www.nios.ac.in/media/documents/SrSec311NEW/311_Maths_Eng/311_Maths_Eng_Lesson38.pdf"
+        },
+        {
+          "topic": "Decision making and problem solving",
+          "title": "NCERT Class 11 Psychology, Ch 7: Thinking",
+          "url": "https://ncert.nic.in/textbook/pdf/kepy107.pdf"
+        },
+        {
+          "topic": "Decision making and problem solving",
+          "title": "IGNOU BEGE-145 Soft Skills, Block 4 Unit 3: Decision Making and Problem Solving",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/77175/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Decision making and problem solving",
+          "title": "NIOS Secondary Psychology (222), Lesson 7: Thinking and Problem Solving",
+          "url": "https://www.nios.ac.in/media/documents/secpsycour/English/Chapter-7.pdf"
+        },
         {
           "topic": "Basic numeracy (Class X level)",
           "title": "NCERT Class 10 Maths, Ch 1: Real Numbers",
@@ -270,6 +331,65 @@
         "Concise, effective and exact expression",
         "Practice: philosophical essays",
         "Practice: issue-based essays"
+      ],
+      "high_priority": [],
+      "low_priority": [],
+      "materials": [
+        {
+          "topic": "Essay writing on multiple topics",
+          "title": "IGNOU BEGS-183, Block 2 Unit 3: Writing a Composition",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67259/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Essay writing on multiple topics",
+          "title": "IGNOU BEGG-173, Unit 7: Developing a Composition",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76139/1/Unit-7.pdf"
+        },
+        {
+          "topic": "Essay writing on multiple topics",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 3: The Writing Skill: Some Basic Guidelines",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61337/3/Unit-3.pdf"
+        },
+        {
+          "topic": "Orderly arrangement of ideas",
+          "title": "IGNOU BEGG-173, Unit 2: The Process Approach to Writing",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76128/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Orderly arrangement of ideas",
+          "title": "IGNOU BEGS-183, Block 2 Unit 2: Developing Different Types of Paragraphs (2.3 Organisation of a Paragraph)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67258/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Orderly arrangement of ideas",
+          "title": "IGNOU FEG-02, Unit 13: Writing Paragraphs-3 (chronological, spatial and class order)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10797/1/Unit-13.pdf"
+        },
+        {
+          "topic": "Concise, effective and exact expression",
+          "title": "IGNOU BNM-024, Block 1 Unit 2: Effective Writing",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/105298/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Concise, effective and exact expression",
+          "title": "IGNOU BEGG-173, Unit 16: Learning to Edit",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76158/1/Unit-16.pdf"
+        },
+        {
+          "topic": "Concise, effective and exact expression",
+          "title": "IGNOU BSSI-011, Block 4 Unit 2: Learning to Summarize (2.4 Reducing Strategies; 2.7 Joining Sentences for Brevity)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/74026/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Practice: issue-based essays",
+          "title": "IGNOU BEGG-173, Unit 11: Argumentation",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76151/3/Unit-11.pdf"
+        },
+        {
+          "topic": "Practice: issue-based essays",
+          "title": "IGNOU FEG-02, Unit 7: Argumentative Composition-1",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10783/1/Unit-7.pdf"
+        }
       ]
     },
     {
@@ -295,6 +415,18 @@
         "Factors for the location of industries",
         "Geophysical phenomena: earthquakes, tsunami, volcanoes, cyclones",
         "Changes in geographical features, water bodies and ice caps"
+      ],
+      "high_priority": [
+        "Indian culture: art forms, literature, architecture (ancient to modern)",
+        "Freedom struggle: stages and important contributors",
+        "Salient features of Indian society and diversity",
+        "Social empowerment, communalism, regionalism, secularism",
+        "Salient features of world physical geography",
+        "Distribution of key natural resources (world and India)"
+      ],
+      "low_priority": [
+        "Colonisation, decolonisation, redrawing of national boundaries",
+        "Political philosophies: communism, capitalism, socialism"
       ],
       "materials": [
         {
@@ -558,6 +690,20 @@
         "Indian diaspora",
         "International institutions and their mandates"
       ],
+      "high_priority": [
+        "Devolution of powers and finances to local levels",
+        "Parliament and State Legislatures",
+        "Development processes: NGOs, SHGs, donors, charities",
+        "Health, education and human resources",
+        "India and its neighbourhood",
+        "Bilateral, regional and global groupings",
+        "International institutions and their mandates"
+      ],
+      "low_priority": [
+        "Pressure groups and formal/informal associations",
+        "Representation of People's Act",
+        "Citizens' charters"
+      ],
       "materials": [
         {
           "topic": "Constitution: history, features, amendments, basic structure",
@@ -690,6 +836,21 @@
         "Organised crime and terrorism",
         "Security forces and agencies and their mandate"
       ],
+      "high_priority": [
+        "Indian economy: planning, resource mobilisation, growth, employment",
+        "Cropping patterns, irrigation, agricultural marketing",
+        "Science and technology developments",
+        "IT, space, computers, robotics, nanotech, biotech",
+        "Conservation, pollution and environmental degradation",
+        "Disasters and disaster management",
+        "Border security"
+      ],
+      "low_priority": [
+        "Technology missions in agriculture",
+        "Economics of animal rearing",
+        "Intellectual property rights",
+        "Environmental impact assessment"
+      ],
       "materials": [
         {
           "topic": "Indian economy: planning, resource mobilisation, growth, employment",
@@ -806,6 +967,17 @@
         "Utilisation of public funds",
         "Challenges of corruption",
         "Case studies"
+      ],
+      "high_priority": [
+        "Role of family, society and education in values",
+        "Contributions of moral thinkers of India and the world",
+        "Public service values and ethics in public administration",
+        "Case studies"
+      ],
+      "low_priority": [
+        "Codes of ethics and conduct",
+        "Citizens' charters, work culture, service delivery",
+        "Utilisation of public funds"
       ]
     },
     {
@@ -822,6 +994,60 @@
         "Paper B (English): precis writing",
         "Paper B (English): usage and vocabulary",
         "Paper B (English): short essays"
+      ],
+      "high_priority": [],
+      "low_priority": [],
+      "materials": [
+        {
+          "topic": "Paper B (English): comprehension of passages",
+          "title": "IGNOU BEGLA-138, Block 1 Unit 3: Learning Reading Comprehension Strategies",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/69573/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Paper B (English): comprehension of passages",
+          "title": "NIOS Senior Secondary English (302), Lesson 3: Reading with Understanding",
+          "url": "https://www.nios.ac.in/media/documents/srsec302new/302EL3.pdf"
+        },
+        {
+          "topic": "Paper B (English): precis writing",
+          "title": "IGNOU BCOLA-138, Unit 13: Precis Writing",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/72758/1/Unit-13.pdf"
+        },
+        {
+          "topic": "Paper B (English): precis writing",
+          "title": "IGNOU FEG-02, Unit 11: Writing Summaries-1",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10790/1/Unit-11.pdf"
+        },
+        {
+          "topic": "Paper B (English): precis writing",
+          "title": "IGNOU BEGS-183, Block 3 Unit 4: Making Effective Summaries",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67266/1/Unit-4.pdf"
+        },
+        {
+          "topic": "Paper B (English): usage and vocabulary",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 2: Vocabulary Development",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61336/3/Unit-2.pdf"
+        },
+        {
+          "topic": "Paper B (English): usage and vocabulary",
+          "title": "IGNOU BCOLA-138, Unit 16: Words Often Confused",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/72763/1/Unit-16.pdf"
+        },
+        {
+          "topic": "Paper B (English): usage and vocabulary",
+          "title": "IGNOU BEGS-183, Block 1 Unit 3: Improving Grammar and Punctuation Skills",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67254/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Paper B (English): short essays",
+          "title": "IGNOU BEGS-183, Block 2 Unit 3: Writing a Composition",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67259/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Paper B (English): short essays",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 3: The Writing Skill: Some Basic Guidelines",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61337/3/Unit-3.pdf"
+        }
       ]
     }
   ],
@@ -985,6 +1211,325 @@
       "level": "experienced",
       "why": "Government policy articles: ideas and examples for essays and GS.",
       "subject": "Mains: Essay"
+    }
+  ],
+  "pattern_history": [
+    {
+      "year": 2026,
+      "title": "Provisional answer key released after Prelims for the first time",
+      "details": "For CSE Prelims 2026 (held 24 May 2026) UPSC published a provisional answer key within days and let candidates object online through the QPRep portal until 31 May; the final key still comes only after the final result.",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2262441"
+    },
+    {
+      "year": 2015,
+      "title": "CSAT (GS Paper II) made qualifying at 33%",
+      "details": "GS Paper II became a qualifying paper: candidates need at least 33% (66 of 200 marks) in it, and the Prelims cut-off and merit are decided only on GS Paper I marks.",
+      "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1558119"
+    },
+    {
+      "year": 2014,
+      "title": "English comprehension section removed from GS Paper II",
+      "details": "The Class X-level English language comprehension questions that had been part of the Prelims aptitude paper (GS Paper II) were taken out of the scheme from CSE 2014.",
+      "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1558119"
+    },
+    {
+      "year": 2013,
+      "title": "Mains restructured: four GS papers, essay and one optional subject",
+      "details": "Mains moved to four General Studies papers of 250 marks each, an Essay of 250 marks and two papers of a single optional subject (250 each), giving 1,750 written marks; with the 275-mark interview the total is 2,025.",
+      "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1558119"
+    },
+    {
+      "year": 2013,
+      "title": "Indian Forest Service candidates screened through CS Prelims",
+      "details": "From 2013 the Civil Services Preliminary exam also works as the screening test for the Indian Forest Service, with UPSC drawing up separate shortlists for CS Mains and IFoS Mains from the same Prelims."
+    },
+    {
+      "year": 2011,
+      "title": "CSAT introduced: Prelims becomes two common GS papers",
+      "details": "The optional-subject paper in the Preliminary exam was dropped and replaced by General Studies Paper II (aptitude), so Prelims became two objective papers of 200 marks each, with both papers counted for merit.",
+      "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1558119"
+    }
+  ],
+  "past_papers": [
+    {
+      "year": 2026,
+      "stage": "Preliminary examination",
+      "paper": "General Studies Paper I",
+      "title": "Prelims 2026: General Studies Paper I",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/QP_CSP_2026_GENERAL_STUDIES_PAPER-I_25052026.pdf"
+    },
+    {
+      "year": 2026,
+      "stage": "Preliminary examination",
+      "paper": "General Studies Paper II (CSAT)",
+      "title": "Prelims 2026: General Studies Paper II (CSAT)",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/QP_CSP_2026_GENERAL_STUDIES_PAPER-II_25052026.pdf"
+    },
+    {
+      "year": 2026,
+      "stage": "Main examination (written)",
+      "paper": "Essay",
+      "title": "Mains 2026: Essay",
+      "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-ESSAY-1.pdf"
+    },
+    {
+      "year": 2026,
+      "stage": "Main examination (written)",
+      "paper": "General Studies I",
+      "title": "Mains 2026: General Studies I",
+      "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-GENERAL-STUDIES-PAPER-I-2.pdf"
+    },
+    {
+      "year": 2026,
+      "stage": "Main examination (written)",
+      "paper": "General Studies II",
+      "title": "Mains 2026: General Studies II",
+      "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-GENERAL-STUDIES-PAPER-II-1.pdf"
+    },
+    {
+      "year": 2026,
+      "stage": "Main examination (written)",
+      "paper": "General Studies III",
+      "title": "Mains 2026: General Studies III",
+      "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-GENERAL-STUDIES-PAPER-III-1.pdf"
+    },
+    {
+      "year": 2026,
+      "stage": "Main examination (written)",
+      "paper": "General Studies IV (Ethics)",
+      "title": "Mains 2026: General Studies IV (Ethics)",
+      "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-GENERAL-STUDIES-PAPER-IV-1.pdf"
+    },
+    {
+      "year": 2026,
+      "stage": "Main examination (written)",
+      "paper": "Paper B: English (qualifying)",
+      "title": "Mains 2026: English (compulsory, qualifying)",
+      "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-Compulsory-ENGLISH.pdf"
+    },
+    {
+      "year": 2025,
+      "stage": "Preliminary examination",
+      "paper": "General Studies Paper I",
+      "title": "Prelims 2025: General Studies Paper I",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf"
+    },
+    {
+      "year": 2025,
+      "stage": "Preliminary examination",
+      "paper": "General Studies Paper II (CSAT)",
+      "title": "Prelims 2025: General Studies Paper II (CSAT)",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-II-26052025-1.pdf"
+    },
+    {
+      "year": 2025,
+      "stage": "Main examination (written)",
+      "paper": "Essay",
+      "title": "Mains 2025: Essay",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/essay-9.pdf"
+    },
+    {
+      "year": 2025,
+      "stage": "Main examination (written)",
+      "paper": "General Studies I",
+      "title": "Mains 2025: General Studies I",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-1-1.pdf"
+    },
+    {
+      "year": 2025,
+      "stage": "Main examination (written)",
+      "paper": "General Studies II",
+      "title": "Mains 2025: General Studies II",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-1-1.pdf"
+    },
+    {
+      "year": 2025,
+      "stage": "Main examination (written)",
+      "paper": "General Studies III",
+      "title": "Mains 2025: General Studies III",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-9.pdf"
+    },
+    {
+      "year": 2025,
+      "stage": "Main examination (written)",
+      "paper": "General Studies IV (Ethics)",
+      "title": "Mains 2025: General Studies IV (Ethics)",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-9.pdf"
+    },
+    {
+      "year": 2025,
+      "stage": "Main examination (written)",
+      "paper": "Paper B: English (qualifying)",
+      "title": "Mains 2025: English (compulsory, qualifying)",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/english-compulsory-7.pdf"
+    },
+    {
+      "year": 2024,
+      "stage": "Preliminary examination",
+      "paper": "General Studies Paper I",
+      "title": "Prelims 2024: General Studies Paper I",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-4-1.pdf"
+    },
+    {
+      "year": 2024,
+      "stage": "Preliminary examination",
+      "paper": "General Studies Paper II (CSAT)",
+      "title": "Prelims 2024: General Studies Paper II (CSAT)",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-4-1.pdf"
+    },
+    {
+      "year": 2024,
+      "stage": "Main examination (written)",
+      "paper": "Essay",
+      "title": "Mains 2024: Essay",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/essay-1-1.pdf"
+    },
+    {
+      "year": 2024,
+      "stage": "Main examination (written)",
+      "paper": "General Studies I",
+      "title": "Mains 2024: General Studies I",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-3-1.pdf"
+    },
+    {
+      "year": 2024,
+      "stage": "Main examination (written)",
+      "paper": "General Studies II",
+      "title": "Mains 2024: General Studies II",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-3-1.pdf"
+    },
+    {
+      "year": 2024,
+      "stage": "Main examination (written)",
+      "paper": "General Studies III",
+      "title": "Mains 2024: General Studies III",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-1-1.pdf"
+    },
+    {
+      "year": 2024,
+      "stage": "Main examination (written)",
+      "paper": "General Studies IV (Ethics)",
+      "title": "Mains 2024: General Studies IV (Ethics)",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-1-1.pdf"
+    },
+    {
+      "year": 2024,
+      "stage": "Main examination (written)",
+      "paper": "Paper B: English (qualifying)",
+      "title": "Mains 2024: English (compulsory, qualifying)",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/english-compulsory-1-1.pdf"
+    },
+    {
+      "year": 2023,
+      "stage": "Preliminary examination",
+      "paper": "General Studies Paper I",
+      "title": "Prelims 2023: General Studies Paper I",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-6-1.pdf"
+    },
+    {
+      "year": 2023,
+      "stage": "Preliminary examination",
+      "paper": "General Studies Paper II (CSAT)",
+      "title": "Prelims 2023: General Studies Paper II (CSAT)",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-6-1.pdf"
+    },
+    {
+      "year": 2023,
+      "stage": "Main examination (written)",
+      "paper": "Essay",
+      "title": "Mains 2023: Essay",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/essay-2-1.pdf"
+    },
+    {
+      "year": 2023,
+      "stage": "Main examination (written)",
+      "paper": "General Studies I",
+      "title": "Mains 2023: General Studies I",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-5-1.pdf"
+    },
+    {
+      "year": 2023,
+      "stage": "Main examination (written)",
+      "paper": "General Studies II",
+      "title": "Mains 2023: General Studies II",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-5-1.pdf"
+    },
+    {
+      "year": 2023,
+      "stage": "Main examination (written)",
+      "paper": "General Studies III",
+      "title": "Mains 2023: General Studies III",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-2-1.pdf"
+    },
+    {
+      "year": 2023,
+      "stage": "Main examination (written)",
+      "paper": "General Studies IV (Ethics)",
+      "title": "Mains 2023: General Studies IV (Ethics)",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-2-1.pdf"
+    },
+    {
+      "year": 2023,
+      "stage": "Main examination (written)",
+      "paper": "Paper B: English (qualifying)",
+      "title": "Mains 2023: English (compulsory, qualifying)",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/english-compulsory-2-1.pdf"
+    },
+    {
+      "year": 2022,
+      "stage": "Preliminary examination",
+      "paper": "General Studies Paper I",
+      "title": "Prelims 2022: General Studies Paper I",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-7-1.pdf"
+    },
+    {
+      "year": 2022,
+      "stage": "Preliminary examination",
+      "paper": "General Studies Paper II (CSAT)",
+      "title": "Prelims 2022: General Studies Paper II (CSAT)",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-7-1.pdf"
+    },
+    {
+      "year": 2022,
+      "stage": "Main examination (written)",
+      "paper": "Essay",
+      "title": "Mains 2022: Essay",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/essay-3-1.pdf"
+    },
+    {
+      "year": 2022,
+      "stage": "Main examination (written)",
+      "paper": "General Studies I",
+      "title": "Mains 2022: General Studies I",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-i-1.pdf"
+    },
+    {
+      "year": 2022,
+      "stage": "Main examination (written)",
+      "paper": "General Studies II",
+      "title": "Mains 2022: General Studies II",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-ii-1.pdf"
+    },
+    {
+      "year": 2022,
+      "stage": "Main examination (written)",
+      "paper": "General Studies III",
+      "title": "Mains 2022: General Studies III",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-iii-1.pdf"
+    },
+    {
+      "year": 2022,
+      "stage": "Main examination (written)",
+      "paper": "General Studies IV (Ethics)",
+      "title": "Mains 2022: General Studies IV (Ethics)",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-iv-1.pdf"
+    },
+    {
+      "year": 2022,
+      "stage": "Main examination (written)",
+      "paper": "Paper B: English (qualifying)",
+      "title": "Mains 2022: English (compulsory, qualifying)",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/english-compulsory-3-1.pdf"
     }
   ]
 }

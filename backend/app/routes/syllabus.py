@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 
 from app.core.database import get_db
 from app.core.objectid import get_owned
+from app.core.priority import topics_out
 from app.core.progress import progress_by
 from app.core.revision import clear_schedule, schedule_when_done, utc_today
 from app.core.security import get_current_user
@@ -211,7 +212,7 @@ async def list_topics(subject_id: str, user: dict = Depends(get_current_user)):
     subject = await get_owned(db.subjects, subject_id, user, "Subject")
     query = {"user_id": user["_id"], "subject_id": subject["_id"]}
     topics = await db.topics.find(query).sort("order", 1).to_list(MAX_TOPICS_PER_SUBJECT)
-    return [topic_to_out(t) for t in topics]
+    return await topics_out(db, user, subject, topics)
 
 
 @router.post("/subjects/{subject_id}/topics", response_model=TopicOut, status_code=status.HTTP_201_CREATED)
@@ -234,7 +235,7 @@ async def create_topic(subject_id: str, data: TopicCreate, user: dict = Depends(
     }
     result = await db.topics.insert_one(doc)
     doc["_id"] = result.inserted_id
-    return topic_to_out(doc)
+    return (await topics_out(db, user, subject, [doc]))[0]
 
 
 @router.patch("/topics/{topic_id}", response_model=TopicOut)
@@ -253,10 +254,15 @@ async def update_topic(topic_id: str, data: TopicUpdate, user: dict = Depends(ge
             changes.update(schedule_when_done(data.today or utc_today()))
         elif topic["status"] == "done":
             changes.update(clear_schedule())  # no longer done: no revisions until it is done again
+    if data.priority is not None:
+        changes["priority"] = data.priority  # from now on your choice wins over the suggestion
     if changes:
         await db.topics.update_one({"_id": topic["_id"], "user_id": user["_id"]}, {"$set": changes})
         topic.update(changes)
-    return topic_to_out(topic)
+    subject = await db.subjects.find_one({"_id": topic["subject_id"], "user_id": user["_id"]})
+    if subject is None:  # shouldn't happen; just return the topic without a suggestion
+        return topic_to_out(topic)
+    return (await topics_out(db, user, subject, [topic]))[0]
 
 
 @router.delete("/topics/{topic_id}", status_code=status.HTTP_204_NO_CONTENT)

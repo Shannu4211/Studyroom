@@ -61,6 +61,15 @@
         "Binomial theorem",
         "Logarithms and their applications"
       ],
+      "high_priority": [
+        "Complex numbers: modulus, argument, cube roots of unity",
+        "Arithmetic, geometric and harmonic progressions",
+        "Quadratic equations with real coefficients"
+      ],
+      "low_priority": [
+        "Representation of real numbers on a line",
+        "Linear inequations in two variables"
+      ],
       "materials": [
         {
           "topic": "Sets, Venn diagrams, De Morgan laws",
@@ -128,6 +137,10 @@
         "Adjoint and inverse of a square matrix",
         "Solving linear equations by Cramer's rule and the matrix method"
       ],
+      "high_priority": [
+        "Determinants and their properties"
+      ],
+      "low_priority": [],
       "materials": [
         {
           "topic": "Types of matrices and operations",
@@ -162,6 +175,13 @@
         "Inverse trigonometric functions",
         "Heights and distances",
         "Properties of triangles"
+      ],
+      "high_priority": [
+        "Trigonometric ratios and identities",
+        "Properties of triangles"
+      ],
+      "low_priority": [
+        "Angles in degrees and radians"
       ],
       "materials": [
         {
@@ -210,6 +230,14 @@
         "Direction cosines and direction ratios",
         "Equations of a plane and a line",
         "Angle between two lines and between two planes",
+        "Equation of a sphere"
+      ],
+      "high_priority": [
+        "Equation of a line in various forms",
+        "Parabola, ellipse and hyperbola",
+        "Direction cosines and direction ratios"
+      ],
+      "low_priority": [
         "Equation of a sphere"
       ],
       "materials": [
@@ -280,6 +308,12 @@
         "Increasing and decreasing functions",
         "Maxima and minima"
       ],
+      "high_priority": [
+        "Real-valued functions: domain, range and graph",
+        "Limits",
+        "Maxima and minima"
+      ],
+      "low_priority": [],
       "materials": [
         {
           "topic": "Real-valued functions: domain, range and graph",
@@ -347,6 +381,14 @@
         "First-order, first-degree differential equations",
         "Growth and decay problems"
       ],
+      "high_priority": [
+        "Definite integrals",
+        "Areas of plane regions bounded by curves",
+        "Order and degree of a differential equation"
+      ],
+      "low_priority": [
+        "Growth and decay problems"
+      ],
       "materials": [
         {
           "topic": "Integration as the inverse of differentiation",
@@ -406,6 +448,13 @@
         "Vector (cross) product",
         "Applications: work done, moment of a force"
       ],
+      "high_priority": [
+        "Scalar (dot) product",
+        "Vector (cross) product"
+      ],
+      "low_priority": [
+        "Applications: work done, moment of a force"
+      ],
       "materials": [
         {
           "topic": "Vectors in 2D and 3D: magnitude and direction",
@@ -449,6 +498,15 @@
         "Bayes' theorem",
         "Random variables",
         "Binomial distribution"
+      ],
+      "high_priority": [
+        "Measures of central tendency",
+        "Addition and multiplication theorems of probability",
+        "Binomial distribution"
+      ],
+      "low_priority": [
+        "Classification of data, frequency distribution",
+        "Graphs: histogram, pie chart, frequency polygon"
       ],
       "materials": [
         {
@@ -511,6 +569,68 @@
         "Vocabulary",
         "Comprehension",
         "Cohesion in extended text"
+      ],
+      "high_priority": [
+        "Grammar and usage",
+        "Vocabulary"
+      ],
+      "low_priority": [],
+      "materials": [
+        {
+          "topic": "Grammar and usage",
+          "title": "IGNOU BEGS-183, Block 1 Unit 3: Improving Grammar and Punctuation Skills",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67254/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Grammar and usage",
+          "title": "IGNOU BCOA-001, Part 1 Unit 1: Basic Grammar Skills",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/14851/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Grammar and usage",
+          "title": "IGNOU BCOA-001, Part 1 Unit 2: Putting Grammar to Use",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/14850/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Vocabulary",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 2: Vocabulary Development",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61336/3/Unit-2.pdf"
+        },
+        {
+          "topic": "Vocabulary",
+          "title": "IGNOU BEGE-101, Unit 19: Word-Formation-1",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26645/1/Unit-19.pdf"
+        },
+        {
+          "topic": "Vocabulary",
+          "title": "IGNOU BCOLA-138, Unit 16: Words Often Confused",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/72763/1/Unit-16.pdf"
+        },
+        {
+          "topic": "Comprehension",
+          "title": "IGNOU BEGLA-138, Block 1 Unit 3: Learning Reading Comprehension Strategies",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/69573/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Comprehension",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 1: The Reading Skill",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61335/3/Unit-1.pdf"
+        },
+        {
+          "topic": "Cohesion in extended text",
+          "title": "IGNOU BEGLA-137, Unit 11: Structure Words in Discourse-1 (11.2 What is Cohesion?)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/66761/3/Unit-11.pdf"
+        },
+        {
+          "topic": "Cohesion in extended text",
+          "title": "IGNOU BEGLA-137, Unit 12: Structure Words in Discourse-2 (linkage as a cohesive device)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/66762/3/Unit-12.pdf"
+        },
+        {
+          "topic": "Cohesion in extended text",
+          "title": "IGNOU CTE-102, Block 1 Unit 1: What is a Text? (text organisation and cohesion)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/73394/1/Unit-1.pdf"
+        }
       ]
     },
     {
@@ -527,6 +647,12 @@
         "Static and current electricity",
         "Everyday devices: lamps, motors, telephone, telescope"
       ],
+      "high_priority": [
+        "Motion, Newton's laws, force and momentum",
+        "Light: reflection, refraction, mirrors, lenses",
+        "Static and current electricity"
+      ],
+      "low_priority": [],
       "materials": [
         {
           "topic": "Motion, Newton's laws, force and momentum",
@@ -580,6 +706,14 @@
         "Fertilisers",
         "Materials for soap, glass, ink, paper, cement, paints",
         "Atoms and molecules, valency"
+      ],
+      "high_priority": [
+        "Elements, mixtures and compounds",
+        "Acids, bases and salts",
+        "Atoms and molecules, valency"
+      ],
+      "low_priority": [
+        "Fertilisers"
       ],
       "materials": [
         {
@@ -637,6 +771,14 @@
         "Solar system, meteors, comets, eclipses",
         "Achievements of eminent scientists"
       ],
+      "high_priority": [
+        "Cells, tissues and protoplasm",
+        "Human body and its organs"
+      ],
+      "low_priority": [
+        "Living and non-living",
+        "Achievements of eminent scientists"
+      ],
       "materials": [
         {
           "topic": "Cells, tissues and protoplasm",
@@ -686,6 +828,16 @@
         "One World, UN, Panchsheel",
         "Democracy, socialism and communism",
         "India's role in the present world"
+      ],
+      "high_priority": [
+        "Indian history and culture",
+        "Indian freedom movement",
+        "Indian Constitution and administration"
+      ],
+      "low_priority": [
+        "Five Year Plans",
+        "Bhoodan, Sarvodaya, national integration",
+        "Impact of science and technology on society"
       ],
       "materials": [
         {
@@ -777,6 +929,15 @@
         "Regional geography of India",
         "Important ports, trade routes, imports and exports"
       ],
+      "high_priority": [
+        "Atmosphere: composition, pressure, winds, cyclones",
+        "Types of climate and major natural regions",
+        "Regional geography of India"
+      ],
+      "low_priority": [
+        "Origin of the earth",
+        "Important ports, trade routes, imports and exports"
+      ],
       "materials": [
         {
           "topic": "Origin of the earth",
@@ -848,7 +1009,9 @@
         "Important recent world events",
         "Prominent personalities (Indian and international)",
         "Cultural activities and sports"
-      ]
+      ],
+      "high_priority": [],
+      "low_priority": []
     }
   ],
   "version": 1,
@@ -943,6 +1106,174 @@
       "level": "experienced",
       "why": "Monthly current affairs and GK, made for competitive exams.",
       "subject": "GAT: Current Events"
+    }
+  ],
+  "pattern_history": [
+    {
+      "year": 2026,
+      "title": "Provisional answer keys published soon after the exam",
+      "details": "Under a policy announced in March 2026, UPSC releases provisional answer keys shortly after its objective-type exams (from CS Prelims 2026 onwards, covering all its structured exams), and candidates can challenge them online via the QPRep portal.",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2243889"
+    },
+    {
+      "year": 2021,
+      "title": "Women allowed to take the NDA exam",
+      "details": "Following a Supreme Court order, unmarried women became eligible for NDA; the first batch sat the NDA & NA (II) 2021 written exam on 14 November 2021, for courses starting July 2022, with separate merit lists for women.",
+      "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1780096"
+    },
+    {
+      "year": 2020,
+      "title": "NDA (I) and (II) 2020 held as one combined written exam",
+      "details": "Because of COVID-19 disruption, UPSC held a single written exam on 6 September 2020 that served both the NDA & NA (I) and (II) 2020 sittings; both final merit lists (145th and 146th NDA courses) were based on it.",
+      "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1733395"
+    },
+    {
+      "year": 2014,
+      "title": "Air Force pilot aptitude test moved to computerised CPSS",
+      "details": "The Computerised Pilot Selection System (CPSS), developed by DRDO, replaced the older Pilot Aptitude Battery Test (PABT) at the Air Force Selection Boards; NDA candidates opting for the Air Force must clear it once, in addition to the SSB.",
+      "source_url": "https://drdo.gov.in/drdo/en/offerings/products/computerized-pilot-selection-system-cpss"
+    }
+  ],
+  "past_papers": [
+    {
+      "year": 2026,
+      "stage": "Written examination",
+      "paper": "Paper I: Mathematics",
+      "title": "NDA & NA (I) 2026: Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/QP-NDA-NA-I-26-MATHEMATICS-130426.pdf"
+    },
+    {
+      "year": 2026,
+      "stage": "Written examination",
+      "paper": "Paper II: General Ability Test (English 200 + GK 400)",
+      "title": "NDA & NA (I) 2026: General Ability Test",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/QP-NDA-NA-I-26-GENERAL-ABILITY-TEST-130426.pdf"
+    },
+    {
+      "year": 2026,
+      "stage": "Written examination",
+      "paper": "Paper I: Mathematics",
+      "title": "NDA & NA (II) 2026: Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/09/QP-NDANA-II-26-MATHEMATICS-140926.pdf"
+    },
+    {
+      "year": 2026,
+      "stage": "Written examination",
+      "paper": "Paper II: General Ability Test (English 200 + GK 400)",
+      "title": "NDA & NA (II) 2026: General Ability Test",
+      "url": "https://www.upsc.gov.in/uploads/2026/09/QP-NDANA-II-26-GENERAL-ABILITY-TEST-140926.pdf"
+    },
+    {
+      "year": 2025,
+      "stage": "Written examination",
+      "paper": "Paper I: Mathematics",
+      "title": "NDA & NA (I) 2025: Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/mathematics-2-1.pdf"
+    },
+    {
+      "year": 2025,
+      "stage": "Written examination",
+      "paper": "Paper II: General Ability Test (English 200 + GK 400)",
+      "title": "NDA & NA (I) 2025: General Ability Test",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-ability-test-2-1.pdf"
+    },
+    {
+      "year": 2025,
+      "stage": "Written examination",
+      "paper": "Paper I: Mathematics",
+      "title": "NDA & NA (II) 2025: Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/QP-NDANA-II-25-MATHEMATICS-150925.pdf"
+    },
+    {
+      "year": 2025,
+      "stage": "Written examination",
+      "paper": "Paper II: General Ability Test (English 200 + GK 400)",
+      "title": "NDA & NA (II) 2025: General Ability Test",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/QP-NDANA-II-25-GENERAL-ABILITY-TEST-150925.pdf"
+    },
+    {
+      "year": 2024,
+      "stage": "Written examination",
+      "paper": "Paper I: Mathematics",
+      "title": "NDA & NA (I) 2024: Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/mathematics-4-1.pdf"
+    },
+    {
+      "year": 2024,
+      "stage": "Written examination",
+      "paper": "Paper II: General Ability Test (English 200 + GK 400)",
+      "title": "NDA & NA (I) 2024: General Ability Test",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-ability-test-4-1.pdf"
+    },
+    {
+      "year": 2024,
+      "stage": "Written examination",
+      "paper": "Paper I: Mathematics",
+      "title": "NDA & NA (II) 2024: Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/mathematics-3-1.pdf"
+    },
+    {
+      "year": 2024,
+      "stage": "Written examination",
+      "paper": "Paper II: General Ability Test (English 200 + GK 400)",
+      "title": "NDA & NA (II) 2024: General Ability Test",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-ability-test-3-1.pdf"
+    },
+    {
+      "year": 2023,
+      "stage": "Written examination",
+      "paper": "Paper I: Mathematics",
+      "title": "NDA & NA (I) 2023: Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/mathematics-6-1.pdf"
+    },
+    {
+      "year": 2023,
+      "stage": "Written examination",
+      "paper": "Paper II: General Ability Test (English 200 + GK 400)",
+      "title": "NDA & NA (I) 2023: General Ability Test",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-ability-test-6-1.pdf"
+    },
+    {
+      "year": 2023,
+      "stage": "Written examination",
+      "paper": "Paper I: Mathematics",
+      "title": "NDA & NA (II) 2023: Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/mathematics-5-1.pdf"
+    },
+    {
+      "year": 2023,
+      "stage": "Written examination",
+      "paper": "Paper II: General Ability Test (English 200 + GK 400)",
+      "title": "NDA & NA (II) 2023: General Ability Test",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-ability-test-5-1.pdf"
+    },
+    {
+      "year": 2022,
+      "stage": "Written examination",
+      "paper": "Paper I: Mathematics",
+      "title": "NDA & NA (I) 2022: Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/mathematics-8-1.pdf"
+    },
+    {
+      "year": 2022,
+      "stage": "Written examination",
+      "paper": "Paper II: General Ability Test (English 200 + GK 400)",
+      "title": "NDA & NA (I) 2022: General Ability Test",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-ability-test-8-1.pdf"
+    },
+    {
+      "year": 2022,
+      "stage": "Written examination",
+      "paper": "Paper I: Mathematics",
+      "title": "NDA & NA (II) 2022: Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/mathematics-7-1.pdf"
+    },
+    {
+      "year": 2022,
+      "stage": "Written examination",
+      "paper": "Paper II: General Ability Test (English 200 + GK 400)",
+      "title": "NDA & NA (II) 2022: General Ability Test",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-ability-test-7-1.pdf"
     }
   ]
 }

@@ -129,6 +129,24 @@
         "Mean, median, mode, standard deviation (Tier II)",
         "Simple probability (Tier II)"
       ],
+      "high_priority": [
+        "Number systems: whole numbers, decimals, fractions",
+        "Percentages",
+        "Ratio and proportion",
+        "Averages",
+        "Simple and compound interest",
+        "Profit and loss",
+        "Time and distance",
+        "Mensuration: 2D figures"
+      ],
+      "low_priority": [
+        "Partnership business",
+        "Graphs of linear equations",
+        "Common tangents to two or more circles",
+        "Rectangular parallelepiped, pyramid",
+        "Heights and distances",
+        "Simple probability (Tier II)"
+      ],
       "materials": [
         {
           "topic": "Number systems: whole numbers, decimals, fractions",
@@ -346,6 +364,126 @@
         "Critical thinking",
         "Emotional intelligence",
         "Social intelligence"
+      ],
+      "high_priority": [
+        "Symbolic and number analogy",
+        "Symbolic and number classification",
+        "Number series",
+        "Problem solving",
+        "Coding and decoding",
+        "Numerical operations",
+        "Punched hole / pattern folding and unfolding"
+      ],
+      "low_priority": [
+        "Emotional intelligence",
+        "Social intelligence"
+      ],
+      "materials": [
+        {
+          "topic": "Number series",
+          "title": "NCERT Class 6 Maths (Ganita Prakash), Ch 1: Patterns in Mathematics",
+          "url": "https://ncert.nic.in/textbook/pdf/fegp101.pdf"
+        },
+        {
+          "topic": "Number series",
+          "title": "NCERT Class 9 Maths (Ganita Manjari Part I), Ch 8: Predicting What Comes Next: Exploring Sequences and Progressions",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh108.pdf"
+        },
+        {
+          "topic": "Number series",
+          "title": "NCERT Class 10 Maths, Ch 5: Arithmetic Progressions",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh105.pdf"
+        },
+        {
+          "topic": "Figural series",
+          "title": "NCERT Class 6 Maths (Ganita Prakash), Ch 1: Patterns in Mathematics",
+          "url": "https://ncert.nic.in/textbook/pdf/fegp101.pdf"
+        },
+        {
+          "topic": "Problem solving",
+          "title": "NCERT Class 11 Psychology, Ch 7: Thinking",
+          "url": "https://ncert.nic.in/textbook/pdf/kepy107.pdf"
+        },
+        {
+          "topic": "Problem solving",
+          "title": "IGNOU BEGE-145 Soft Skills, Block 4 Unit 3: Decision Making and Problem Solving",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/77175/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Problem solving",
+          "title": "NIOS Secondary Psychology (222), Lesson 7: Thinking and Problem Solving",
+          "url": "https://www.nios.ac.in/media/documents/secpsycour/English/Chapter-7.pdf"
+        },
+        {
+          "topic": "Numerical operations",
+          "title": "NCERT Class 7 Maths (Ganita Prakash Part I), Ch 2: Arithmetic Expressions",
+          "url": "https://ncert.nic.in/textbook/pdf/gegp102.pdf"
+        },
+        {
+          "topic": "Space visualization",
+          "title": "NCERT Class 8 Maths (Ganita Prakash Part II), Ch 4: Exploring Some Geometric Themes",
+          "url": "https://ncert.nic.in/textbook/pdf/hegp204.pdf"
+        },
+        {
+          "topic": "Venn diagrams",
+          "title": "NCERT Class 11 Maths, Ch 1: Sets",
+          "url": "https://ncert.nic.in/textbook/pdf/kemh101.pdf"
+        },
+        {
+          "topic": "Drawing inferences",
+          "title": "IGNOU BPYC-105 Logic, Unit 12: Immediate Inferences",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118176/1/Unit-12.pdf"
+        },
+        {
+          "topic": "Drawing inferences",
+          "title": "IGNOU BPYC-105 Logic, Unit 4: Inductive Reasoning and Deductive Reasoning",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118161/1/Unit-4.pdf"
+        },
+        {
+          "topic": "Drawing inferences",
+          "title": "NCERT Class 11 Psychology, Ch 7: Thinking",
+          "url": "https://ncert.nic.in/textbook/pdf/kepy107.pdf"
+        },
+        {
+          "topic": "Punched hole / pattern folding and unfolding",
+          "title": "NCERT Class 6 Maths (Ganita Prakash), Ch 9: Symmetry",
+          "url": "https://ncert.nic.in/textbook/pdf/fegp109.pdf"
+        },
+        {
+          "topic": "Figural pattern folding and completion",
+          "title": "NCERT Class 6 Maths (Ganita Prakash), Ch 9: Symmetry",
+          "url": "https://ncert.nic.in/textbook/pdf/fegp109.pdf"
+        },
+        {
+          "topic": "Critical thinking",
+          "title": "IGNOU BEGE-145 Soft Skills, Block 4 Unit 2: Critical Thinking",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/77174/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Critical thinking",
+          "title": "IGNOU BEGG-173 Academic Writing & Composition, Unit 1: Developing Critical, Analytical and Interpretive Thinking Skills",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76127/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Critical thinking",
+          "title": "IGNOU MAE-006 Adult Learning and 21st Century Skills, Unit 3: Critical Thinking",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/106527/3/Unit-3.pdf"
+        },
+        {
+          "topic": "Emotional intelligence",
+          "title": "NCERT Class 12 Psychology, Ch 1: Variations in Psychological Attributes",
+          "url": "https://ncert.nic.in/textbook/pdf/lepy101.pdf"
+        },
+        {
+          "topic": "Emotional intelligence",
+          "title": "IGNOU BPCS-183 Emotional Intelligence, Unit 2: Concept, Historical Development and Components of Emotional Intelligence",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/69781/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Emotional intelligence",
+          "title": "IGNOU BEGE-145 Soft Skills, Block 2 Unit 4: Emotional Intelligence",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/77166/1/Unit-4.pdf"
+        }
       ]
     },
     {
@@ -369,6 +507,208 @@
         "Shuffling of sentences in a passage",
         "Cloze passage",
         "Comprehension passage"
+      ],
+      "high_priority": [
+        "Spot the error",
+        "Fill in the blanks",
+        "Cloze passage",
+        "Comprehension passage"
+      ],
+      "low_priority": [
+        "Direct and indirect narration",
+        "Shuffling of sentence parts"
+      ],
+      "materials": [
+        {
+          "topic": "Vocabulary",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 2: Vocabulary Development",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61336/3/Unit-2.pdf"
+        },
+        {
+          "topic": "Vocabulary",
+          "title": "IGNOU BEGE-101, Unit 19: Word-Formation-1",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26645/1/Unit-19.pdf"
+        },
+        {
+          "topic": "Vocabulary",
+          "title": "IGNOU BCOLA-138, Unit 16: Words Often Confused",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/72763/1/Unit-16.pdf"
+        },
+        {
+          "topic": "Grammar",
+          "title": "IGNOU BEGS-183, Block 1 Unit 3: Improving Grammar and Punctuation Skills",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67254/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Grammar",
+          "title": "IGNOU BCOA-001, Part 1 Unit 1: Basic Grammar Skills",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/14851/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Grammar",
+          "title": "IGNOU BEGE-101, Unit 12: Structure Words-2: The Articles",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26636/1/Unit-12.pdf"
+        },
+        {
+          "topic": "Sentence structure",
+          "title": "IGNOU BEGG-172, Block 4 Unit 1: Basic Sentence Patterns in English",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76787/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Sentence structure",
+          "title": "IGNOU BEGG-172, Block 4 Unit 4: Compound and Complex Sentences",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76790/1/Unit-4.pdf"
+        },
+        {
+          "topic": "Sentence structure",
+          "title": "IGNOU BEGE-102, Unit 30: Clause Types and Sentence Types",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26729/1/Unit-30.pdf"
+        },
+        {
+          "topic": "Synonyms and homonyms",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 2: Vocabulary Development (2.4: homonyms and synonyms)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61336/3/Unit-2.pdf"
+        },
+        {
+          "topic": "Synonyms and homonyms",
+          "title": "IGNOU BEGLA-137, Unit 3: Multiple Meanings",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/66749/3/Unit-3.pdf"
+        },
+        {
+          "topic": "Synonyms and homonyms",
+          "title": "IGNOU BEGE-101, Unit 5: Overlap of Meaning-1",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26619/1/Unit-5.pdf"
+        },
+        {
+          "topic": "Antonyms",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 2: Vocabulary Development (2.4: antonyms)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61336/3/Unit-2.pdf"
+        },
+        {
+          "topic": "Antonyms",
+          "title": "IGNOU BEGE-101, Unit 19: Word-Formation-1 (negative prefixes such as un-, in-, dis-)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26645/1/Unit-19.pdf"
+        },
+        {
+          "topic": "Spot the error",
+          "title": "IGNOU BEGS-186, Unit 13: Drafting Business Reports (13.4 Grammar: Spotting the Errors)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/81833/1/Unit-13.pdf"
+        },
+        {
+          "topic": "Spot the error",
+          "title": "IGNOU BCOA-001, Part 1 Unit 2: Putting Grammar to Use (2.2 Mastering Subject-Verb Agreement)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/14850/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Spot the error",
+          "title": "IGNOU BSSI-011, Block 7 Unit 1: Responding to Advertisements (1.6 Grammar: word order, correction of errors)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/74098/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Fill in the blanks",
+          "title": "IGNOU BEGE-101, Unit 14: Structure Words-4: Prepositions",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26638/1/Unit-14.pdf"
+        },
+        {
+          "topic": "Fill in the blanks",
+          "title": "NPTEL (IIT Madras) course: English Language for Competitive Exams (see its Text Completion lessons)",
+          "url": "https://nptel.ac.in/courses/109106116"
+        },
+        {
+          "topic": "Spellings / mis-spelt words",
+          "title": "IGNOU BCOLA-138, Unit 17: Words Often Misspelt",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/72764/1/Unit-17.pdf"
+        },
+        {
+          "topic": "Idioms and phrases",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 2: Vocabulary Development (2.4: idiomatic expressions)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61336/3/Unit-2.pdf"
+        },
+        {
+          "topic": "Idioms and phrases",
+          "title": "IGNOU BEGE-101, Unit 17: Phrasal Verbs-1",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26643/1/Unit-17.pdf"
+        },
+        {
+          "topic": "Idioms and phrases",
+          "title": "IGNOU BEGS-186, Unit 6: Understanding Internal Business Correspondence-I (6.2 Phrasal Verbs; 6.4 Idioms)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/81824/1/Unit-6.pdf"
+        },
+        {
+          "topic": "One word substitution",
+          "title": "IGNOU BSSI-011, Block 4 Unit 2: Learning to Summarize (2.7 B: one word substitution)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/74026/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Improvement of sentences",
+          "title": "IGNOU BEGS-183, Block 1 Unit 3: Improving Grammar and Punctuation Skills",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67254/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Improvement of sentences",
+          "title": "NPTEL (IIT Madras) course: English Language for Competitive Exams (see its Sentence Correction lessons)",
+          "url": "https://nptel.ac.in/courses/109106116"
+        },
+        {
+          "topic": "Active and passive voice",
+          "title": "IGNOU BCOA-001, Part 1 Unit 2: Putting Grammar to Use (2.3 Using the Active and Passive Voice)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/14850/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Active and passive voice",
+          "title": "IGNOU BEGS-183, Block 1 Unit 3: Improving Grammar and Punctuation Skills (3.4.2 Passive Constructions)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67254/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Active and passive voice",
+          "title": "IGNOU BEGE-102, Unit 24: The Predicate: The Verb (24.2.4 Voice)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26721/1/Unit-24.pdf"
+        },
+        {
+          "topic": "Direct and indirect narration",
+          "title": "IGNOU BEGS-186, Unit 7: Understanding Internal Business Correspondence-II (7.6 Grammar: Direct and Reported Speech)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/81825/1/Unit-7.pdf"
+        },
+        {
+          "topic": "Shuffling of sentence parts",
+          "title": "IGNOU BEGG-173, Unit 9: Expository Writing (9.7 Language Focus: Changing the Order of Sentences)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76148/3/Unit-9.pdf"
+        },
+        {
+          "topic": "Shuffling of sentence parts",
+          "title": "IGNOU BEGE-102, Unit 21: What is a Sentence? (21.3 Order; rearranging word groups)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26718/1/Unit-21.pdf"
+        },
+        {
+          "topic": "Shuffling of sentences in a passage",
+          "title": "IGNOU FEG-02, Unit 1: Writing Paragraphs-1 (1.4 Coherence; sentence-ordering exercise)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10775/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Shuffling of sentences in a passage",
+          "title": "IGNOU BEGS-183, Block 2 Unit 2: Developing Different Types of Paragraphs (2.2.1 Coherence, 2.2.2 Cohesion; re-ordering exercises)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67258/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Cloze passage",
+          "title": "IGNOU EEG-04, Unit 23: Reading Comprehension-III (23.5 Text-IV: cloze passage)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/12790/1/Unit-23.pdf"
+        },
+        {
+          "topic": "Comprehension passage",
+          "title": "IGNOU BEGLA-138, Block 1 Unit 3: Learning Reading Comprehension Strategies",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/69573/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Comprehension passage",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 1: The Reading Skill",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61335/3/Unit-1.pdf"
+        },
+        {
+          "topic": "Comprehension passage",
+          "title": "NIOS Senior Secondary English (302), Lesson 3: Reading with Understanding",
+          "url": "https://www.nios.ac.in/media/documents/srsec302new/302EL3.pdf"
+        }
       ]
     },
     {
@@ -382,6 +722,15 @@
         "Geography",
         "Economic scene",
         "General policy (polity and government schemes)",
+        "Scientific research",
+        "India and its neighbouring countries"
+      ],
+      "high_priority": [
+        "Current events",
+        "Everyday science",
+        "History"
+      ],
+      "low_priority": [
         "Scientific research",
         "India and its neighbouring countries"
       ],
@@ -518,6 +867,245 @@
         "Networking devices and protocols",
         "Security threats: hacking, virus, worms, Trojans",
         "Preventive measures for cyber security"
+      ],
+      "high_priority": [
+        "Computer memory and memory organisation",
+        "MS Word",
+        "MS Excel",
+        "Networking devices and protocols",
+        "Security threats: hacking, virus, worms, Trojans"
+      ],
+      "low_priority": [
+        "Backup devices, ports",
+        "Downloading and uploading",
+        "e-Banking"
+      ],
+      "materials": [
+        {
+          "topic": "Organisation of a computer, CPU",
+          "title": "NCERT Computer Science Class 11, Ch 1: Computer System",
+          "url": "https://ncert.nic.in/textbook/pdf/kecs101.pdf"
+        },
+        {
+          "topic": "Organisation of a computer, CPU",
+          "title": "IGNOU BCS-011 Computer Basics and PC Software (Block 1), Unit 2: Functioning of a Computer",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10954/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Organisation of a computer, CPU",
+          "title": "NIOS Computer Science (Senior Secondary), Lesson 1: Computer Fundamentals",
+          "url": "https://nios.ac.in/media/documents/330srsec/online_course_material_330/Theory/Lesson_01.pdf"
+        },
+        {
+          "topic": "Input and output devices",
+          "title": "IGNOU BCS-011 Computer Basics and PC Software (Block 1), Unit 4: Input Output Devices",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10957/1/Unit-4.pdf"
+        },
+        {
+          "topic": "Input and output devices",
+          "title": "NIOS Data Entry Operations (Secondary), Lesson 1: Basics of Computer",
+          "url": "https://nios.ac.in/media/documents/sec229new/Lesson1.pdf"
+        },
+        {
+          "topic": "Input and output devices",
+          "title": "NIOS Computer Science (Senior Secondary), Lesson 1: Computer Fundamentals",
+          "url": "https://nios.ac.in/media/documents/330srsec/online_course_material_330/Theory/Lesson_01.pdf"
+        },
+        {
+          "topic": "Computer memory and memory organisation",
+          "title": "IGNOU BCS-011 Computer Basics and PC Software (Block 1), Unit 3: Memory System",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10955/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Computer memory and memory organisation",
+          "title": "NCERT Computer Science Class 11, Ch 1: Computer System",
+          "url": "https://ncert.nic.in/textbook/pdf/kecs101.pdf"
+        },
+        {
+          "topic": "Computer memory and memory organisation",
+          "title": "NIOS Computer Science (Senior Secondary), Lesson 1: Computer Fundamentals",
+          "url": "https://nios.ac.in/media/documents/330srsec/online_course_material_330/Theory/Lesson_01.pdf"
+        },
+        {
+          "topic": "Backup devices, ports",
+          "title": "NIOS Computer Science (Senior Secondary), Lesson 1: Computer Fundamentals",
+          "url": "https://nios.ac.in/media/documents/330srsec/online_course_material_330/Theory/Lesson_01.pdf"
+        },
+        {
+          "topic": "Backup devices, ports",
+          "title": "IGNOU BCS-011 Computer Basics and PC Software (Block 1), Unit 4: Input Output Devices",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10957/1/Unit-4.pdf"
+        },
+        {
+          "topic": "Backup devices, ports",
+          "title": "IGNOU BCS-011 Computer Basics and PC Software (Block 1), Unit 3: Memory System",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10955/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Windows OS and Windows Explorer",
+          "title": "IGNOU MFN-010 Understanding Computer Applications, Unit 2: Windows Interface",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/73224/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Windows OS and Windows Explorer",
+          "title": "IGNOU MFN-010 Understanding Computer Applications, Unit 3: File Explorer and Applications",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/73225/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Windows OS and Windows Explorer",
+          "title": "NIOS Data Entry Operations (Secondary), Lesson 2: Operating System",
+          "url": "https://nios.ac.in/media/documents/sec229new/Lesson2.pdf"
+        },
+        {
+          "topic": "Keyboard shortcuts",
+          "title": "NIOS Data Entry Operations (Secondary), Lesson 3: Basics of Word Processing",
+          "url": "https://nios.ac.in/media/documents/sec229new/Lesson3.pdf"
+        },
+        {
+          "topic": "Keyboard shortcuts",
+          "title": "IGNOU BCSL-013 Computer Basics and PC Software Lab, Unit 1: Operating System",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/11013/1/Unit-1.pdf"
+        },
+        {
+          "topic": "MS Word",
+          "title": "NIOS Data Entry Operations (Secondary), Lesson 3: Basics of Word Processing",
+          "url": "https://nios.ac.in/media/documents/sec229new/Lesson3.pdf"
+        },
+        {
+          "topic": "MS Word",
+          "title": "NIOS Data Entry Operations (Secondary), Lesson 4: Formatting Documents",
+          "url": "https://nios.ac.in/media/documents/sec229new/Lesson4.pdf"
+        },
+        {
+          "topic": "MS Word",
+          "title": "IGNOU MFN-010 Understanding Computer Applications, Unit 8: Advanced Features in Word",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/73231/1/Unit-8.pdf"
+        },
+        {
+          "topic": "MS Excel",
+          "title": "NIOS Data Entry Operations (Secondary), Lesson 6: Basics of Spreadsheet",
+          "url": "https://nios.ac.in/media/documents/sec229new/Lesson6.pdf"
+        },
+        {
+          "topic": "MS Excel",
+          "title": "NIOS Data Entry Operations (Secondary), Lesson 8: Formulas, Functions and Charts",
+          "url": "https://nios.ac.in/media/documents/sec229new/Lesson8.pdf"
+        },
+        {
+          "topic": "MS Excel",
+          "title": "IGNOU MFN-010 Understanding Computer Applications, Unit 12: Advanced Features of Microsoft Excel",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/73235/1/Unit-12.pdf"
+        },
+        {
+          "topic": "MS PowerPoint",
+          "title": "NIOS Data Entry Operations (Secondary), Lesson 9: Creating Presentation",
+          "url": "https://nios.ac.in/media/documents/sec229new/Lesson9.pdf"
+        },
+        {
+          "topic": "MS PowerPoint",
+          "title": "IGNOU MFN-010 Understanding Computer Applications, Unit 9: Introduction to Microsoft PowerPoint",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/73232/1/Unit-9.pdf"
+        },
+        {
+          "topic": "MS PowerPoint",
+          "title": "IGNOU MFN-010 Understanding Computer Applications, Unit 10: Advanced Features of Microsoft PowerPoint",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/73233/1/Unit-10.pdf"
+        },
+        {
+          "topic": "Web browsing and searching",
+          "title": "NIOS Data Entry Operations (Senior Secondary), Lesson 10: Introduction to Internet",
+          "url": "https://nios.ac.in/media/documents/SrSec336Neweng/336_Data_Entry_Operations_Lesson10.pdf"
+        },
+        {
+          "topic": "Web browsing and searching",
+          "title": "IGNOU BCS-011 Computer Basics and PC Software (Block 3), Unit 2: Web Applications-I",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10970/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Web browsing and searching",
+          "title": "IGNOU MFN-010 Understanding Computer Applications, Unit 4: Introduction to Internet",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/73227/1/Unit-4.pdf"
+        },
+        {
+          "topic": "Downloading and uploading",
+          "title": "NIOS Data Entry Operations (Senior Secondary), Lesson 10: Introduction to Internet",
+          "url": "https://nios.ac.in/media/documents/SrSec336Neweng/336_Data_Entry_Operations_Lesson10.pdf"
+        },
+        {
+          "topic": "Downloading and uploading",
+          "title": "IGNOU MFN-010 Understanding Computer Applications, Unit 4: Introduction to Internet",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/73227/1/Unit-4.pdf"
+        },
+        {
+          "topic": "Managing an e-mail account",
+          "title": "NIOS Computer Science (Senior Secondary), Lesson 7: Emailing",
+          "url": "https://nios.ac.in/media/documents/330srsec/online_course_material_330/Theory/Lesson_07.pdf"
+        },
+        {
+          "topic": "Managing an e-mail account",
+          "title": "IGNOU BCS-011 Computer Basics and PC Software (Block 3), Unit 2: Web Applications-I",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10970/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Managing an e-mail account",
+          "title": "IGNOU BCSL-013 Computer Basics and PC Software Lab, Unit 5: E-mail",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/11021/1/Unit-5.pdf"
+        },
+        {
+          "topic": "e-Banking",
+          "title": "IGNOU BCOS-184 E-Commerce, Unit 6: E-Banking",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/72089/1/Unit-6.pdf"
+        },
+        {
+          "topic": "e-Banking",
+          "title": "IGNOU MMPB-003 Information Technology and Digital Banking, Unit 11: Alternative Delivery Systems",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/95927/1/Unit-11.pdf"
+        },
+        {
+          "topic": "Networking devices and protocols",
+          "title": "NCERT Computer Science Class 12, Ch 10: Computer Networks",
+          "url": "https://ncert.nic.in/textbook/pdf/lecs110.pdf"
+        },
+        {
+          "topic": "Networking devices and protocols",
+          "title": "NCERT Computer Science Class 12, Ch 11: Data Communication",
+          "url": "https://ncert.nic.in/textbook/pdf/lecs111.pdf"
+        },
+        {
+          "topic": "Networking devices and protocols",
+          "title": "NIOS Computer Science (Senior Secondary), Lesson 5: Data Communication and Networking",
+          "url": "https://nios.ac.in/media/documents/330srsec/online_course_material_330/Theory/Lesson_05.pdf"
+        },
+        {
+          "topic": "Security threats: hacking, virus, worms, Trojans",
+          "title": "NCERT Computer Science Class 12, Ch 12: Security Aspects",
+          "url": "https://ncert.nic.in/textbook/pdf/lecs112.pdf"
+        },
+        {
+          "topic": "Security threats: hacking, virus, worms, Trojans",
+          "title": "IGNOU Introduction to Cyber Security (SWAYAM e-content), Cyber Crime module: Malware and its types",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/59253/1/Malware%20and%20its%20types.pdf"
+        },
+        {
+          "topic": "Security threats: hacking, virus, worms, Trojans",
+          "title": "NCERT Computer Science Class 11, Ch 11: Societal Impact",
+          "url": "https://ncert.nic.in/textbook/pdf/kecs111.pdf"
+        },
+        {
+          "topic": "Preventive measures for cyber security",
+          "title": "NCERT Computer Science Class 12, Ch 12: Security Aspects",
+          "url": "https://ncert.nic.in/textbook/pdf/lecs112.pdf"
+        },
+        {
+          "topic": "Preventive measures for cyber security",
+          "title": "NCERT Computer Science Class 11, Ch 11: Societal Impact",
+          "url": "https://ncert.nic.in/textbook/pdf/kecs111.pdf"
+        },
+        {
+          "topic": "Preventive measures for cyber security",
+          "title": "CBSE Cyber Safety Handbook for Students (2020): see Ch 8, Digital Security (one large PDF, about 35 MB)",
+          "url": "https://cbseacademic.nic.in/web_material/Manuals/Cyber_Safety_Manual.pdf"
+        }
       ]
     },
     {
@@ -529,7 +1117,9 @@
         "Data entry speed: 8,000 key depressions per hour (DEO)",
         "Data entry speed: 15,000 key depressions per hour (DEO, some posts)",
         "Accuracy practice"
-      ]
+      ],
+      "high_priority": [],
+      "low_priority": []
     }
   ],
   "version": 1,
@@ -633,5 +1223,36 @@
       "why": "Monthly current affairs and GK, made for competitive exams.",
       "subject": "General Awareness"
     }
-  ]
+  ],
+  "pattern_history": [
+    {
+      "year": 2026,
+      "title": "Sectional timers introduced in Tier I and Tier II",
+      "details": "Tier I (4 parts of 25 questions, 200 marks, 60 minutes) now allows 15 minutes per part. In Tier II, Maths and Reasoning get 30 minutes each, and English gets 40 minutes with General Awareness 20 minutes.",
+      "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsl_2026.pdf"
+    },
+    {
+      "year": 2025,
+      "title": "Tier II relabelled into four sections, skill test is Section IV",
+      "details": "The Computer Knowledge Test (15 Q, 45 marks, qualifying) became Section III and the Skill/Typing Test became a separate Section IV held in Session II; candidates must qualify every section of Tier II.",
+      "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsl_2025.pdf"
+    },
+    {
+      "year": 2023,
+      "title": "Tier I offered in 13 regional languages",
+      "details": "After an April 2023 government decision, CHSL questions are set in 13 regional languages (such as Bengali, Marathi, Tamil, Telugu and Urdu) besides Hindi and English; the English Language section stays in English.",
+      "source_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=1917585"
+    },
+    {
+      "year": 2022,
+      "title": "Descriptive paper dropped; Tier II becomes objective and includes skill test",
+      "details": "From the December 2022 notice, Tier II is a computer-based objective exam: Section I (Maths 30 Q + Reasoning 30 Q) and Section II (English 40 Q + General Awareness 20 Q) at 3 marks each with 1 mark negative, plus a qualifying Computer Knowledge test (15 Q) and the Skill/Typing test on the same day. Final merit is based on Sections I and II of Tier II."
+    },
+    {
+      "year": 2016,
+      "title": "Three tiers: online Tier I, descriptive Tier II, skill test Tier III",
+      "details": "Tier I became a computer-based test of 100 questions for 200 marks in 60 minutes, followed by a pen-and-paper descriptive Tier II (100 marks, 60 minutes: an essay and a letter/application) and a qualifying typing/skill test as Tier III."
+    }
+  ],
+  "past_papers": []
 }

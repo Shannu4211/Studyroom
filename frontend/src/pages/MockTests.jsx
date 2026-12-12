@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { errorMessage } from '../api/client'
 import { mockTestsApi } from '../api/mockTests'
 import { syllabusApi } from '../api/syllabus'
@@ -30,7 +31,20 @@ export default function MockTests() {
   const [loadingMore, setLoadingMore] = useState(false)
   const [error, setError] = useState('')
 
-  const [adding, setAdding] = useState(false)
+  // "Log my score" on a past paper opens this page with the paper's details in the router state.
+  // We keep them once, then clear the state, so reloading the page doesn't open the form again.
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [preset, setPreset] = useState(() => location.state?.preset ?? null)
+  useEffect(() => {
+    if (location.state?.preset) navigate('.', { replace: true, state: null })
+  }, [location.state, navigate])
+
+  const [adding, setAdding] = useState(Boolean(preset))
+  const closeForm = () => {
+    setAdding(false)
+    setPreset(null) // the next "+ Add test" starts empty
+  }
   const [editingId, setEditingId] = useState(null)
   const [toDelete, setToDelete] = useState(null)
   const [deleting, setDeleting] = useState(false)
@@ -73,7 +87,7 @@ export default function MockTests() {
 
   async function create(data) {
     await mockTestsApi.create(data) // if this fails, the form shows the error
-    setAdding(false)
+    closeForm()
     refresh()
   }
 
@@ -130,9 +144,15 @@ export default function MockTests() {
         </select>
       )}
 
-      {adding && (
+      {/* Wait for your exams, so a pre-filled form can pick the right one. */}
+      {adding && !exams.loading && (
         <div className="mt-6">
-          <MockTestForm {...formProps} onSave={create} onCancel={() => setAdding(false)} />
+          {preset && (
+            <p className="mb-2 rounded-lg bg-indigo-50 px-3 py-2 text-sm text-indigo-900">
+              Filled in from the past paper. Marks and questions follow the current pattern, so check them against the paper.
+            </p>
+          )}
+          <MockTestForm {...formProps} preset={preset} onSave={create} onCancel={closeForm} />
         </div>
       )}
 

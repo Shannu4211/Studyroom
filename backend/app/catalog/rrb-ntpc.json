@@ -85,6 +85,16 @@
         "Geometry and trigonometry",
         "Elementary statistics"
       ],
+      "high_priority": [
+        "Number system",
+        "Ratio and proportion",
+        "Percentage",
+        "Profit and loss"
+      ],
+      "low_priority": [
+        "Decimals",
+        "Elementary statistics"
+      ],
       "materials": [
         {
           "topic": "Number system",
@@ -219,6 +229,114 @@
         "Decision making",
         "Maps",
         "Interpretation of graphs"
+      ],
+      "high_priority": [
+        "Analogies",
+        "Number and alphabetical series",
+        "Coding and decoding",
+        "Puzzles"
+      ],
+      "low_priority": [
+        "Jumbling",
+        "Data sufficiency",
+        "Decision making"
+      ],
+      "materials": [
+        {
+          "topic": "Number and alphabetical series",
+          "title": "NCERT Class 6 Maths (Ganita Prakash), Ch 1: Patterns in Mathematics",
+          "url": "https://ncert.nic.in/textbook/pdf/fegp101.pdf"
+        },
+        {
+          "topic": "Number and alphabetical series",
+          "title": "NCERT Class 9 Maths (Ganita Manjari Part I), Ch 8: Predicting What Comes Next: Exploring Sequences and Progressions",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh108.pdf"
+        },
+        {
+          "topic": "Number and alphabetical series",
+          "title": "NCERT Class 10 Maths, Ch 5: Arithmetic Progressions",
+          "url": "https://ncert.nic.in/textbook/pdf/jemh105.pdf"
+        },
+        {
+          "topic": "Mathematical operations",
+          "title": "NCERT Class 7 Maths (Ganita Prakash Part I), Ch 2: Arithmetic Expressions",
+          "url": "https://ncert.nic.in/textbook/pdf/gegp102.pdf"
+        },
+        {
+          "topic": "Syllogism",
+          "title": "IGNOU BPYC-105 Logic, Unit 13: Nature of Categorical Syllogism",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118187/1/Unit-13.pdf"
+        },
+        {
+          "topic": "Syllogism",
+          "title": "IGNOU BPYC-105 Logic, Unit 14: Methods for Testing Categorical Syllogism: Aristotelian and Venn Diagram",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118190/1/Unit-14.pdf"
+        },
+        {
+          "topic": "Syllogism",
+          "title": "IGNOU BPYC-105 Logic, Unit 12: Immediate Inferences",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118176/1/Unit-12.pdf"
+        },
+        {
+          "topic": "Venn diagrams",
+          "title": "NCERT Class 11 Maths, Ch 1: Sets",
+          "url": "https://ncert.nic.in/textbook/pdf/kemh101.pdf"
+        },
+        {
+          "topic": "Statement and conclusion",
+          "title": "IGNOU BPYC-105 Logic, Unit 4: Inductive Reasoning and Deductive Reasoning",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118161/1/Unit-4.pdf"
+        },
+        {
+          "topic": "Statement and conclusion",
+          "title": "IGNOU BPYC-105 Logic, Unit 12: Immediate Inferences",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118176/1/Unit-12.pdf"
+        },
+        {
+          "topic": "Statement and courses of action",
+          "title": "IGNOU BEGE-145 Soft Skills, Block 4 Unit 3: Decision Making and Problem Solving",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/77175/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Decision making",
+          "title": "IGNOU BEGE-145 Soft Skills, Block 4 Unit 3: Decision Making and Problem Solving",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/77175/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Decision making",
+          "title": "NCERT Class 11 Psychology, Ch 7: Thinking",
+          "url": "https://ncert.nic.in/textbook/pdf/kepy107.pdf"
+        },
+        {
+          "topic": "Decision making",
+          "title": "NIOS Secondary Psychology (222), Lesson 7: Thinking and Problem Solving",
+          "url": "https://www.nios.ac.in/media/documents/secpsycour/English/Chapter-7.pdf"
+        },
+        {
+          "topic": "Maps",
+          "title": "NCERT Class 6 Social Science (Exploring Society: India and Beyond), Ch 1: Locating Places on the Earth",
+          "url": "https://ncert.nic.in/textbook/pdf/fees101.pdf"
+        },
+        {
+          "topic": "Maps",
+          "title": "NCERT Class 11 Practical Work in Geography Part I, Ch 1: Introduction to Maps",
+          "url": "https://ncert.nic.in/textbook/pdf/kegy301.pdf"
+        },
+        {
+          "topic": "Interpretation of graphs",
+          "title": "NCERT Class 8 Maths (Ganita Prakash Part II), Ch 5: Tales by Dots and Lines",
+          "url": "https://ncert.nic.in/textbook/pdf/hegp205.pdf"
+        },
+        {
+          "topic": "Interpretation of graphs",
+          "title": "NCERT Class 9 Maths (Ganita Manjari Part II), Ch 10: How Quantities Combine: Understanding Data",
+          "url": "https://ncert.nic.in/textbook/pdf/iemh202.pdf"
+        },
+        {
+          "topic": "Interpretation of graphs",
+          "title": "NCERT Class 11 Statistics for Economics, Ch 4: Presentation of Data",
+          "url": "https://ncert.nic.in/textbook/pdf/kest104.pdf"
+        }
       ]
     },
     {
@@ -243,6 +361,19 @@
         "Indian economy",
         "Famous personalities of India and the world",
         "Flagship government programmes",
+        "Flora and fauna of India",
+        "Important government and public sector organisations"
+      ],
+      "high_priority": [
+        "Current events of national and international importance",
+        "General science and life science (up to Class 10 CBSE)",
+        "History of India and the freedom struggle",
+        "Physical, social and economic geography of India and the world",
+        "Indian polity: Constitution and political system"
+      ],
+      "low_priority": [
+        "Common abbreviations",
+        "Transport systems in India",
         "Flora and fauna of India",
         "Important government and public sector organisations"
       ],
@@ -452,5 +583,32 @@
       "why": "Monthly current affairs and GK, made for competitive exams.",
       "subject": "General Awareness"
     }
-  ]
+  ],
+  "pattern_history": [
+    {
+      "year": 2024,
+      "title": "Separate Graduate and Undergraduate notifications (CEN 05 and 06/2024)",
+      "details": "Under the new annual recruitment calendar, graduate and undergraduate posts were notified separately, each with its own CBT-1 (100 Q, 90 min) and CBT-2 (120 Q, 90 min), with 15 times the vacancies called to CBT-2, then CBAT or typing test where applicable.",
+      "source_url": "https://www.rrbcdg.gov.in/2024-05-ntpcg.php"
+    },
+    {
+      "year": 2022,
+      "title": "Shortlisting for CBT-2 revised to 20 times unique candidates",
+      "details": "After protests over the CEN 01/2019 CBT-1 result (where one person could fill slots in several levels), a high-power committee was set up in January 2022, and the revised result shortlisted 20 times the vacancies as distinct candidates for each level.",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1792744"
+    },
+    {
+      "year": 2019,
+      "title": "Single notice for Levels 2-6 with a common CBT-1 (CEN 01/2019)",
+      "details": "Graduate and 12th-level posts shared one CBT-1 (100 Q: General Awareness 40, Maths 30, Reasoning 30; 90 min). CBT-2 was held level by level (120 Q: 50/35/35; 90 min), with 20 times the vacancies shortlisted.",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1793259"
+    },
+    {
+      "year": 2016,
+      "title": "Two-stage online CBT for about 92 lakh applicants (CEN 03/2015)",
+      "details": "NTPC selection was run as computer-based tests: a first-stage CBT of 100 questions in 90 minutes (held March-May 2016), with about 15 times the vacancies called to a second-stage CBT, then typing or aptitude tests where required.",
+      "source_url": "https://rrbcdg.gov.in/uploads/NOTICE-FOR-CANDIDATES-OF-NTPC-_G_-CEN-03-2015.PDF"
+    }
+  ],
+  "past_papers": []
 }

@@ -116,6 +116,86 @@
         "Course of action",
         "Cause and effect",
         "Critical reasoning"
+      ],
+      "high_priority": [
+        "Seating arrangement: linear and circular",
+        "Puzzles",
+        "Syllogism",
+        "Inequalities and coded inequalities",
+        "Input-output",
+        "Critical reasoning"
+      ],
+      "low_priority": [
+        "Alphanumeric series",
+        "Course of action",
+        "Cause and effect"
+      ],
+      "materials": [
+        {
+          "topic": "Syllogism",
+          "title": "IGNOU BPYC-105 Logic, Unit 13: Nature of Categorical Syllogism",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118187/1/Unit-13.pdf"
+        },
+        {
+          "topic": "Syllogism",
+          "title": "IGNOU BPYC-105 Logic, Unit 14: Methods for Testing Categorical Syllogism: Aristotelian and Venn Diagram",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118190/1/Unit-14.pdf"
+        },
+        {
+          "topic": "Syllogism",
+          "title": "IGNOU BPYC-105 Logic, Unit 12: Immediate Inferences",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118176/1/Unit-12.pdf"
+        },
+        {
+          "topic": "Direction sense",
+          "title": "NCERT Class 6 Social Science (Exploring Society: India and Beyond), Ch 1: Locating Places on the Earth",
+          "url": "https://ncert.nic.in/textbook/pdf/fees101.pdf"
+        },
+        {
+          "topic": "Statement and assumption",
+          "title": "IGNOU BEGE-145 Soft Skills, Block 4 Unit 2: Critical Thinking",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/77174/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Statement and assumption",
+          "title": "IGNOU BEGG-173 Academic Writing & Composition, Unit 11: Argumentation",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76151/3/Unit-11.pdf"
+        },
+        {
+          "topic": "Statement and conclusion",
+          "title": "IGNOU BPYC-105 Logic, Unit 4: Inductive Reasoning and Deductive Reasoning",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118161/1/Unit-4.pdf"
+        },
+        {
+          "topic": "Statement and conclusion",
+          "title": "IGNOU BPYC-105 Logic, Unit 12: Immediate Inferences",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118176/1/Unit-12.pdf"
+        },
+        {
+          "topic": "Course of action",
+          "title": "IGNOU BEGE-145 Soft Skills, Block 4 Unit 3: Decision Making and Problem Solving",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/77175/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Cause and effect",
+          "title": "IGNOU BPYC-105 Logic, Unit 5: Analogical Reasoning and Causal Reasoning",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118162/1/Unit-5.pdf"
+        },
+        {
+          "topic": "Critical reasoning",
+          "title": "IGNOU BEGE-145 Soft Skills, Block 4 Unit 2: Critical Thinking",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/77174/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Critical reasoning",
+          "title": "IGNOU BPYC-105 Logic, Unit 6: Informal Fallacies",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118163/1/Unit-6.pdf"
+        },
+        {
+          "topic": "Critical reasoning",
+          "title": "IGNOU BEGG-173 Academic Writing & Composition, Unit 11: Argumentation",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76151/3/Unit-11.pdf"
+        }
       ]
     },
     {
@@ -142,6 +222,18 @@
         "Probability",
         "Quantity comparison",
         "Data interpretation (basic)"
+      ],
+      "high_priority": [
+        "Simplification and approximation",
+        "Number series",
+        "Quadratic equations",
+        "Quantity comparison",
+        "Data interpretation (basic)"
+      ],
+      "low_priority": [
+        "Pipes and cisterns",
+        "Partnership",
+        "Permutation and combination"
       ],
       "materials": [
         {
@@ -230,6 +322,14 @@
         "Arithmetic word problems",
         "Statistics: mean, median, mode"
       ],
+      "high_priority": [
+        "Tabular DI",
+        "Line graph DI",
+        "Data sufficiency"
+      ],
+      "low_priority": [
+        "Statistics: mean, median, mode"
+      ],
       "materials": [
         {
           "topic": "Tabular DI",
@@ -279,6 +379,128 @@
         "Sentence rearrangement",
         "Word swap",
         "Inference and paragraph completion"
+      ],
+      "high_priority": [
+        "Reading comprehension",
+        "Cloze test",
+        "Error spotting",
+        "Fillers: single and double"
+      ],
+      "low_priority": [
+        "Sentence improvement",
+        "Synonyms and antonyms"
+      ],
+      "materials": [
+        {
+          "topic": "Reading comprehension",
+          "title": "IGNOU BEGLA-138, Block 1 Unit 3: Learning Reading Comprehension Strategies",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/69573/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Reading comprehension",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 1: The Reading Skill",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61335/3/Unit-1.pdf"
+        },
+        {
+          "topic": "Reading comprehension",
+          "title": "IGNOU EEG-04, Unit 21: Reading Comprehension-I",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/12799/1/Unit-21.pdf"
+        },
+        {
+          "topic": "Cloze test",
+          "title": "IGNOU EEG-04, Unit 23: Reading Comprehension-III (23.5 Text-IV: cloze passage)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/12790/1/Unit-23.pdf"
+        },
+        {
+          "topic": "Error spotting",
+          "title": "IGNOU BEGS-186, Unit 13: Drafting Business Reports (13.4 Grammar: Spotting the Errors)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/81833/1/Unit-13.pdf"
+        },
+        {
+          "topic": "Error spotting",
+          "title": "IGNOU BCOA-001, Part 1 Unit 2: Putting Grammar to Use (2.2 Mastering Subject-Verb Agreement)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/14850/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Error spotting",
+          "title": "IGNOU BSSI-011, Block 7 Unit 1: Responding to Advertisements (1.6 Grammar: word order, correction of errors)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/74098/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Sentence improvement",
+          "title": "IGNOU BEGS-183, Block 1 Unit 3: Improving Grammar and Punctuation Skills",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67254/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Para jumbles",
+          "title": "IGNOU FEG-02, Unit 1: Writing Paragraphs-1 (1.4 Coherence; sentence-ordering exercise)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10775/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Para jumbles",
+          "title": "IGNOU BEGS-183, Block 2 Unit 2: Developing Different Types of Paragraphs (2.2.1 Coherence, 2.2.2 Cohesion; re-ordering exercises)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67258/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Fillers: single and double",
+          "title": "NPTEL (IIT Madras) course: English Language for Competitive Exams (see its Text Completion lessons)",
+          "url": "https://nptel.ac.in/courses/109106116"
+        },
+        {
+          "topic": "Vocabulary and word usage",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 2: Vocabulary Development",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61336/3/Unit-2.pdf"
+        },
+        {
+          "topic": "Vocabulary and word usage",
+          "title": "IGNOU BCOLA-138, Unit 16: Words Often Confused",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/72763/1/Unit-16.pdf"
+        },
+        {
+          "topic": "Vocabulary and word usage",
+          "title": "IGNOU BEGE-101, Unit 5: Overlap of Meaning-1",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26619/1/Unit-5.pdf"
+        },
+        {
+          "topic": "Synonyms and antonyms",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 2: Vocabulary Development (2.4: synonyms and antonyms)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61336/3/Unit-2.pdf"
+        },
+        {
+          "topic": "Synonyms and antonyms",
+          "title": "IGNOU BEGE-101, Unit 5: Overlap of Meaning-1",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26619/1/Unit-5.pdf"
+        },
+        {
+          "topic": "Phrase replacement",
+          "title": "NPTEL (IIT Madras) course: English Language for Competitive Exams (see its Sentence Correction lessons)",
+          "url": "https://nptel.ac.in/courses/109106116"
+        },
+        {
+          "topic": "Sentence rearrangement",
+          "title": "IGNOU BEGG-173, Unit 9: Expository Writing (9.7 Language Focus: Changing the Order of Sentences)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76148/3/Unit-9.pdf"
+        },
+        {
+          "topic": "Sentence rearrangement",
+          "title": "IGNOU BEGE-102, Unit 21: What is a Sentence? (21.3 Order; rearranging word groups)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26718/1/Unit-21.pdf"
+        },
+        {
+          "topic": "Sentence rearrangement",
+          "title": "IGNOU FEG-02, Unit 1: Writing Paragraphs-1 (1.4 Coherence; sentence-ordering exercise)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10775/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Inference and paragraph completion",
+          "title": "IGNOU BEGLA-138, Block 1 Unit 3: Learning Reading Comprehension Strategies (3.3: inferential comprehension)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/69573/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Inference and paragraph completion",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 1: The Reading Skill (1.6 Levels of Meaning)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61335/3/Unit-1.pdf"
+        }
       ]
     },
     {
@@ -299,6 +521,15 @@
         "Static GK",
         "International organisations",
         "Awards, sports and appointments"
+      ],
+      "high_priority": [
+        "Current affairs (last 6 months)",
+        "Banking awareness: history, types, terms",
+        "RBI: functions and monetary policy",
+        "RBI circulars and regulations"
+      ],
+      "low_priority": [
+        "Static GK"
       ],
       "materials": [
         {
@@ -347,6 +578,40 @@
         "Essay practice: economic and social issues",
         "Essay practice: banking and technology trends",
         "Typing practice in English"
+      ],
+      "high_priority": [],
+      "low_priority": [],
+      "materials": [
+        {
+          "topic": "Essay writing",
+          "title": "IGNOU BEGS-183, Block 2 Unit 3: Writing a Composition",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67259/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Essay writing",
+          "title": "IGNOU BEGG-173, Unit 7: Developing a Composition",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76139/1/Unit-7.pdf"
+        },
+        {
+          "topic": "Reading comprehension: written answers",
+          "title": "IGNOU BEGLA-138, Block 1 Unit 3: Learning Reading Comprehension Strategies",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/69573/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Reading comprehension: written answers",
+          "title": "IGNOU EEG-04, Unit 21: Reading Comprehension-I",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/12799/1/Unit-21.pdf"
+        },
+        {
+          "topic": "Essay practice: economic and social issues",
+          "title": "IGNOU FEG-02, Unit 7: Argumentative Composition-1",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10783/1/Unit-7.pdf"
+        },
+        {
+          "topic": "Essay practice: economic and social issues",
+          "title": "IGNOU BEGG-173, Unit 11: Argumentation",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76151/3/Unit-11.pdf"
+        }
       ]
     },
     {
@@ -358,7 +623,9 @@
         "Current banking news",
         "Basic banking terms",
         "Mock interviews"
-      ]
+      ],
+      "high_priority": [],
+      "low_priority": []
     }
   ],
   "version": 1,
@@ -470,5 +737,41 @@
       "why": "Essay and comprehension practice for the descriptive paper.",
       "subject": "Descriptive paper"
     }
-  ]
+  ],
+  "pattern_history": [
+    {
+      "year": 2026,
+      "title": "Mains re-weighted to 170 questions in 160 minutes",
+      "details": "The Main exam now has Reasoning (40 Q, 60 marks, 45 min), General/Banking/Digital Awareness (50 Q, 60 marks, 35 min), English (40 Q, 20 marks, 35 min) and Data Analysis (40 Q, 60 marks, 45 min), still 200 marks, plus the 25-mark essay and comprehension paper.",
+      "source_url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf"
+    },
+    {
+      "year": 2025,
+      "title": "Computer aptitude dropped; mains and descriptive reshaped",
+      "details": "The Main exam became Reasoning (40 Q, 60 marks), General/Economy/Banking Awareness (35 Q, 50), English (35 Q, 40) and Data Analysis (35 Q, 50): 145 questions, 200 marks, 160 minutes; the descriptive paper changed to an essay plus a comprehension (25 marks, 30 min). In prelims, Quant now carries 30 marks and Reasoning 40.",
+      "source_url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XV_10.7.25.pdf"
+    },
+    {
+      "year": 2025,
+      "title": "Mandatory personality test added before the interview",
+      "details": "Candidates who clear the mains take a non-qualifying self-report personality test whose profile is shown to the interview panel; skipping it bars the interview. Final merit still weights mains and interview 80:20.",
+      "source_url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XV_10.7.25.pdf"
+    },
+    {
+      "year": 2018,
+      "title": "Preliminary exam gets 20-minute sectional timers",
+      "details": "Each of the three prelims sections (English 30 Q, Quant 35 Q, Reasoning 35 Q) was given its own fixed 20 minutes within the 60-minute test, so candidates can no longer move time between sections."
+    },
+    {
+      "year": 2017,
+      "title": "Mains moves to sectional timing and adds a descriptive English test",
+      "details": "The Main exam became 155 questions for 200 marks in 3 hours, split into four separately timed sections (Reasoning & Computer Aptitude, General/Economy/Banking Awareness, English, Data Analysis & Interpretation). A 30-minute descriptive test (letter and essay, 25 marks) was added."
+    },
+    {
+      "year": 2015,
+      "title": "Preliminary and main exams introduced (two-tier online test)",
+      "details": "From CWE PO/MT-V the written test was split into an online Preliminary exam (English, Quant, Reasoning; 100 questions) used only for shortlisting, and a Main exam whose marks count, followed by an interview."
+    }
+  ],
+  "past_papers": []
 }
