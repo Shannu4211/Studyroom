@@ -15,6 +15,7 @@ import ExamLibrary from './pages/ExamLibrary'
 import ForgotPassword from './pages/ForgotPassword'
 import LibraryExam from './pages/LibraryExam'
 import Login from './pages/Login'
+import MockTestExam from './pages/MockTestExam'
 import MockTests from './pages/MockTests'
 import NotFound from './pages/NotFound'
 import Notes from './pages/Notes'
@@ -73,6 +74,7 @@ export default function App() {
               <Route path="resources" element={<Resources />} />
               <Route path="current-affairs" element={<CurrentAffairs />} />
               <Route path="mock-tests" element={<MockTests />} />
+              <Route path="mock-tests/:examId" element={<MockTestExam />} />
               <Route path="pyqs" element={<Pyqs />} />
               <Route path="review" element={<Review />} />
               <Route path="profile" element={<Profile />} />

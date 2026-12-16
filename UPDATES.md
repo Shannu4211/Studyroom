@@ -261,3 +261,16 @@ Automated checks for every update: `pytest -q` in `backend`, `npm test`, `npm ru
 - Some material uses old software versions (NIOS teaches Office 2007); the ideas are the same.
 - Check: open your SSC CGL exam → Computer Knowledge → a topic like "MS Excel" shows **📗 3**; click it and open a PDF.
 
+## 24. Past papers inside Mock Tests and PYQs (official links only)
+Before, the Mock Tests and PYQ pages only let you type data. Now they work from the official papers.
+- **Mock Tests** opens with your exams as cards (official papers, tests logged, last score). Click an exam to see its papers by year: **Open paper ↗**, **Log my score** (form pre-filled, the paper then shows "✓ 112/200"), your trend and list, and "+ Add a test taken elsewhere".
+- **PYQs** has "Previous year papers" on top (pick an exam, open a paper, **Note a question**). "My question notebook" is lighter: the question text is optional if you give the question number; the paper link is attached.
+- Mock tests and PYQs get an optional `paper_url`, checked against the exam library (official papers only, and it must belong to the same exam).
+- Exams without official papers (SSC, RRB, IBPS, SBI) show an honest message with the exam body's official site, and manual logging still works. Private coaching sites (e.g. Adda247) are NOT used: their terms forbid copying.
+- New endpoints: `GET /api/mock-tests/exams`, `GET /api/exams/{id}/papers`.
+
+Check:
+1. Mock Tests shows your exams as cards; click UPSC to see the papers by year.
+2. Click "Log my score" on a paper, save: the paper now shows "✓ score".
+3. PYQs: pick UPSC, "Note a question" on a paper, enter only a question number, save; the card shows "Q45" and "Open paper ↗".
+4. Open an SSC exam: you see the official-site message, not a list of papers.

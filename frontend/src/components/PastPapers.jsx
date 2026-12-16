@@ -1,34 +1,23 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { groupByYear, paperPreset } from '../utils/pastPapers'
+import { attemptLabel, groupByYear } from '../utils/pastPapers'
 
 const SHOW_YEARS = 2 // the older years open with "Show all"
 
-// Official past question papers of one library exam (update #19), grouped by year.
-// "Open paper" opens the official PDF; "Log my score" opens Mock Tests with the form filled in.
-// Props:
-//   examName - the library exam's short name, e.g. "UPSC CSE"
-//   papers   - [{ year, title, url, total_marks, total_questions, ... }], newest first
-//   myExamId - your exam made from this library exam (so the score is linked to it), or null
-export default function PastPapers({ examName, papers, myExamId }) {
-  const navigate = useNavigate()
+// Official past question papers of one exam (updates #19 and #24), grouped by year.
+// "Open paper" opens the official PDF. The other buttons only show when the page gives a function:
+//   onLogScore(paper)  "✍ Log my score": the Mock Tests form, already filled in
+//   onNote(paper)      "📝 Note a question": the PYQ form, with the paper already chosen
+// Papers can carry your own data (from your exam's page): `latest` (your last score), `attempts`, `pyq_count`.
+// Props: papers (newest first), onLogScore?, onNote?
+export default function PastPapers({ papers, onLogScore, onNote }) {
   const [showAll, setShowAll] = useState(false)
   if (!papers?.length) return null
   const years = groupByYear(papers)
   const shown = showAll ? years : years.slice(0, SHOW_YEARS)
 
-  function logScore(paper) {
-    // Router "state" carries the data to the Mock Tests page without putting it in the URL.
-    navigate('/mock-tests', { state: { preset: paperPreset(examName, paper, myExamId) } })
-  }
-
   return (
-    <section>
-      <h2 className="mt-8 text-lg font-semibold">📄 Past question papers</h2>
-      <p className="mt-1 text-sm text-slate-500">
-        Official copies from the exam body. Solve one with a timer, then log your score to track it with your mock tests.
-      </p>
-      <div className="mt-3 space-y-3">
+    <div>
+      <div className="space-y-3">
         {shown.map((group) => (
           <div key={group.year} className="rounded-xl border border-slate-200 bg-white">
             <p className="border-b border-slate-100 px-4 py-2 text-sm font-semibold text-slate-700">{group.year}</p>
@@ -42,13 +31,35 @@ export default function PastPapers({ examName, papers, myExamId }) {
                         {p.total_questions} Q · {p.total_marks} marks{p.duration_min ? ` · ${p.duration_min} min` : ''}
                       </span>
                     )}
+                    {/* Your own data for this paper */}
+                    {(p.latest || p.pyq_count > 0) && (
+                      <span className="mt-0.5 flex flex-wrap gap-2 text-xs">
+                        {p.latest && (
+                          <span title="Your latest score on this paper" className="rounded-full bg-emerald-50 px-2 py-0.5 text-emerald-700">
+                            {attemptLabel(p)}
+                          </span>
+                        )}
+                        {p.pyq_count > 0 && (
+                          <span title="Questions you noted from this paper" className="rounded-full bg-violet-50 px-2 py-0.5 text-violet-700">
+                            📝 {p.pyq_count} noted
+                          </span>
+                        )}
+                      </span>
+                    )}
                   </span>
                   <a href={p.url} target="_blank" rel="noreferrer" className="rounded-lg px-2 py-1 text-xs text-indigo-600 ring-1 ring-indigo-200 hover:bg-indigo-50">
                     Open paper ↗
                   </a>
-                  <button onClick={() => logScore(p)} className="rounded-lg bg-indigo-600 px-2 py-1 text-xs font-medium text-white hover:bg-indigo-700">
-                    ✍ Log my score
-                  </button>
+                  {onNote && (
+                    <button onClick={() => onNote(p)} className="rounded-lg px-2 py-1 text-xs text-violet-700 ring-1 ring-violet-200 hover:bg-violet-50">
+                      📝 Note a question
+                    </button>
+                  )}
+                  {onLogScore && (
+                    <button onClick={() => onLogScore(p)} className="rounded-lg bg-indigo-600 px-2 py-1 text-xs font-medium text-white hover:bg-indigo-700">
+                      {p.latest ? '✍ Log again' : '✍ Log my score'}
+                    </button>
+                  )}
                 </li>
               ))}
             </ul>
@@ -60,6 +71,6 @@ export default function PastPapers({ examName, papers, myExamId }) {
           {showAll ? 'Show fewer years' : `Show all ${years.length} years`}
         </button>
       )}
-    </section>
+    </div>
   )
 }

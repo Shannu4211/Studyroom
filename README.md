@@ -40,7 +40,7 @@ studyroom/
 | POST | `/api/auth/reset-password` | – | `{token, new_password}` → new password; every device is logged out |
 | GET | `/api/export` and `/api/export/mock-tests.csv` | Bearer | Download all your data as JSON / your mock tests as CSV (10 per hour) |
 | GET | `/api/search?q=` | Bearer | Search topics, notes, resources, current affairs, tasks and mock tests (5 per kind) |
-| GET / POST, PATCH / DELETE | `/api/pyqs`, `/api/pyqs/{id}` | Bearer | Previous-year questions: filters `q`, `year`, `status`, `redo`, `subject_id`, `topic_id`; counts by result |
+| GET / POST, PATCH / DELETE | `/api/pyqs`, `/api/pyqs/{id}` | Bearer | Previous-year questions (question text or `question_no` required; optional official `paper_url`): filters `q`, `year`, `status`, `redo`, `subject_id`, `topic_id`; counts by result |
 | GET | `/api/health` | – | Health check (used to keep Render awake, and by the app to wake it up) |
 
 Security in short: passwords are hashed with Argon2; a login lasts 7 days; failed logins are limited (5 per email and 20 per IP address in 15 minutes); sign-ups are limited to 10 per IP address per hour; requests over 1 MB are refused; CORS only allows the website addresses in `CORS_ORIGINS`; in production `/docs` is hidden and a weak `JWT_SECRET` stops the server from starting.
@@ -172,6 +172,8 @@ Two fields on each topic:
 | GET | `/api/mock-tests?exam_id=&skip=&limit=` | Newest test date first, `{items, total}`. Each test includes `score_percent`, `accuracy_percent`, `unattempted`, the exam name and weak subjects. |
 | GET | `/api/mock-tests/summary?exam_id=` | Count, average and best score %, latest test, average accuracy %, the last 20 tests for the trend chart (oldest first) and the most frequent weak subjects |
 | POST | `/api/mock-tests` | `name`, `date`, `total_marks`, `scored_marks`, `attempted`, `correct`, `wrong`, optional `exam_id`, `total_questions`, `time_taken_min`, `weak_subject_ids` (up to 10 of your subjects), `notes` (up to 2,000 chars) |
+| GET | `/api/mock-tests/exams` | Your exams as cards: official paper count, tests logged, last score (nearest exam first) |
+| GET | `/api/exams/{id}/papers` | Official past papers of one of your exams with your attempts and noted-question counts |
 | PATCH / DELETE | `/api/mock-tests/{id}` | Edit (send only what changed) / delete |
 
 - Score % = scored ÷ total marks. Accuracy % = correct ÷ attempted (empty when nothing was attempted). Both are calculated when you ask, never stored.

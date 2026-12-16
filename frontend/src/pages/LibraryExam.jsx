@@ -9,6 +9,7 @@ import PatternHistory from '../components/PatternHistory'
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews'
 import { useFetch } from '../hooks/useFetch'
 import { formatDay } from '../utils/dates'
+import { paperPreset } from '../utils/pastPapers'
 import { priorityInfo, suggestedPriority } from '../utils/priority'
 
 // Page: one exam from the library. Its pattern, its full syllabus, and "Add to my exams".
@@ -17,6 +18,7 @@ export default function LibraryExam() {
   // useCallback keeps the same function while the id stays the same, so useFetch loads only once.
   const fetcher = useCallback(() => catalogApi.get(catalogId), [catalogId])
   const { data: exam, loading, error, reload } = useFetch(fetcher)
+  const navigate = useNavigate()
 
   const backLink = (
     <Link to="/syllabus/library" className="text-sm text-indigo-600 hover:underline">
@@ -77,7 +79,31 @@ export default function LibraryExam() {
       </div>
 
       <PatternHistory changes={exam.pattern_history} />
-      <PastPapers examName={exam.short_name} papers={exam.past_papers} myExamId={exam.added_exam_id} />
+      {exam.past_papers.length > 0 && (
+        <section>
+          <h2 className="mt-8 text-lg font-semibold">📄 Past question papers</h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Official copies from the exam body.{' '}
+            {exam.added_exam_id
+              ? 'Solve one, then log your score.'
+              : 'Add this exam to your exams to log your scores and see them on each paper.'}
+          </p>
+          <div className="mt-3">
+            <PastPapers
+              papers={exam.past_papers}
+              // "Log my score" opens the form on this exam's Mock Tests page, filled in.
+              onLogScore={
+                exam.added_exam_id
+                  ? (paper) =>
+                      navigate(`/mock-tests/${exam.added_exam_id}`, {
+                        state: { preset: paperPreset(exam.short_name, paper, exam.added_exam_id) },
+                      })
+                  : undefined
+              }
+            />
+          </div>
+        </section>
+      )}
 
       <h2 className="mt-8 text-lg font-semibold">Syllabus</h2>
       <p className="mt-1 text-sm text-slate-500">

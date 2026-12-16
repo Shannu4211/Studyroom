@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { catalogApi } from '../api/catalog'
 import { readinessApi } from '../api/readiness'
 import { errorMessage } from '../api/client'
@@ -10,18 +10,20 @@ import ConfirmDialog from '../components/ConfirmDialog'
 import ImportPanel from '../components/ImportPanel'
 import ProgressBar from '../components/ProgressBar'
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews'
-import PastPapers from '../components/PastPapers'
+import ExamPapers from '../components/ExamPapers'
 import PatternHistory from '../components/PatternHistory'
 import LibraryUpdatePanel from '../components/LibraryUpdatePanel'
 import { ReadinessBreakdown } from '../components/Readiness'
 import SubjectCard from '../components/SubjectCard'
 import { useFetch } from '../hooks/useFetch'
 import { daysLeftText, formatDay, todayISO } from '../utils/dates'
+import { paperPreset, pyqPreset } from '../utils/pastPapers'
 import { moveItem } from '../utils/subjects'
 
 // Page: one exam with its subjects (each subject opens to show its topics).
 export default function ExamDetail() {
   const { examId } = useParams() // the :examId part of the URL
+  const navigate = useNavigate()
 
   // There is no "get one exam" endpoint (a user has at most 20 exams), so we load the list and pick one.
   const examFetcher = useCallback(() => syllabusApi.listExams().then((list) => list.find((e) => e.id === examId) ?? null), [examId])
@@ -251,13 +253,23 @@ export default function ExamDetail() {
           ))}
       </div>
 
-      {/* Library exams: past papers (log a score straight into this exam) and how the pattern changed. */}
-      {library.data && (
-        <>
-          <PastPapers examName={library.data.short_name} papers={library.data.past_papers} myExamId={examId} />
-          <PatternHistory changes={library.data.pattern_history} />
-        </>
+      {/* Library exams: official past papers (with your scores on them) and how the pattern changed. */}
+      {library.data?.past_papers.length > 0 && (
+        <section>
+          <h2 className="mt-8 text-lg font-semibold">📄 Past question papers</h2>
+          <p className="mt-1 text-sm text-slate-500">Official copies from the exam body. Solve one, then log your score, or note questions from it.</p>
+          <div className="mt-3">
+            <ExamPapers
+              examId={examId}
+              onLogScore={(paper) =>
+                navigate(`/mock-tests/${examId}`, { state: { preset: paperPreset(library.data.short_name, paper, examId) } })
+              }
+              onNote={(paper) => navigate('/pyqs', { state: { preset: pyqPreset(paper) } })}
+            />
+          </div>
+        </section>
       )}
+      {library.data && <PatternHistory changes={library.data.pattern_history} />}
 
       {/* Only exams added from the exam library have recommended books. */}
       {catalog_id && <ExamBooks catalogId={catalog_id} library={library} subjects={subjects.data} />}
