@@ -111,6 +111,53 @@
         "Input-output",
         "Data sufficiency",
         "Critical reasoning: assumption, inference, argument"
+      ],
+      "high_priority": [
+        "Puzzles",
+        "Seating arrangement",
+        "Input-output",
+        "Critical reasoning: assumption, inference, argument"
+      ],
+      "low_priority": [
+        "Order and ranking",
+        "Alphanumeric series"
+      ],
+      "materials": [
+        {
+          "topic": "Syllogism",
+          "title": "IGNOU BPYC-105 Logic, Unit 13: Nature of Categorical Syllogism",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118187/1/Unit-13.pdf"
+        },
+        {
+          "topic": "Syllogism",
+          "title": "IGNOU BPYC-105 Logic, Unit 14: Methods for Testing Categorical Syllogism: Aristotelian and Venn Diagram",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118190/1/Unit-14.pdf"
+        },
+        {
+          "topic": "Syllogism",
+          "title": "IGNOU BPYC-105 Logic, Unit 12: Immediate Inferences",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118176/1/Unit-12.pdf"
+        },
+        {
+          "topic": "Direction sense",
+          "title": "NCERT Class 6 Social Science (Exploring Society: India and Beyond), Ch 1: Locating Places on the Earth",
+          "url": "https://ncert.nic.in/textbook/pdf/fees101.pdf"
+        },
+        {
+          "topic": "Critical reasoning: assumption, inference, argument",
+          "title": "IGNOU BEGE-145 Soft Skills, Block 4 Unit 2: Critical Thinking",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/77174/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Critical reasoning: assumption, inference, argument",
+          "title": "IGNOU BPYC-105 Logic, Unit 6: Informal Fallacies",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/118163/1/Unit-6.pdf"
+        },
+        {
+          "topic": "Critical reasoning: assumption, inference, argument",
+          "title": "IGNOU BEGG-173 Academic Writing & Composition, Unit 11: Argumentation",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76151/3/Unit-11.pdf"
+        }
       ]
     },
     {
@@ -125,6 +172,125 @@
         "DBMS basics",
         "Cyber security",
         "Computer abbreviations and shortcuts"
+      ],
+      "high_priority": [],
+      "low_priority": [],
+      "materials": [
+        {
+          "topic": "Computer fundamentals",
+          "title": "NIOS Computer Science (Senior Secondary), Lesson 1: Computer Fundamentals",
+          "url": "https://nios.ac.in/media/documents/330srsec/online_course_material_330/Theory/Lesson_01.pdf"
+        },
+        {
+          "topic": "Computer fundamentals",
+          "title": "NCERT Computer Science Class 11, Ch 1: Computer System",
+          "url": "https://ncert.nic.in/textbook/pdf/kecs101.pdf"
+        },
+        {
+          "topic": "Computer fundamentals",
+          "title": "IGNOU BCS-011 Computer Basics and PC Software (Block 1), Unit 1: Computer their Origin and Applications",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10950/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Hardware and software",
+          "title": "NIOS Computer Science (Senior Secondary), Lesson 3: Computer Software",
+          "url": "https://nios.ac.in/media/documents/330srsec/online_course_material_330/Theory/Lesson_03.pdf"
+        },
+        {
+          "topic": "Hardware and software",
+          "title": "NIOS Data Entry Operations (Secondary), Lesson 1: Basics of Computer",
+          "url": "https://nios.ac.in/media/documents/sec229new/Lesson1.pdf"
+        },
+        {
+          "topic": "Hardware and software",
+          "title": "IGNOU BCS-011 Computer Basics and PC Software (Block 1), Unit 5: My Personal Computer",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10959/1/Unit-5.pdf"
+        },
+        {
+          "topic": "Operating systems",
+          "title": "NIOS Computer Science (Senior Secondary), Lesson 4: Operating Systems",
+          "url": "https://nios.ac.in/media/documents/330srsec/online_course_material_330/Theory/Lesson_04.pdf"
+        },
+        {
+          "topic": "Operating systems",
+          "title": "IGNOU BCS-011 Computer Basics and PC Software (Block 2), Unit 2: Operating System",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10964/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Operating systems",
+          "title": "NIOS Data Entry Operations (Secondary), Lesson 2: Operating System",
+          "url": "https://nios.ac.in/media/documents/sec229new/Lesson2.pdf"
+        },
+        {
+          "topic": "MS Office",
+          "title": "IGNOU BCS-011 Computer Basics and PC Software (Block 2), Unit 4: Computer Applications",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10967/1/Unit-4.pdf"
+        },
+        {
+          "topic": "MS Office",
+          "title": "NIOS Data Entry Operations (Secondary), Lesson 3: Basics of Word Processing",
+          "url": "https://nios.ac.in/media/documents/sec229new/Lesson3.pdf"
+        },
+        {
+          "topic": "MS Office",
+          "title": "NIOS Data Entry Operations (Secondary), Lesson 9: Creating Presentation",
+          "url": "https://nios.ac.in/media/documents/sec229new/Lesson9.pdf"
+        },
+        {
+          "topic": "Internet and networking",
+          "title": "NCERT Informatics Practices Class 12, Ch 5: Internet and Web",
+          "url": "https://ncert.nic.in/textbook/pdf/leip105.pdf"
+        },
+        {
+          "topic": "Internet and networking",
+          "title": "IGNOU BCS-011 Computer Basics and PC Software (Block 3), Unit 1: Networking and Internet",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10968/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Internet and networking",
+          "title": "NIOS Computer Science (Senior Secondary), Lesson 6: Communications on Internet",
+          "url": "https://nios.ac.in/media/documents/330srsec/online_course_material_330/Theory/Lesson_06.pdf"
+        },
+        {
+          "topic": "DBMS basics",
+          "title": "NIOS Computer Science (Senior Secondary), Lesson 23: Database Management Systems",
+          "url": "https://nios.ac.in/media/documents/330srsec/online_course_material_330/Theory/Lesson_23.pdf"
+        },
+        {
+          "topic": "DBMS basics",
+          "title": "NCERT Computer Science Class 12, Ch 8: Database Concepts",
+          "url": "https://ncert.nic.in/textbook/pdf/lecs108.pdf"
+        },
+        {
+          "topic": "DBMS basics",
+          "title": "IGNOU BCS-092 Introduction to Databases, Unit 1: Introduction to Database Systems",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/72603/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Cyber security",
+          "title": "NCERT Computer Science Class 12, Ch 12: Security Aspects",
+          "url": "https://ncert.nic.in/textbook/pdf/lecs112.pdf"
+        },
+        {
+          "topic": "Cyber security",
+          "title": "IGNOU Introduction to Cyber Security (SWAYAM e-content), Cyber Crime module: Malware and its types",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/59253/1/Malware%20and%20its%20types.pdf"
+        },
+        {
+          "topic": "Cyber security",
+          "title": "CBSE Cyber Safety Handbook for Students (2020): see Ch 8, Digital Security (one large PDF, about 35 MB)",
+          "url": "https://cbseacademic.nic.in/web_material/Manuals/Cyber_Safety_Manual.pdf"
+        },
+        {
+          "topic": "Computer abbreviations and shortcuts",
+          "title": "NIOS Data Entry Operations (Secondary), Lesson 3: Basics of Word Processing",
+          "url": "https://nios.ac.in/media/documents/sec229new/Lesson3.pdf"
+        },
+        {
+          "topic": "Computer abbreviations and shortcuts",
+          "title": "IGNOU BCSL-013 Computer Basics and PC Software Lab, Unit 1: Operating System",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/11013/1/Unit-1.pdf"
+        }
       ]
     },
     {
@@ -148,6 +314,16 @@
         "Permutation, combination and probability",
         "Data sufficiency",
         "Data interpretation (basic)"
+      ],
+      "high_priority": [
+        "Number series",
+        "Percentage",
+        "Profit and loss",
+        "Data interpretation (basic)"
+      ],
+      "low_priority": [
+        "Mensuration",
+        "Data sufficiency"
       ],
       "materials": [
         {
@@ -231,6 +407,14 @@
         "Arithmetic word problems",
         "Quantity comparison"
       ],
+      "high_priority": [
+        "Tabular DI",
+        "Bar, line and pie chart DI",
+        "Caselet DI"
+      ],
+      "low_priority": [
+        "Permutation and combination"
+      ],
       "materials": [
         {
           "topic": "Tabular DI",
@@ -273,6 +457,111 @@
         "Phrase replacement",
         "Sentence connectors",
         "Paragraph completion"
+      ],
+      "high_priority": [
+        "Reading comprehension",
+        "Cloze test",
+        "Fillers"
+      ],
+      "low_priority": [
+        "Paragraph completion"
+      ],
+      "materials": [
+        {
+          "topic": "Reading comprehension",
+          "title": "IGNOU BEGLA-138, Block 1 Unit 3: Learning Reading Comprehension Strategies",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/69573/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Reading comprehension",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 1: The Reading Skill",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61335/3/Unit-1.pdf"
+        },
+        {
+          "topic": "Reading comprehension",
+          "title": "IGNOU EEG-04, Unit 21: Reading Comprehension-I",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/12799/1/Unit-21.pdf"
+        },
+        {
+          "topic": "Cloze test",
+          "title": "IGNOU EEG-04, Unit 23: Reading Comprehension-III (23.5 Text-IV: cloze passage)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/12790/1/Unit-23.pdf"
+        },
+        {
+          "topic": "Error detection",
+          "title": "IGNOU BEGS-186, Unit 13: Drafting Business Reports (13.4 Grammar: Spotting the Errors)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/81833/1/Unit-13.pdf"
+        },
+        {
+          "topic": "Error detection",
+          "title": "IGNOU BCOA-001, Part 1 Unit 2: Putting Grammar to Use (2.2 Mastering Subject-Verb Agreement)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/14850/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Error detection",
+          "title": "IGNOU BSSI-011, Block 7 Unit 1: Responding to Advertisements (1.6 Grammar: word order, correction of errors)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/74098/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Sentence improvement",
+          "title": "IGNOU BEGS-183, Block 1 Unit 3: Improving Grammar and Punctuation Skills",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67254/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Para jumbles",
+          "title": "IGNOU FEG-02, Unit 1: Writing Paragraphs-1 (1.4 Coherence; sentence-ordering exercise)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10775/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Para jumbles",
+          "title": "IGNOU BEGS-183, Block 2 Unit 2: Developing Different Types of Paragraphs (2.2.1 Coherence, 2.2.2 Cohesion; re-ordering exercises)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67258/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Fillers",
+          "title": "NPTEL (IIT Madras) course: English Language for Competitive Exams (see its Text Completion lessons)",
+          "url": "https://nptel.ac.in/courses/109106116"
+        },
+        {
+          "topic": "Vocabulary and word usage",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 2: Vocabulary Development",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61336/3/Unit-2.pdf"
+        },
+        {
+          "topic": "Vocabulary and word usage",
+          "title": "IGNOU BCOLA-138, Unit 16: Words Often Confused",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/72763/1/Unit-16.pdf"
+        },
+        {
+          "topic": "Vocabulary and word usage",
+          "title": "IGNOU BEGE-101, Unit 5: Overlap of Meaning-1",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26619/1/Unit-5.pdf"
+        },
+        {
+          "topic": "Phrase replacement",
+          "title": "NPTEL (IIT Madras) course: English Language for Competitive Exams (see its Sentence Correction lessons)",
+          "url": "https://nptel.ac.in/courses/109106116"
+        },
+        {
+          "topic": "Sentence connectors",
+          "title": "IGNOU BEGLA-137, Unit 12: Structure Words in Discourse-2 (linkers: additive, adversative, causal, temporal)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/66762/3/Unit-12.pdf"
+        },
+        {
+          "topic": "Sentence connectors",
+          "title": "IGNOU BEGLA-136, Unit 11: Essentials of Customer Service (11.8 Grammar: Linkers)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/56605/1/B-3U-11.pdf"
+        },
+        {
+          "topic": "Sentence connectors",
+          "title": "IGNOU BEGG-173, Unit 12: Persuasive Writing (12.4 Grammar: Learn to Use Connectors II)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76152/3/Unit-12.pdf"
+        },
+        {
+          "topic": "Paragraph completion",
+          "title": "IGNOU FEG-02, Unit 1: Writing Paragraphs-1 (topic sentence and coherence)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10775/1/Unit-1.pdf"
+        }
       ]
     },
     {
@@ -288,6 +577,14 @@
         "Government schemes",
         "Financial regulators and institutions",
         "Digital payments",
+        "Static GK"
+      ],
+      "high_priority": [
+        "Current affairs",
+        "Banking awareness",
+        "RBI and monetary policy"
+      ],
+      "low_priority": [
         "Static GK"
       ],
       "materials": [
@@ -331,6 +628,55 @@
         "Situation analysis",
         "Report writing",
         "Precis writing"
+      ],
+      "high_priority": [],
+      "low_priority": [],
+      "materials": [
+        {
+          "topic": "Email writing",
+          "title": "NIOS Senior Secondary English (302), Lesson 28B: Writing E-mails",
+          "url": "https://www.nios.ac.in/media/documents/srsec302new/302EL28B.pdf"
+        },
+        {
+          "topic": "Email writing",
+          "title": "IGNOU BEGLA-136, Unit 16: Writing Business E-mails",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/56612/1/B-4U-16.pdf"
+        },
+        {
+          "topic": "Email writing",
+          "title": "IGNOU MNM-027, Block 1 Unit 2: Email and Telephone Etiquettes",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/108123/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Report writing",
+          "title": "NIOS Senior Secondary English (302), Lesson 29B: Writing Reports",
+          "url": "https://www.nios.ac.in/media/documents/srsec302new/302EL29B.pdf"
+        },
+        {
+          "topic": "Report writing",
+          "title": "IGNOU BEGG-173, Unit 13: Writing Reports",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76155/1/Unit-13.pdf"
+        },
+        {
+          "topic": "Report writing",
+          "title": "IGNOU BCOLA-138, Unit 12: Process of Writing a Report",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/72757/1/Unit-12.pdf"
+        },
+        {
+          "topic": "Precis writing",
+          "title": "IGNOU BCOLA-138, Unit 13: Precis Writing",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/72758/1/Unit-13.pdf"
+        },
+        {
+          "topic": "Precis writing",
+          "title": "IGNOU FEG-02, Unit 11: Writing Summaries-1",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10790/1/Unit-11.pdf"
+        },
+        {
+          "topic": "Precis writing",
+          "title": "IGNOU BEGS-183, Block 3 Unit 4: Making Effective Summaries",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67266/1/Unit-4.pdf"
+        }
       ]
     },
     {
@@ -341,7 +687,9 @@
         "Interview: about yourself and why SBI",
         "Current banking news",
         "Mock interviews"
-      ]
+      ],
+      "high_priority": [],
+      "low_priority": []
     }
   ],
   "version": 1,
@@ -460,5 +808,43 @@
       "why": "Computer basics, MS Office, internet and security in objective form.",
       "subject": "Computer Aptitude"
     }
-  ]
+  ],
+  "pattern_history": [
+    {
+      "year": 2026,
+      "title": "Descriptive paper reduced to 30 marks",
+      "details": "The descriptive paper now has three questions for 30 marks in 30 minutes (an email, a situation analysis, and a report or precis, each with a choice of two), so the Main exam totals 230 marks.",
+      "source_url": "https://sbi.bank.in/csfile/18062026_1_Detailed_Adv.2026.pdf"
+    },
+    {
+      "year": 2024,
+      "title": "New prelims split, 170-question mains, business-writing descriptive",
+      "details": "Prelims became English 40 Q, Quant 30 Q and Reasoning 30 Q (20 min each). Mains became 170 questions for 200 marks (General Awareness 60 Q; English 40 Q for 20 marks), the descriptive paper switched to emails, reports, situation analysis and precis (50 marks, 30 min), and every mains section now has a minimum qualifying score.",
+      "source_url": "https://sbi.bank.in/documents/77530/43947057/261220241932-1_Detailed_Adv.2024_27.12.2024.pdf/dfe093da-d25c-8cc5-67df-cf29f3f61645"
+    },
+    {
+      "year": 2023,
+      "title": "Mains section marks rebalanced",
+      "details": "Still 155 questions and 200 marks in 3 hours, but Reasoning & Computer Aptitude became 40 Q for 50 marks, Data Analysis 30 Q for 50 marks, and General/Economy/Banking Awareness 50 Q for 60 marks.",
+      "source_url": "https://sbi.bank.in/documents/77530/36548767/060923-1_detailed+Advt.+English+PO+23-24_07.09.2023.pdf"
+    },
+    {
+      "year": 2022,
+      "title": "Psychometric test added to Phase III",
+      "details": "Candidates shortlisted for Phase III take a psychometric test for personality profiling, whose findings are given to the interview panel; Group Exercise (20 marks) and Interview (30 marks) still carry the marks.",
+      "source_url": "https://sbi.bank.in/documents/77530/25386736/210922-Advt_English+PO+22-23_21.09.2022.pdf/"
+    },
+    {
+      "year": 2016,
+      "title": "Mains switches to four sectionally timed tests",
+      "details": "The objective Main exam became 155 questions for 200 marks in 3 hours, with separate time limits for Reasoning & Computer Aptitude, Data Analysis, General/Economy/Banking Awareness and English. The descriptive test (letter and essay, 50 marks) was cut to 30 minutes."
+    },
+    {
+      "year": 2015,
+      "title": "Preliminary exam introduced; three-phase selection",
+      "details": "SBI added an online Preliminary exam (100 marks, 1 hour) for shortlisting only. The Main exam had 200 objective marks in 2 hours plus a 50-mark, 1-hour descriptive English test, followed by Group Discussion (20) and Interview (30); the written and GD/interview scores are scaled 75:25.",
+      "source_url": "https://sbi.bank.in/documents/77530/89217/revised-crpd-sbipo-rectruitment-english+advertisement.pdf"
+    }
+  ],
+  "past_papers": []
 }

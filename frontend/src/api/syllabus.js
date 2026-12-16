@@ -17,6 +17,11 @@ export const syllabusApi = {
   duplicateExam: (id, name) => post(`/api/exams/${id}/duplicate`, name ? { name } : {}),
   // The exam's subjects and topics as text ("# Subject" lines + one topic per line).
   outline: (id) => get(`/api/exams/${id}/outline`),
+  // Library exams (update #22): what changed in the official syllabus since you added it,
+  // and apply the picked changes: { add: [{subject, topic}], rename: [{subject, old}], remove: [{subject, topic}] }.
+  // Sending nothing just dismisses the notice.
+  libraryUpdate: (id) => get(`/api/exams/${id}/library-update`),
+  applyLibraryUpdate: (id, picks) => post(`/api/exams/${id}/library-update`, picks),
   // Add subjects/topics from text. preview = true only counts, changes nothing.
   importText: (id, text, preview = false) => post(`/api/exams/${id}/import`, { text, preview }),
 

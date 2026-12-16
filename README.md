@@ -40,7 +40,7 @@ studyroom/
 | POST | `/api/auth/reset-password` | – | `{token, new_password}` → new password; every device is logged out |
 | GET | `/api/export` and `/api/export/mock-tests.csv` | Bearer | Download all your data as JSON / your mock tests as CSV (10 per hour) |
 | GET | `/api/search?q=` | Bearer | Search topics, notes, resources, current affairs, tasks and mock tests (5 per kind) |
-| GET / POST, PATCH / DELETE | `/api/pyqs`, `/api/pyqs/{id}` | Bearer | Previous-year questions: filters `q`, `year`, `status`, `redo`, `subject_id`, `topic_id`; counts by result |
+| GET / POST, PATCH / DELETE | `/api/pyqs`, `/api/pyqs/{id}` | Bearer | Previous-year questions (question text or `question_no` required; optional official `paper_url`): filters `q`, `year`, `status`, `redo`, `subject_id`, `topic_id`; counts by result |
 | GET | `/api/health` | – | Health check (used to keep Render awake, and by the app to wake it up) |
 
 Security in short: passwords are hashed with Argon2; a login lasts 7 days; failed logins are limited (5 per email and 20 per IP address in 15 minutes); sign-ups are limited to 10 per IP address per hour; requests over 1 MB are refused; CORS only allows the website addresses in `CORS_ORIGINS`; in production `/docs` is hidden and a weak `JWT_SECRET` stops the server from starting.
@@ -55,20 +55,27 @@ Security in short: passwords are hashed with Argon2; a login lasts 7 days; faile
 | GET | `/api/exams/{id}/outline` | The syllabus as text: `# Subject` lines, one topic per line |
 | POST | `/api/exams/{id}/import` | `{text, preview}`: add subjects and topics from that text; existing ones are reused / skipped |
 | GET | `/api/catalog/exams` | Exam library: ready-made syllabi (UPSC, SSC, Banking, Railways, Defence). `added_exam_id` = your exam made from it |
-| GET | `/api/catalog/exams/{catalog_id}` | One library exam: pattern (stages, papers, marks, negative marking), official links, full syllabus with free official study `materials` per topic, recommended `books` (level, subject, free official `url` if any, `saved`) |
+| GET | `/api/catalog/exams/{catalog_id}` | One library exam: pattern (stages, papers, marks, negative marking), official links, full syllabus with free official study `materials` per topic (NCERT, NIOS, IGNOU eGyanKosh, NPTEL, CBSE only), recommended `books` (level, subject, free official `url` if any, `saved`), `pattern_history` (newest first) and official `past_papers` (with `total_marks` / `total_questions` / `duration_min` from the pattern) |
 | POST | `/api/catalog/exams/{catalog_id}/books/save` | `{title, subject_id?}`: save a recommended book to Resources, **at most once per user** (unique index on `user_id + book_key`); again → `created: false` and only the exam tag is added |
 | POST | `/api/catalog/exams/{catalog_id}/add` | `{name?, exam_date?}`: copy it into your exams (all topics "not started"). Counts toward the 20-exam limit |
+| GET / POST | `/api/exams/{id}/library-update` | For an exam added from the library: what changed in the official syllabus since you added it (`notes`, `added`, `removed`, `renamed`, only what affects your copy) / apply the picked changes `{add, rename, remove}` (empty = dismiss). Either way your copy is then up to date. Exams also return `catalog_version` and `update_available` |
 | GET / POST | `/api/exams/{id}/subjects` | List subjects (with progress) / create one |
 | PATCH / DELETE | `/api/subjects/{id}` | Rename / delete the subject **and its topics** |
 | POST | `/api/exams/{id}/subjects/reorder` and `/api/subjects/{id}/topics/reorder` | `{ids}`: every item in the new order (anything missing or extra is refused) |
 | GET / POST | `/api/subjects/{id}/topics` | List topics / create one |
-| PATCH / DELETE | `/api/topics/{id}` | Change `name` or `status` (`not_started`, `in_progress`, `done`) / delete |
+| PATCH / DELETE | `/api/topics/{id}` | Change `name`, `status` (`not_started`, `in_progress`, `done`) or `priority` (`high`, `medium`, `low`) / delete |
 
 - Progress = done topics ÷ total topics (only `done` counts). It is calculated on every request, not stored.
 - Limits (to stay inside the free 512 MB): 20 exams per user, 50 subjects per exam, 500 topics per subject.
 - The exam library lives in `backend/app/catalog/<id>.json` (one file per exam, shipped with the code, not in MongoDB).
   The server checks every file at start-up and refuses to start if one is broken. To update a syllabus: edit the file,
-  raise `version` by 1, set `last_verified` to today, run `pytest -q`.
+  raise `version` by 1, set `last_verified` to today, add a `changelog` entry for the new version (`version`, `date`,
+  `summary`, and the topics `added`, `removed` and `renamed` as `{subject, topic}` / `{subject, old, new}`), run `pytest -q`.
+  Use `renamed` for a renamed topic, so users keep their progress. Users who added the exam earlier then see the changes.
+- Topic priority: each topic returns `priority` (your own choice, else the library's suggestion, else `null`),
+  `priority_suggested` (true = only a suggestion) and `pyq_count` (your PYQs linked to it). Suggestions come from
+  `high_priority` / `low_priority` lists per subject in the library files (other topics = Medium); they're worked out
+  when topics are read, never stored, so older library copies get them too.
 - `GET /api/subjects` lists all your subjects (with the exam name). The Notes page uses it for dropdowns.
 
 **Notes (Phase 3)**: all need a Bearer token, and each user only sees their own notes.
@@ -96,7 +103,8 @@ Dates are `YYYY-MM-DD`. **The browser sends "today"** (the server runs on UTC, w
 | PATCH | `/api/tasks/{id}` | Change `title`, `date`, `done`, `priority` or `topic_id` (`null` unlinks the topic) |
 | DELETE | `/api/tasks/{id}` | Delete a task |
 | POST | `/api/tasks/move-unfinished` | Body `{up_to_date, to_date}`: moves every unfinished task dated on or before `up_to_date` to `to_date`. Today → tomorrow, or overdue → today. |
-| GET | `/api/dashboard?today=` | Everything for the home page in one call: today's tasks, overdue count, exams (with `days_left` and progress), topics due for revision, and study time (`study`: today, this week, streak and the last 7 days, the same numbers as the Stats tab) |
+| GET | `/api/dashboard?today=` | Everything for the home page in one call: today's tasks, overdue count, exams (with `days_left` and progress), topics due for revision, and study time (`study`: today, this week, streak and the last 7 days, the same numbers as the Stats tab), and `next_steps`: up to 5 "what to study next" topics, each with `kind` (`revise`, `weak`, `stalled`, `high`) and a `reason` |
+| GET | `/api/readiness?today=` | Readiness score of every exam (oldest first): `score` 0-100 and its parts `syllabus` (weighted by priority), `revision` (done topics not overdue), `mocks` (average of the latest 5 mock tests for that exam). Parts without data are `null`, listed in `missing`, and left out of the score. The dashboard's `exams` carry it too. |
 
 - Limits: 100 tasks per day, 10,000 tasks per user.
 - Deleting an exam, subject or topic **keeps the tasks** and only removes the topic link.
@@ -164,6 +172,8 @@ Two fields on each topic:
 | GET | `/api/mock-tests?exam_id=&skip=&limit=` | Newest test date first, `{items, total}`. Each test includes `score_percent`, `accuracy_percent`, `unattempted`, the exam name and weak subjects. |
 | GET | `/api/mock-tests/summary?exam_id=` | Count, average and best score %, latest test, average accuracy %, the last 20 tests for the trend chart (oldest first) and the most frequent weak subjects |
 | POST | `/api/mock-tests` | `name`, `date`, `total_marks`, `scored_marks`, `attempted`, `correct`, `wrong`, optional `exam_id`, `total_questions`, `time_taken_min`, `weak_subject_ids` (up to 10 of your subjects), `notes` (up to 2,000 chars) |
+| GET | `/api/mock-tests/exams` | Your exams as cards: official paper count, tests logged, last score (nearest exam first) |
+| GET | `/api/exams/{id}/papers` | Official past papers of one of your exams with your attempts and noted-question counts |
 | PATCH / DELETE | `/api/mock-tests/{id}` | Edit (send only what changed) / delete |
 
 - Score % = scored ÷ total marks. Accuracy % = correct ÷ attempted (empty when nothing was attempted). Both are calculated when you ask, never stored.

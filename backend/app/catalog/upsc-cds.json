@@ -71,6 +71,131 @@
         "Reading comprehension",
         "Idioms and phrases",
         "Selecting words (cloze)"
+      ],
+      "high_priority": [
+        "Spotting errors",
+        "Reading comprehension",
+        "Selecting words (cloze)"
+      ],
+      "low_priority": [
+        "Idioms and phrases"
+      ],
+      "materials": [
+        {
+          "topic": "Spotting errors",
+          "title": "IGNOU BEGS-186, Unit 13: Drafting Business Reports (13.4 Grammar: Spotting the Errors)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/81833/1/Unit-13.pdf"
+        },
+        {
+          "topic": "Spotting errors",
+          "title": "IGNOU BCOA-001, Part 1 Unit 2: Putting Grammar to Use (2.2 Mastering Subject-Verb Agreement)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/14850/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Spotting errors",
+          "title": "IGNOU BSSI-011, Block 7 Unit 1: Responding to Advertisements (1.6 Grammar: word order, correction of errors)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/74098/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Sentence improvement",
+          "title": "IGNOU BEGS-183, Block 1 Unit 3: Improving Grammar and Punctuation Skills",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67254/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Sentence improvement",
+          "title": "NPTEL (IIT Madras) course: English Language for Competitive Exams (see its Sentence Correction lessons)",
+          "url": "https://nptel.ac.in/courses/109106116"
+        },
+        {
+          "topic": "Synonyms",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 2: Vocabulary Development (2.4: synonyms)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61336/3/Unit-2.pdf"
+        },
+        {
+          "topic": "Synonyms",
+          "title": "IGNOU BEGE-101, Unit 5: Overlap of Meaning-1",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26619/1/Unit-5.pdf"
+        },
+        {
+          "topic": "Antonyms",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 2: Vocabulary Development (2.4: antonyms)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61336/3/Unit-2.pdf"
+        },
+        {
+          "topic": "Antonyms",
+          "title": "IGNOU BEGE-101, Unit 19: Word-Formation-1 (negative prefixes such as un-, in-, dis-)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26645/1/Unit-19.pdf"
+        },
+        {
+          "topic": "Ordering of words in a sentence",
+          "title": "IGNOU BEGE-102, Unit 21: What is a Sentence? (21.3 Order; rearranging word groups)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26718/1/Unit-21.pdf"
+        },
+        {
+          "topic": "Ordering of words in a sentence",
+          "title": "IGNOU BEGG-173, Unit 9: Expository Writing (9.7 Language Focus: Changing the Order of Sentences)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76148/3/Unit-9.pdf"
+        },
+        {
+          "topic": "Ordering of words in a sentence",
+          "title": "IGNOU BEGG-172, Block 4 Unit 1: Basic Sentence Patterns in English",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/76787/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Ordering of sentences",
+          "title": "IGNOU FEG-02, Unit 1: Writing Paragraphs-1 (1.4 Coherence; sentence-ordering exercise)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/10775/1/Unit-1.pdf"
+        },
+        {
+          "topic": "Ordering of sentences",
+          "title": "IGNOU BEGS-183, Block 2 Unit 2: Developing Different Types of Paragraphs (2.2.1 Coherence, 2.2.2 Cohesion; re-ordering exercises)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/67258/1/Unit-2.pdf"
+        },
+        {
+          "topic": "Fill in the blanks",
+          "title": "IGNOU BEGE-101, Unit 14: Structure Words-4: Prepositions",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26638/1/Unit-14.pdf"
+        },
+        {
+          "topic": "Fill in the blanks",
+          "title": "IGNOU BEGE-101, Unit 12: Structure Words-2: The Articles",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26636/1/Unit-12.pdf"
+        },
+        {
+          "topic": "Fill in the blanks",
+          "title": "NPTEL (IIT Madras) course: English Language for Competitive Exams (see its Text Completion lessons)",
+          "url": "https://nptel.ac.in/courses/109106116"
+        },
+        {
+          "topic": "Reading comprehension",
+          "title": "IGNOU BEGLA-138, Block 1 Unit 3: Learning Reading Comprehension Strategies",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/69573/1/Unit-3.pdf"
+        },
+        {
+          "topic": "Reading comprehension",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 1: The Reading Skill",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61335/3/Unit-1.pdf"
+        },
+        {
+          "topic": "Idioms and phrases",
+          "title": "IGNOU BEGAE-182, Block 3 Unit 2: Vocabulary Development (2.4: idiomatic expressions)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61336/3/Unit-2.pdf"
+        },
+        {
+          "topic": "Idioms and phrases",
+          "title": "IGNOU BEGE-101, Unit 17: Phrasal Verbs-1",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/26643/1/Unit-17.pdf"
+        },
+        {
+          "topic": "Idioms and phrases",
+          "title": "IGNOU BEGS-186, Unit 6: Understanding Internal Business Correspondence-I (6.2 Phrasal Verbs; 6.4 Idioms)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/81824/1/Unit-6.pdf"
+        },
+        {
+          "topic": "Selecting words (cloze)",
+          "title": "IGNOU EEG-04, Unit 23: Reading Comprehension-III (23.5 Text-IV: cloze passage)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/12790/1/Unit-23.pdf"
+        }
       ]
     },
     {
@@ -86,6 +211,14 @@
         "Physics",
         "Chemistry",
         "Biology",
+        "Defence, awards and sports"
+      ],
+      "high_priority": [
+        "History of India",
+        "Geography",
+        "Indian polity"
+      ],
+      "low_priority": [
         "Defence, awards and sports"
       ],
       "materials": [
@@ -202,6 +335,17 @@
         "HCF and LCM, Euclidean algorithm",
         "Logarithms to base 10, laws, log tables"
       ],
+      "high_priority": [
+        "Number system: natural, integers, rational and real numbers",
+        "Time and distance",
+        "Time and work",
+        "HCF and LCM, Euclidean algorithm"
+      ],
+      "low_priority": [
+        "Unitary method",
+        "Division algorithm",
+        "Logarithms to base 10, laws, log tables"
+      ],
       "materials": [
         {
           "topic": "Number system: natural, integers, rational and real numbers",
@@ -286,6 +430,15 @@
         "Rational expressions and conditional identities",
         "Laws of indices"
       ],
+      "high_priority": [
+        "Basic operations, simple factors",
+        "Quadratic equations: roots and coefficients",
+        "Rational expressions and conditional identities"
+      ],
+      "low_priority": [
+        "Simultaneous linear inequations in two variables",
+        "Set language and notation"
+      ],
       "materials": [
         {
           "topic": "Basic operations, simple factors",
@@ -354,6 +507,12 @@
         "Use of trigonometric tables",
         "Simple heights and distances"
       ],
+      "high_priority": [
+        "Simple trigonometric identities"
+      ],
+      "low_priority": [
+        "Use of trigonometric tables"
+      ],
       "materials": [
         {
           "topic": "sin, cos, tan for angles from 0 to 90 degrees",
@@ -393,6 +552,14 @@
         "Circles: tangents and normals",
         "Loci"
       ],
+      "high_priority": [
+        "Sides and angles of a triangle",
+        "Similar triangles",
+        "Circles: tangents and normals"
+      ],
+      "low_priority": [
+        "Loci"
+      ],
       "materials": [
         {
           "topic": "Sides and angles of a triangle",
@@ -430,6 +597,12 @@
         "Surface area and volume of cuboids",
         "Lateral surface and volume of cones and cylinders",
         "Surface area and volume of spheres"
+      ],
+      "high_priority": [
+        "Areas of square, rectangle, parallelogram, triangle, circle"
+      ],
+      "low_priority": [
+        "Areas of composite figures (field book)"
       ],
       "materials": [
         {
@@ -478,6 +651,10 @@
         "Bar charts and pie charts",
         "Measures of central tendency"
       ],
+      "high_priority": [
+        "Measures of central tendency"
+      ],
+      "low_priority": [],
       "materials": [
         {
           "topic": "Collection and tabulation of data",
@@ -610,6 +787,232 @@
       "level": "experienced",
       "why": "Monthly current affairs and GK, made for competitive exams.",
       "subject": "General Knowledge"
+    }
+  ],
+  "pattern_history": [
+    {
+      "year": 2026,
+      "title": "Provisional answer keys published soon after the exam",
+      "details": "Under a policy announced in March 2026, UPSC releases provisional answer keys shortly after its objective-type exams (from CS Prelims 2026 onwards, covering all its structured exams), and candidates can challenge them online via the QPRep portal.",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2243889"
+    },
+    {
+      "year": 2014,
+      "title": "Air Force Academy aspirants tested on computerised CPSS",
+      "details": "The Computerised Pilot Selection System (CPSS), developed by DRDO, replaced the older Pilot Aptitude Battery Test (PABT) at the Air Force Selection Boards; CDS candidates who want the Air Force Academy must put AFA as first choice and clear CPSS.",
+      "source_url": "https://drdo.gov.in/drdo/en/offerings/products/computerized-pilot-selection-system-cpss"
+    }
+  ],
+  "past_papers": [
+    {
+      "year": 2026,
+      "stage": "Written examination",
+      "paper": "English",
+      "title": "CDS (I) 2026: English",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/QP-CDS-I-26-ENGLISH-130426.pdf"
+    },
+    {
+      "year": 2026,
+      "stage": "Written examination",
+      "paper": "General Knowledge",
+      "title": "CDS (I) 2026: General Knowledge",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/QP-CDS-I-26-GENERAL-KNOWLEDGE-130426.pdf"
+    },
+    {
+      "year": 2026,
+      "stage": "Written examination",
+      "paper": "Elementary Mathematics (not for OTA)",
+      "title": "CDS (I) 2026: Elementary Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/QP-CDS-I-26-ELEMENTARY-MATHEMATICS-130426.pdf"
+    },
+    {
+      "year": 2026,
+      "stage": "Written examination",
+      "paper": "English",
+      "title": "CDS (II) 2026: English",
+      "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CDSE-II-26-ENGLISH-140926.pdf"
+    },
+    {
+      "year": 2026,
+      "stage": "Written examination",
+      "paper": "General Knowledge",
+      "title": "CDS (II) 2026: General Knowledge",
+      "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CDSE-II-26-GENERAL-KNOWLEDGE-140926.pdf"
+    },
+    {
+      "year": 2026,
+      "stage": "Written examination",
+      "paper": "Elementary Mathematics (not for OTA)",
+      "title": "CDS (II) 2026: Elementary Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CDSE-II-26-ELEMENTARY-MATHEMATICS-140926.pdf"
+    },
+    {
+      "year": 2025,
+      "stage": "Written examination",
+      "paper": "English",
+      "title": "CDS (I) 2025: English",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/english-2-1.pdf"
+    },
+    {
+      "year": 2025,
+      "stage": "Written examination",
+      "paper": "General Knowledge",
+      "title": "CDS (I) 2025: General Knowledge",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-knowledge-3-1.pdf"
+    },
+    {
+      "year": 2025,
+      "stage": "Written examination",
+      "paper": "Elementary Mathematics (not for OTA)",
+      "title": "CDS (I) 2025: Elementary Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/elementary-mathematics-2-1.pdf"
+    },
+    {
+      "year": 2025,
+      "stage": "Written examination",
+      "paper": "English",
+      "title": "CDS (II) 2025: English",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/english-1-1.pdf"
+    },
+    {
+      "year": 2025,
+      "stage": "Written examination",
+      "paper": "General Knowledge",
+      "title": "CDS (II) 2025: General Knowledge",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-knowledge-2-1.pdf"
+    },
+    {
+      "year": 2025,
+      "stage": "Written examination",
+      "paper": "Elementary Mathematics (not for OTA)",
+      "title": "CDS (II) 2025: Elementary Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/elementary-mathematics-1-1.pdf"
+    },
+    {
+      "year": 2024,
+      "stage": "Written examination",
+      "paper": "English",
+      "title": "CDS (I) 2024: English",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/english-4-1.pdf"
+    },
+    {
+      "year": 2024,
+      "stage": "Written examination",
+      "paper": "General Knowledge",
+      "title": "CDS (I) 2024: General Knowledge",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-knowledge-6-1.pdf"
+    },
+    {
+      "year": 2024,
+      "stage": "Written examination",
+      "paper": "Elementary Mathematics (not for OTA)",
+      "title": "CDS (I) 2024: Elementary Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/elementary-mathematics-4-1.pdf"
+    },
+    {
+      "year": 2024,
+      "stage": "Written examination",
+      "paper": "English",
+      "title": "CDS (II) 2024: English",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/english-3-1.pdf"
+    },
+    {
+      "year": 2024,
+      "stage": "Written examination",
+      "paper": "General Knowledge",
+      "title": "CDS (II) 2024: General Knowledge",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-knowledge-5-1.pdf"
+    },
+    {
+      "year": 2024,
+      "stage": "Written examination",
+      "paper": "Elementary Mathematics (not for OTA)",
+      "title": "CDS (II) 2024: Elementary Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/elementary-mathematics-3-1.pdf"
+    },
+    {
+      "year": 2023,
+      "stage": "Written examination",
+      "paper": "English",
+      "title": "CDS (I) 2023: English",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/english-7-1.pdf"
+    },
+    {
+      "year": 2023,
+      "stage": "Written examination",
+      "paper": "General Knowledge",
+      "title": "CDS (I) 2023: General Knowledge",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-knowledge-9-1.pdf"
+    },
+    {
+      "year": 2023,
+      "stage": "Written examination",
+      "paper": "Elementary Mathematics (not for OTA)",
+      "title": "CDS (I) 2023: Elementary Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/elementary-mathematics-6-1.pdf"
+    },
+    {
+      "year": 2023,
+      "stage": "Written examination",
+      "paper": "English",
+      "title": "CDS (II) 2023: English",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/english-6-1.pdf"
+    },
+    {
+      "year": 2023,
+      "stage": "Written examination",
+      "paper": "General Knowledge",
+      "title": "CDS (II) 2023: General Knowledge",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-knowledge-8-1.pdf"
+    },
+    {
+      "year": 2023,
+      "stage": "Written examination",
+      "paper": "Elementary Mathematics (not for OTA)",
+      "title": "CDS (II) 2023: Elementary Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/elementary-mathematics-5-1.pdf"
+    },
+    {
+      "year": 2022,
+      "stage": "Written examination",
+      "paper": "English",
+      "title": "CDS (I) 2022: English",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-english-9.pdf"
+    },
+    {
+      "year": 2022,
+      "stage": "Written examination",
+      "paper": "General Knowledge",
+      "title": "CDS (I) 2022: General Knowledge",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-knowledge-12.pdf"
+    },
+    {
+      "year": 2022,
+      "stage": "Written examination",
+      "paper": "Elementary Mathematics (not for OTA)",
+      "title": "CDS (I) 2022: Elementary Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/elementary-mathematics-8.pdf"
+    },
+    {
+      "year": 2022,
+      "stage": "Written examination",
+      "paper": "English",
+      "title": "CDS (II) 2022: English",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/english-8-1.pdf"
+    },
+    {
+      "year": 2022,
+      "stage": "Written examination",
+      "paper": "General Knowledge",
+      "title": "CDS (II) 2022: General Knowledge",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/general-knowledge-11-1.pdf"
+    },
+    {
+      "year": 2022,
+      "stage": "Written examination",
+      "paper": "Elementary Mathematics (not for OTA)",
+      "title": "CDS (II) 2022: Elementary Mathematics",
+      "url": "https://www.upsc.gov.in/uploads/2026/07/elementary-mathematics-7-1.pdf"
     }
   ]
 }

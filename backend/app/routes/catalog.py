@@ -10,7 +10,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field, field_validator
 from pymongo.errors import DuplicateKeyError
 
-from app.core.catalog import CATEGORY_LABELS, Book, CatalogExam, Material, Stage, get_catalog
+from app.core.catalog import CATEGORY_LABELS, Book, CatalogExam, Material, PastPaper, PatternChange, Stage, get_catalog
 from app.core.database import get_db
 from app.core.links import resolve_topic_subject
 from app.core.tags import MAX_TAGS
@@ -46,10 +46,21 @@ class CatalogSubjectOut(BaseModel):
     stage: str | None = None
     topics: list[str]
     materials: list[Material] = []  # free official study links, each for one topic
+    # Suggested priorities (other topics are Medium; both empty = no suggestions for this subject)
+    high_priority: list[str] = []
+    low_priority: list[str] = []
 
 
 class BookOut(Book):
     saved: bool = False  # already in your Resources
+
+
+class PastPaperOut(PastPaper):
+    # From the paper in the exam pattern, so "Log my score" can fill them in. (The CURRENT pattern:
+    # an old paper may have had different marks, so the form lets you change them.)
+    total_marks: int | None = None
+    total_questions: int | None = None
+    duration_min: int | None = None
 
 
 class CatalogDetail(CatalogSummary):
@@ -60,6 +71,8 @@ class CatalogDetail(CatalogSummary):
     stages: list[Stage]
     subjects: list[CatalogSubjectOut]
     books: list[BookOut]  # recommended books: beginner, intermediate and experienced levels
+    pattern_history: list[PatternChange] = []  # newest first
+    past_papers: list[PastPaperOut] = []  # official copies only; newest first
 
 
 class AddBody(BaseModel):
@@ -109,6 +122,23 @@ def _find(catalog_id: str) -> CatalogExam:
     return exam
 
 
+def _past_papers_out(exam: CatalogExam) -> list[dict]:
+    """Past papers, newest first, each with its marks / questions / time from the exam pattern."""
+    papers = {(st.name, pp.name): pp for st in exam.stages for pp in st.papers}
+    out = []
+    for p in sorted(exam.past_papers, key=lambda p: -p.year):  # sorted() keeps the file order within a year
+        info = papers.get((p.stage, p.paper))
+        out.append(
+            {
+                **p.model_dump(),
+                "total_marks": info.marks if info else None,
+                "total_questions": info.questions if info else None,
+                "duration_min": info.duration_min if info else None,
+            }
+        )
+    return out
+
+
 async def _books_out(user: dict, exam: CatalogExam) -> list[dict]:
     """The exam's books, each marked `saved` if it's already in the user's Resources."""
     keys = [b.key for b in exam.books]
@@ -136,6 +166,8 @@ async def library_exam(catalog_id: str, user: dict = Depends(get_current_user)):
         "stages": exam.stages,
         "subjects": [s.model_dump() for s in exam.subjects],
         "books": await _books_out(user, exam),
+        "pattern_history": sorted(exam.pattern_history, key=lambda c: -c.year),
+        "past_papers": _past_papers_out(exam),
     }
 
 

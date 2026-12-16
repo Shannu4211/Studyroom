@@ -4,6 +4,7 @@ import { errorMessage } from '../api/client'
 import { syllabusApi } from '../api/syllabus'
 import { useFetch } from '../hooks/useFetch'
 import { todayISO } from '../utils/dates'
+import { PRIORITIES, priorityInfo, wantsHighHint } from '../utils/priority'
 import { topicRevisionChip } from '../utils/revision'
 import { moveItem } from '../utils/subjects'
 import MoveButtons from './MoveButtons'
@@ -24,8 +25,9 @@ const STATUSES = [
 
 // The topics inside one subject.
 // Props: subjectId, onChanged() which tells the parent to refresh the progress bars,
-// and materials (optional): { topic name: [{ title, url }] } free study links shown with each topic.
-export default function TopicList({ subjectId, materials, onChanged }) {
+// materials (optional): { topic name: [{ title, url }] } free study links shown with each topic,
+// and highOnly (optional): true = show only the High-priority topics.
+export default function TopicList({ subjectId, materials, highOnly = false, onChanged }) {
   // useCallback keeps `fetcher` the same between renders, so useFetch doesn't reload in a loop.
   const fetcher = useCallback(() => syllabusApi.listTopics(subjectId), [subjectId])
   const { data: topics, setData: setTopics, loading, error, reload } = useFetch(fetcher)
@@ -65,6 +67,16 @@ export default function TopicList({ subjectId, materials, onChanged }) {
     }
   }
 
+  async function changePriority(topic, priority) {
+    setActionError('')
+    try {
+      replaceTopic(await syllabusApi.updateTopic(topic.id, { priority }))
+      onChanged() // the readiness score weighs topics by priority
+    } catch (err) {
+      setActionError(errorMessage(err))
+    }
+  }
+
   async function renameTopic(topic, name) {
     replaceTopic(await syllabusApi.updateTopic(topic.id, { name }))
   }
@@ -96,23 +108,30 @@ export default function TopicList({ subjectId, materials, onChanged }) {
   if (loading) return <LoadingState text="Loading topics…" />
   if (error) return <ErrorState message={error} onRetry={reload} />
 
+  // With the "High priority only" filter on, the other topics are just hidden (not deleted).
+  const shown = highOnly ? topics.filter((t) => t.priority === 'high') : topics
+
   return (
     <div>
       <ErrorBox message={actionError} />
 
       {topics.length === 0 ? (
         <EmptyState title="No topics yet" hint="Add the first topic below." />
+      ) : shown.length === 0 ? (
+        <EmptyState title="No High-priority topics here" hint="Turn off the filter to see all topics." />
       ) : (
         <ul className="divide-y divide-slate-100">
-          {topics.map((topic, index) => (
+          {shown.map((topic, index) => (
             <TopicRow
               key={topic.id}
               topic={topic}
               links={materials?.[topic.name]}
               onStatus={(status) => changeStatus(topic, status)}
+              onPriority={(priority) => changePriority(topic, priority)}
               onRename={(name) => renameTopic(topic, name)}
               onDelete={() => removeTopic(topic)}
-              move={{ onMove: (d) => moveTopic(index, d), isFirst: index === 0, isLast: index === topics.length - 1 }}
+              // Moving is turned off while filtering: "up" would be unclear with topics hidden.
+              move={highOnly ? null : { onMove: (d) => moveTopic(index, d), isFirst: index === 0, isLast: index === topics.length - 1 }}
             />
           ))}
         </ul>
@@ -138,7 +157,7 @@ export default function TopicList({ subjectId, materials, onChanged }) {
   )
 }
 
-function TopicRow({ topic, links, onStatus, onRename, onDelete, move }) {
+function TopicRow({ topic, links, onStatus, onPriority, onRename, onDelete, move }) {
   const [editing, setEditing] = useState(false)
   const [showLinks, setShowLinks] = useState(false) // is the study-material list open?
   const [name, setName] = useState(topic.name)
@@ -184,7 +203,7 @@ function TopicRow({ topic, links, onStatus, onRename, onDelete, move }) {
         </form>
       ) : (
         <>
-          <MoveButtons {...move} label={topic.name} />
+          {move && <MoveButtons {...move} label={topic.name} />}
           <span className={`min-w-0 flex-1 wrap-break-word text-sm ${topic.status === 'done' ? 'text-slate-400 line-through' : ''}`}>
             {topic.name}
           </span>
@@ -209,6 +228,21 @@ function TopicRow({ topic, links, onStatus, onRename, onDelete, move }) {
               📗 {links.length}
             </button>
           )}
+          {/* How many of your PYQs are about this topic. Many PYQs but not High? Offer to make it High. */}
+          {topic.pyq_count > 0 && (
+            <span title="Previous year questions you logged on this topic" className="rounded-full bg-violet-50 px-2 py-0.5 text-xs text-violet-700">
+              🎯 {topic.pyq_count} PYQ{topic.pyq_count === 1 ? '' : 's'}
+            </span>
+          )}
+          {wantsHighHint(topic) && (
+            <button
+              onClick={() => onPriority('high')}
+              title="You logged many PYQs on this topic: it comes up often"
+              className="rounded-full px-2 py-0.5 text-xs text-rose-700 underline decoration-dotted hover:bg-rose-50"
+            >
+              make High?
+            </button>
+          )}
           {/* How many notes are linked to this topic. Click to see them. */}
           {topic.notes_count > 0 && (
             <Link
@@ -219,6 +253,7 @@ function TopicRow({ topic, links, onStatus, onRename, onDelete, move }) {
               📝 {topic.notes_count}
             </Link>
           )}
+          <PrioritySelect topic={topic} onChange={onPriority} />
           {/* Quick status change straight from the list */}
           <select
             value={topic.status}
@@ -255,5 +290,38 @@ function TopicRow({ topic, links, onStatus, onRename, onDelete, move }) {
         </div>
       )}
     </li>
+  )
+}
+
+// The High / Medium / Low tag, which is also a dropdown to change it.
+// A suggestion from the exam library has a dashed border; once you pick one yourself it turns solid.
+function PrioritySelect({ topic, onChange }) {
+  const current = priorityInfo(topic.priority)
+  const tip = topic.priority_suggested
+    ? 'Suggested from past papers. Pick one to set your own.'
+    : 'Priority: how important this topic is for the exam'
+  return (
+    <select
+      value={topic.priority ?? ''}
+      onChange={(e) => onChange(e.target.value)}
+      aria-label={`Priority of ${topic.name}`}
+      title={tip}
+      className={`rounded-full px-2 py-1 text-xs font-medium outline-none ${
+        current ? current.style : 'bg-transparent text-slate-400'
+      } ${topic.priority_suggested ? 'border border-dashed border-current' : 'border-0'}`}
+    >
+      {/* No priority yet: a placeholder that can't be picked again once a real one is chosen */}
+      {!current && (
+        <option value="" disabled>
+          Priority
+        </option>
+      )}
+      {PRIORITIES.map((p) => (
+        <option key={p.value} value={p.value}>
+          {p.icon} {p.label}
+          {topic.priority_suggested && p.value === topic.priority ? ' (suggested)' : ''}
+        </option>
+      ))}
+    </select>
   )
 }

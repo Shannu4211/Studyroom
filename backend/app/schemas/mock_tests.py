@@ -3,6 +3,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, Field, StringConstraints, field_validator, model_validator
 
+from app.core.papers import paper_title
 from app.core.timeutil import as_utc, check_date_str
 
 # Limits keep us far below the free 512 MB Atlas storage (~1 KB per test).
@@ -70,6 +71,8 @@ class MockTestCreate(BaseModel):
     weak_subject_ids: list[str] = Field(default_factory=list, max_length=MAX_WEAK_SUBJECTS)
     notes: Notes = ""
     sections: list[SectionIn] = Field(default_factory=list, max_length=MAX_SECTIONS)
+    # The official past paper this test is from (a link from the exam library). Set by "Log my score".
+    paper_url: str | None = Field(default=None, max_length=500)
 
     @field_validator("date")
     @classmethod
@@ -104,6 +107,7 @@ class MockTestUpdate(BaseModel):
     weak_subject_ids: list[str] | None = Field(default=None, max_length=MAX_WEAK_SUBJECTS)
     notes: Notes | None = None
     sections: list[SectionIn] | None = Field(default=None, max_length=MAX_SECTIONS)  # [] removes them
+    paper_url: str | None = Field(default=None, max_length=500)  # null removes the link
 
     @field_validator("date")
     @classmethod
@@ -149,6 +153,8 @@ class MockTestOut(BaseModel):
     score_percent: float  # scored / total, 1 decimal
     accuracy_percent: float | None = None  # correct / attempted, 1 decimal; null when nothing was attempted
     sections: list[SectionOut] = []
+    paper_url: str | None = None  # the official past paper it is from
+    paper_title: str | None = None
     created_at: datetime
     updated_at: datetime
 
@@ -232,6 +238,8 @@ def mock_test_to_out(doc: dict, exam_name: str | None, subject_names: dict) -> M
             )
             for s in doc.get("sections", [])
         ],
+        paper_url=doc.get("paper_url"),
+        paper_title=paper_title(doc.get("paper_url")),
         created_at=as_utc(doc["created_at"]),
         updated_at=as_utc(doc["updated_at"]),
     )

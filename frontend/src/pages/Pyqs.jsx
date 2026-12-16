@@ -1,10 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import api, { errorMessage } from '../api/client'
+import { syllabusApi } from '../api/syllabus'
 import { ErrorBox } from '../components/AuthLayout'
 import ConfirmDialog from '../components/ConfirmDialog'
+import ExamPapers from '../components/ExamPapers'
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews'
 import SubjectTopicPicker from '../components/SubjectTopicPicker'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
+import { pyqPreset } from '../utils/pastPapers'
 
 const PAGE_SIZE = 20
 const STATUSES = [
@@ -33,6 +37,39 @@ export default function Pyqs() {
   const [error, setError] = useState('')
   const [reloadKey, setReloadKey] = useState(0)
   const [adding, setAdding] = useState(false)
+  const [preset, setPreset] = useState(null) // year / paper / paper_url filled in from a past paper
+  const [exams, setExams] = useState([])
+  const [paperExam, setPaperExam] = useState('')
+  const formRef = useRef(null)
+  const location = useLocation()
+  const navigate = useNavigate()
+
+  // Your exams, for the "Previous year papers" picker.
+  useEffect(() => {
+    syllabusApi
+      .listExams()
+      .then((list) => {
+        setExams(list)
+        if (list.length) setPaperExam((cur) => cur || list[0].id)
+      })
+      .catch(() => {}) // the papers section is a bonus; the notebook still works without it
+  }, [])
+
+  // Coming from an exam page with "Note a question": open the form once, then clear the router state.
+  useEffect(() => {
+    const p = location.state?.preset
+    if (p) {
+      setPreset(p)
+      setAdding(true)
+      navigate(location.pathname, { replace: true, state: null })
+    }
+  }, [location, navigate])
+
+  function openForm(p) {
+    setPreset(p)
+    setAdding(true)
+    setTimeout(() => formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
+  }
   const [editing, setEditing] = useState(null)
   const [toDelete, setToDelete] = useState(null)
   const [actionError, setActionError] = useState('')
@@ -95,15 +132,33 @@ export default function Pyqs() {
           <p className="mt-1 text-sm text-slate-500">Previous-year questions: how you did, and which ones to redo.</p>
         </div>
         {!adding && (
-          <button onClick={() => setAdding(true)} className="shrink-0 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+          <button onClick={() => openForm(null)} className="shrink-0 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
             + Add PYQ
           </button>
         )}
       </div>
 
+      {exams.length > 0 && (
+        <section className="mt-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-semibold">Previous year papers</h2>
+            <select value={paperExam} onChange={(e) => setPaperExam(e.target.value)} aria-label="Exam" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm">
+              {exams.map((e) => (
+                <option key={e.id} value={e.id}>{e.name}</option>
+              ))}
+            </select>
+          </div>
+          <p className="mt-1 text-sm text-slate-500">Official papers. Open one, and note the questions you want to remember.</p>
+          <div className="mt-3">
+            {paperExam && <ExamPapers examId={paperExam} refreshKey={reloadKey} onNote={(paper) => openForm(pyqPreset(paper))} />}
+          </div>
+        </section>
+      )}
+
       {adding && (
-        <div className="mt-6">
+        <div className="mt-6" ref={formRef}>
           <PyqForm
+            preset={preset}
             onCancel={() => setAdding(false)}
             onSave={async (d) => {
               await pyqsApi.create(d)
@@ -124,7 +179,8 @@ export default function Pyqs() {
         </div>
       )}
 
-      <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+      <h2 className="mt-8 text-lg font-semibold">My question notebook</h2>
+      <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} maxLength={100} placeholder="Search question, paper or notes…" aria-label="Search PYQs" className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-indigo-500 sm:min-w-60" />
         <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Result" className="rounded-lg border border-slate-300 bg-white px-3 py-2">
           <option value="">Any result</option>
@@ -144,7 +200,7 @@ export default function Pyqs() {
         {loading && !data && <LoadingState text="Loading PYQs…" />}
         {error && <ErrorState message={error} onRetry={refresh} />}
         {!error && data && data.items.length === 0 && (
-          <EmptyState title={c?.total ? 'No PYQs match' : 'No PYQs yet'} hint={c?.total ? 'Try other filters.' : 'Click "Add PYQ" to log a question from a past paper.'} />
+          <EmptyState title={c?.total ? 'No PYQs match' : 'No PYQs yet'} hint={c?.total ? 'Try other filters.' : 'Open a paper above and note a question, or click "Add PYQ".'} />
         )}
         {!error &&
           data?.items.map((p) =>
@@ -166,9 +222,16 @@ export default function Pyqs() {
                     <p className="text-xs text-slate-500">
                       {p.year}
                       {p.paper && ` · ${p.paper}`}
+                      {p.question_no && ` · Q${p.question_no}`}
                       {(p.topic_name || p.subject_name) && ` · 📚 ${p.topic_name ?? p.subject_name}`}
                     </p>
-                    <p className="mt-1 whitespace-pre-line wrap-break-word">{p.question}</p>
+                    {p.question && <p className="mt-1 whitespace-pre-line wrap-break-word">{p.question}</p>}
+                    {!p.question && <p className="mt-1 text-slate-600">Question {p.question_no} of the paper</p>}
+                    {p.paper_url && (
+                      <a href={p.paper_url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-sm text-indigo-600 hover:underline">
+                        Open paper ↗
+                      </a>
+                    )}
                     {p.notes && <p className="mt-1 whitespace-pre-line wrap-break-word text-sm text-slate-600">{p.notes}</p>}
                   </div>
                   <button onClick={() => setEditing(p.id)} className="rounded-lg px-2 py-1 text-sm text-slate-500 hover:bg-slate-100">Edit</button>
@@ -203,9 +266,11 @@ export default function Pyqs() {
 
 const inputClass = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100'
 
-function PyqForm({ initial, onSave, onCancel }) {
-  const [year, setYear] = useState(String(initial?.year ?? new Date().getFullYear() - 1))
-  const [paper, setPaper] = useState(initial?.paper ?? '')
+function PyqForm({ initial, preset, onSave, onCancel }) {
+  const start = initial ?? preset // an existing PYQ, or a past paper to note a question from
+  const [year, setYear] = useState(String(start?.year ?? new Date().getFullYear() - 1))
+  const [paper, setPaper] = useState(start?.paper ?? '')
+  const [questionNo, setQuestionNo] = useState(initial?.question_no ?? '')
   const [question, setQuestion] = useState(initial?.question ?? '')
   const [notes, setNotes] = useState(initial?.notes ?? '')
   const [link, setLink] = useState({ subjectId: initial?.subject_id ?? '', topicId: initial?.topic_id ?? '' })
@@ -217,7 +282,14 @@ function PyqForm({ initial, onSave, onCancel }) {
     setBusy(true)
     setError('')
     try {
-      await onSave({ year: Number(year), paper, question, notes, subject_id: link.subjectId || null, topic_id: link.topicId || null })
+      if (!question.trim() && !questionNo.trim()) {
+        setError('Write the question, or its number in the paper')
+        setBusy(false)
+        return
+      }
+      const data = { year: Number(year), paper, question, question_no: questionNo.trim(), notes, subject_id: link.subjectId || null, topic_id: link.topicId || null }
+      if (!initial && preset?.paper_url) data.paper_url = preset.paper_url // only when creating
+      await onSave(data)
     } catch (err) {
       setError(errorMessage(err))
       setBusy(false)
@@ -227,6 +299,9 @@ function PyqForm({ initial, onSave, onCancel }) {
   return (
     <form onSubmit={submit} className="space-y-3 rounded-2xl border border-indigo-200 bg-white p-5">
       <ErrorBox message={error} />
+      {(initial?.paper_title || (!initial && preset?.paper_title)) && (
+        <p className="rounded-lg bg-indigo-50 px-3 py-2 text-sm text-indigo-800">📄 Linked paper: {initial?.paper_title ?? preset.paper_title}</p>
+      )}
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block">
           <span className="mb-1 block text-sm font-medium text-slate-700">Year</span>
@@ -238,8 +313,12 @@ function PyqForm({ initial, onSave, onCancel }) {
         </label>
       </div>
       <label className="block">
-        <span className="mb-1 block text-sm font-medium text-slate-700">Question</span>
-        <textarea value={question} onChange={(e) => setQuestion(e.target.value)} required maxLength={2000} rows={3} className={inputClass} />
+        <span className="mb-1 block text-sm font-medium text-slate-700">Question number (optional)</span>
+        <input value={questionNo} onChange={(e) => setQuestionNo(e.target.value)} maxLength={20} placeholder="e.g. 45" className={inputClass} />
+      </label>
+      <label className="block">
+        <span className="mb-1 block text-sm font-medium text-slate-700">Question (optional if you gave the number)</span>
+        <textarea value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={2000} rows={3} className={inputClass} />
       </label>
       <label className="block">
         <span className="mb-1 block text-sm font-medium text-slate-700">Notes (optional)</span>

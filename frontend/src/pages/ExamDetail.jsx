@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { catalogApi } from '../api/catalog'
+import { readinessApi } from '../api/readiness'
 import { errorMessage } from '../api/client'
 import { syllabusApi } from '../api/syllabus'
 import { ErrorBox } from '../components/AuthLayout'
@@ -9,14 +10,20 @@ import ConfirmDialog from '../components/ConfirmDialog'
 import ImportPanel from '../components/ImportPanel'
 import ProgressBar from '../components/ProgressBar'
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews'
+import ExamPapers from '../components/ExamPapers'
+import PatternHistory from '../components/PatternHistory'
+import LibraryUpdatePanel from '../components/LibraryUpdatePanel'
+import { ReadinessBreakdown } from '../components/Readiness'
 import SubjectCard from '../components/SubjectCard'
 import { useFetch } from '../hooks/useFetch'
-import { daysLeftText, formatDay } from '../utils/dates'
+import { daysLeftText, formatDay, todayISO } from '../utils/dates'
+import { paperPreset, pyqPreset } from '../utils/pastPapers'
 import { moveItem } from '../utils/subjects'
 
 // Page: one exam with its subjects (each subject opens to show its topics).
 export default function ExamDetail() {
   const { examId } = useParams() // the :examId part of the URL
+  const navigate = useNavigate()
 
   // There is no "get one exam" endpoint (a user has at most 20 exams), so we load the list and pick one.
   const examFetcher = useCallback(() => syllabusApi.listExams().then((list) => list.find((e) => e.id === examId) ?? null), [examId])
@@ -36,6 +43,13 @@ export default function ExamDetail() {
     return bySubject
   }, [library.data])
 
+  // Readiness score of this exam (the API returns all exams; we pick this one).
+  const readinessFetcher = useCallback(
+    () => readinessApi.list(todayISO()).then((list) => list.find((r) => r.exam_id === examId) ?? null),
+    [examId],
+  )
+  const readiness = useFetch(readinessFetcher)
+
   const subjectsFetcher = useCallback(() => syllabusApi.listSubjects(examId), [examId])
   const subjects = useFetch(subjectsFetcher)
 
@@ -44,6 +58,9 @@ export default function ExamDetail() {
   const [toDelete, setToDelete] = useState(null)
   const [deleting, setDeleting] = useState(false)
   const [actionError, setActionError] = useState('')
+  const [highOnly, setHighOnly] = useState(false) // the "High priority only" filter
+  // Goes up after a library update is applied: the subject cards are rebuilt so their topic lists reload.
+  const [syllabusRound, setSyllabusRound] = useState(0)
 
   // Called by children when topics change: refresh subjects (and the exam) quietly.
   const [showImport, setShowImport] = useState(false)
@@ -77,6 +94,7 @@ export default function ExamDetail() {
   const refreshProgress = () => {
     subjects.reload(true)
     exam.reload(true)
+    readiness.reload(true)
   }
 
   async function addSubject(e) {
@@ -133,7 +151,7 @@ export default function ExamDetail() {
     )
   }
 
-  const { name, exam_date, progress, catalog_id } = exam.data
+  const { name, exam_date, progress, catalog_id, update_available } = exam.data
 
   return (
     <div>
@@ -148,12 +166,24 @@ export default function ExamDetail() {
         <div className="mt-4">
           <ProgressBar progress={progress} />
         </div>
+        <ReadinessBreakdown readiness={readiness.data} />
         {catalog_id && (
           <Link to={`/syllabus/library/${catalog_id}`} className="mt-3 inline-block text-sm text-indigo-600 hover:underline">
             📖 Exam pattern and official links →
           </Link>
         )}
       </div>
+
+      {/* The official syllabus changed since this exam was added: pick what to apply. */}
+      {update_available && (
+        <LibraryUpdatePanel
+          examId={examId}
+          onDone={() => {
+            refreshProgress()
+            setSyllabusRound((n) => n + 1)
+          }}
+        />
+      )}
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <button onClick={() => setShowImport(!showImport)} className="rounded-lg px-3 py-1.5 text-sm text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">
@@ -170,7 +200,19 @@ export default function ExamDetail() {
         </div>
       )}
 
-      <h2 className="mt-8 text-lg font-semibold">Subjects</h2>
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-lg font-semibold">Subjects</h2>
+        {/* Show only High-priority topics in every subject (open a subject to see them). */}
+        <button
+          onClick={() => setHighOnly(!highOnly)}
+          aria-pressed={highOnly}
+          className={`rounded-full px-3 py-1 text-xs font-medium ${
+            highOnly ? 'bg-rose-100 text-rose-800 ring-1 ring-rose-200' : 'text-slate-600 ring-1 ring-slate-300 hover:bg-slate-50'
+          }`}
+        >
+          🔴 High priority only
+        </button>
+      </div>
 
       <form onSubmit={addSubject} className="mt-3 flex gap-2">
         <input
@@ -200,15 +242,34 @@ export default function ExamDetail() {
           !subjects.error &&
           subjects.data?.map((subject, index) => (
             <SubjectCard
-              key={subject.id}
+              key={`${subject.id}-${syllabusRound}`}
               subject={subject}
               materials={materials[subject.name]}
+              highOnly={highOnly}
               onChanged={refreshProgress}
               onDelete={() => setToDelete(subject)}
               move={{ onMove: (d) => moveSubject(index, d), isFirst: index === 0, isLast: index === subjects.data.length - 1 }}
             />
           ))}
       </div>
+
+      {/* Library exams: official past papers (with your scores on them) and how the pattern changed. */}
+      {library.data?.past_papers.length > 0 && (
+        <section>
+          <h2 className="mt-8 text-lg font-semibold">📄 Past question papers</h2>
+          <p className="mt-1 text-sm text-slate-500">Official copies from the exam body. Solve one, then log your score, or note questions from it.</p>
+          <div className="mt-3">
+            <ExamPapers
+              examId={examId}
+              onLogScore={(paper) =>
+                navigate(`/mock-tests/${examId}`, { state: { preset: paperPreset(library.data.short_name, paper, examId) } })
+              }
+              onNote={(paper) => navigate('/pyqs', { state: { preset: pyqPreset(paper) } })}
+            />
+          </div>
+        </section>
+      )}
+      {library.data && <PatternHistory changes={library.data.pattern_history} />}
 
       {/* Only exams added from the exam library have recommended books. */}
       {catalog_id && <ExamBooks catalogId={catalog_id} library={library} subjects={subjects.data} />}

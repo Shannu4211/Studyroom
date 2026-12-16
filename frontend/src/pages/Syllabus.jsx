@@ -1,18 +1,26 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { errorMessage } from '../api/client'
+import { readinessApi } from '../api/readiness'
 import { syllabusApi } from '../api/syllabus'
 import { ErrorBox } from '../components/AuthLayout'
 import ConfirmDialog from '../components/ConfirmDialog'
 import ProgressBar from '../components/ProgressBar'
+import { ReadinessBadge } from '../components/Readiness'
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews'
 import { useFetch } from '../hooks/useFetch'
-import { daysLeft, daysLeftText, formatDay } from '../utils/dates'
+import { daysLeft, daysLeftText, formatDay, todayISO } from '../utils/dates'
 
 // Page: the list of the user's exams.
+// Outside the component, so useFetch gets the same function every render.
+const loadReadiness = () => readinessApi.list(todayISO())
+
 export default function Syllabus() {
   // Load the exams. `syllabusApi.listExams` lives outside the component, so its identity is stable.
   const { data: exams, loading, error, reload } = useFetch(syllabusApi.listExams)
+  // Readiness scores of all exams in one request; a failure here just hides the badges.
+  const scores = useFetch(loadReadiness, exams?.length ?? 0) // reload when an exam is added or deleted
+  const readinessOf = (examId) => scores.data?.find((r) => r.exam_id === examId) ?? null
 
   const [adding, setAdding] = useState(false) // is the "new exam" form open?
   const [editingId, setEditingId] = useState(null) // id of the exam being edited
@@ -122,6 +130,7 @@ export default function Syllabus() {
               <ExamCard
                 key={exam.id}
                 exam={exam}
+                readiness={readinessOf(exam.id)}
                 onEdit={() => setEditingId(exam.id)}
                 onDuplicate={() => duplicateExam(exam)}
                 onDelete={() => setToDelete(exam)}
@@ -144,7 +153,7 @@ export default function Syllabus() {
 }
 
 // One exam in the list. Props: the exam, plus functions to call on edit / delete.
-function ExamCard({ exam, onEdit, onDuplicate, onDelete }) {
+function ExamCard({ exam, readiness, onEdit, onDuplicate, onDelete }) {
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-5">
       <div className="flex items-start justify-between gap-3">
@@ -174,9 +183,20 @@ function ExamCard({ exam, onEdit, onDuplicate, onDelete }) {
       <div className="mt-4">
         <ProgressBar progress={exam.progress} />
       </div>
-      <Link to={`/syllabus/${exam.id}`} className="mt-3 inline-block text-sm font-medium text-indigo-600 hover:underline">
-        Open syllabus →
-      </Link>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <Link to={`/syllabus/${exam.id}`} className="text-sm font-medium text-indigo-600 hover:underline">
+          Open syllabus →
+        </Link>
+        <span className="flex flex-wrap items-center gap-2">
+          {/* The library has a newer version of this syllabus (update #22) */}
+          {exam.update_available && (
+            <Link to={`/syllabus/${exam.id}`} className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800 hover:bg-amber-200">
+              📢 Syllabus updated
+            </Link>
+          )}
+          <ReadinessBadge readiness={readiness} />
+        </span>
+      </div>
     </div>
   )
 }

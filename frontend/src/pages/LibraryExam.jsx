@@ -4,9 +4,13 @@ import { catalogApi } from '../api/catalog'
 import { errorMessage } from '../api/client'
 import { ErrorBox } from '../components/AuthLayout'
 import BooksPanel from '../components/BooksPanel'
+import PastPapers from '../components/PastPapers'
+import PatternHistory from '../components/PatternHistory'
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews'
 import { useFetch } from '../hooks/useFetch'
 import { formatDay } from '../utils/dates'
+import { paperPreset } from '../utils/pastPapers'
+import { priorityInfo, suggestedPriority } from '../utils/priority'
 
 // Page: one exam from the library. Its pattern, its full syllabus, and "Add to my exams".
 export default function LibraryExam() {
@@ -14,6 +18,7 @@ export default function LibraryExam() {
   // useCallback keeps the same function while the id stays the same, so useFetch loads only once.
   const fetcher = useCallback(() => catalogApi.get(catalogId), [catalogId])
   const { data: exam, loading, error, reload } = useFetch(fetcher)
+  const navigate = useNavigate()
 
   const backLink = (
     <Link to="/syllabus/library" className="text-sm text-indigo-600 hover:underline">
@@ -73,10 +78,40 @@ export default function LibraryExam() {
         ))}
       </div>
 
+      <PatternHistory changes={exam.pattern_history} />
+      {exam.past_papers.length > 0 && (
+        <section>
+          <h2 className="mt-8 text-lg font-semibold">📄 Past question papers</h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Official copies from the exam body.{' '}
+            {exam.added_exam_id
+              ? 'Solve one, then log your score.'
+              : 'Add this exam to your exams to log your scores and see them on each paper.'}
+          </p>
+          <div className="mt-3">
+            <PastPapers
+              papers={exam.past_papers}
+              // "Log my score" opens the form on this exam's Mock Tests page, filled in.
+              onLogScore={
+                exam.added_exam_id
+                  ? (paper) =>
+                      navigate(`/mock-tests/${exam.added_exam_id}`, {
+                        state: { preset: paperPreset(exam.short_name, paper, exam.added_exam_id) },
+                      })
+                  : undefined
+              }
+            />
+          </div>
+        </section>
+      )}
+
       <h2 className="mt-8 text-lg font-semibold">Syllabus</h2>
       <p className="mt-1 text-sm text-slate-500">
         {exam.subject_count} subjects · {exam.topic_count} topics. Tap a subject to see its topics.
-        {exam.subjects.some((s) => s.materials.length > 0) && ' 📗 = free official chapter (NCERT PDF) for that topic.'}
+        {exam.subjects.some((s) => s.materials.length > 0) &&
+          ' 📗 = free study material for that topic, from official sources only (NCERT, NIOS, IGNOU and other government sites).'}
+        {exam.subjects.some((s) => s.high_priority?.length > 0) &&
+          ' High / Low = suggested priority, from how often the topic came up in past papers.'}
       </p>
       <div className="mt-3 space-y-2">
         {exam.subjects.map((s) => (
@@ -236,6 +271,7 @@ function SubjectBlock({ subject }) {
         {subject.topics.map((t) => (
           <li key={t}>
             {t}
+            <SuggestedTag value={suggestedPriority(subject, t)} />
             {/* Free official chapters for this topic, if we have any. */}
             {subject.materials
               .filter((m) => m.topic === t)
@@ -254,5 +290,20 @@ function SubjectBlock({ subject }) {
         ))}
       </ul>
     </details>
+  )
+}
+
+// A small "High / Low" tag next to a library topic. Medium is the normal case, so it isn't shown
+// here (it would be on almost every line); your own copy of the exam shows all three.
+function SuggestedTag({ value }) {
+  const info = priorityInfo(value)
+  if (!info || value === 'medium') return null
+  return (
+    <span
+      title="Suggested priority, from how often this topic came up in past papers"
+      className={`ml-2 rounded-full border border-dashed border-current px-1.5 text-[11px] ${info.style}`}
+    >
+      {info.label}
+    </span>
   )
 }

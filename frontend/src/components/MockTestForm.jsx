@@ -9,17 +9,22 @@ const inputClass =
 const MAX_WEAK = 10
 
 // Add or edit a mock test. `initial` is only passed when editing.
+// `preset` (optional, new tests only) pre-fills a few boxes, e.g. from "Log my score" on a past paper:
+//   { name, exam_id, total_marks, total_questions, paper_url, paper_title }
+// paper_url is the official past paper, kept on the test so the paper shows "✓ your score" afterwards.
 // Props: exams and subjects (for the dropdown and the weak-subject chips), onSave(data) -> promise, onCancel()
-export default function MockTestForm({ initial, exams, subjects, onSave, onCancel }) {
+export default function MockTestForm({ initial, preset, exams, subjects, onSave, onCancel }) {
   // Number boxes hold text while you type ('' = empty); they become numbers when saving.
   const text = (v) => (v === null || v === undefined ? '' : String(v))
+  const start = initial ?? preset // where the boxes start from
   const [form, setForm] = useState({
-    name: initial?.name ?? '',
+    name: start?.name ?? '',
     date: initial?.date ?? todayISO(),
-    exam_id: initial?.exam_id ?? '',
-    total_marks: text(initial?.total_marks),
+    // Only keep the exam if it's still one of yours (it may have been deleted since).
+    exam_id: exams.some((x) => x.id === start?.exam_id) ? start.exam_id : (initial?.exam_id ?? ''),
+    total_marks: text(start?.total_marks),
     scored_marks: text(initial?.scored_marks),
-    total_questions: text(initial?.total_questions),
+    total_questions: text(start?.total_questions),
     attempted: text(initial?.attempted),
     correct: text(initial?.correct),
     wrong: text(initial?.wrong),
@@ -68,6 +73,8 @@ export default function MockTestForm({ initial, exams, subjects, onSave, onCance
         .filter((r) => r.name.trim() && r.total.trim() !== '')
         .map((r) => ({ name: r.name.trim(), subject_id: r.subject_id || null, total_marks: Number(r.total), scored_marks: num(r.scored) })),
     }
+    // Only a NEW test from a past paper sends the link. Editing a test never touches it (the server keeps it).
+    if (!initial && preset?.paper_url) data.paper_url = preset.paper_url
     const problem = numbersProblem(data) // the same checks as the server, shown at once
     if (problem) return setError(problem)
 
@@ -86,6 +93,12 @@ export default function MockTestForm({ initial, exams, subjects, onSave, onCance
   return (
     <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-indigo-200 bg-white p-5">
       <ErrorBox message={error} />
+      {!initial && preset?.paper_url && (
+        <p className="rounded-lg bg-indigo-50 px-3 py-2 text-sm text-indigo-900">
+          📄 Logging your score for <span className="font-medium">{preset.paper_title ?? 'a past paper'}</span>. Marks and questions
+          follow the current pattern, so check them against the paper.
+        </p>
+      )}
 
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Test name" className="sm:col-span-2">

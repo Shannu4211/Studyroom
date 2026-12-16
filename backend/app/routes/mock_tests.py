@@ -11,6 +11,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 
 from app.core.database import get_db
 from app.core.objectid import get_owned, parse_object_id
+from app.core.papers import check_paper_for_exam
 from app.core.security import get_current_user
 from app.schemas.mock_tests import (
     MAX_MOCK_TESTS_PER_USER,
@@ -166,11 +167,14 @@ async def create_mock_test(data: MockTestCreate, user: dict = Depends(get_curren
     if await db.mock_tests.count_documents({"user_id": user["_id"]}) >= MAX_MOCK_TESTS_PER_USER:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, f"You can have at most {MAX_MOCK_TESTS_PER_USER} mock tests")
     now = datetime.now(timezone.utc)
+    exam_oid = await _exam_oid(db, user, data.exam_id)
+    if data.paper_url:
+        await check_paper_for_exam(db, user, exam_oid, data.paper_url)
     doc = {
         "user_id": user["_id"],
         **data.model_dump(exclude={"exam_id", "weak_subject_ids", "sections"}),
         "sections": await _sections(db, user, data.sections),
-        "exam_id": await _exam_oid(db, user, data.exam_id),
+        "exam_id": exam_oid,
         "weak_subject_ids": await _subject_oids(db, user, data.weak_subject_ids),
         "created_at": now,
         "updated_at": now,
@@ -186,7 +190,7 @@ async def update_mock_test(test_id: str, data: MockTestUpdate, user: dict = Depe
     test = await get_owned(db.mock_tests, test_id, user, "Mock test")
     sent = data.model_dump(exclude_unset=True)
 
-    clearable = ("exam_id", "total_questions", "time_taken_min")
+    clearable = ("exam_id", "total_questions", "time_taken_min", "paper_url")
     skip = ("weak_subject_ids", "sections")
     changes = {k: v for k, v in sent.items() if k not in clearable and k not in skip and v is not None}
     if data.sections is not None:
@@ -196,6 +200,12 @@ async def update_mock_test(test_id: str, data: MockTestUpdate, user: dict = Depe
             changes[field] = sent[field]
     if "exam_id" in sent:
         changes["exam_id"] = await _exam_oid(db, user, sent["exam_id"])
+    if "paper_url" in sent:
+        changes["paper_url"] = sent["paper_url"]
+    # A paper link must be an official paper of the exam the test ends up linked to.
+    final_paper = changes["paper_url"] if "paper_url" in changes else test.get("paper_url")
+    if final_paper and ("paper_url" in changes or "exam_id" in changes):
+        await check_paper_for_exam(db, user, changes["exam_id"] if "exam_id" in changes else test.get("exam_id"), final_paper)
     if sent.get("weak_subject_ids") is not None:
         changes["weak_subject_ids"] = await _subject_oids(db, user, sent["weak_subject_ids"])
 

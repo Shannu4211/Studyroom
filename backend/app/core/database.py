@@ -60,6 +60,7 @@ async def create_indexes(db) -> None:
     await db.pyqs.create_index([("user_id", 1), ("year", -1), ("created_at", -1)])
     await db.pyqs.create_index([("user_id", 1), ("subject_id", 1)])
     await db.pyqs.create_index([("user_id", 1), ("topic_id", 1)])
+    await db.pyqs.create_index([("user_id", 1), ("paper_url", 1)])  # "PYQs noted from this paper"
     # Reminders: one row per device; the scheduler looks up users with reminders on.
     await db.push_subscriptions.create_index([("user_id", 1), ("endpoint", 1)], unique=True)
     await db.users.create_index("reminder_enabled")
